@@ -1,0 +1,2267 @@
+{
+  "exp3_lifetime": {
+    "summary": {
+      "Greedy+2opt": {
+        "fnd": 2.65,
+        "fnd_std": 0.0,
+        "tnd10": 4.5,
+        "tnd10_std": 0.0,
+        "tnd25": 6.9,
+        "tnd25_std": 0.0,
+        "alive_r20": 26.8,
+        "alive_r20_std": 0.0,
+        "mean_ch_res_e": 0.6770850671689184,
+        "mean_ch_res_e_std": 0.0,
+        "low_bat_ch_rate_pct": 2.257429049156464,
+        "low_bat_ch_rate_pct_std": 0.0,
+        "mean_max_drain_pct": 2556.0100022119123,
+        "mean_max_drain_pct_std": 0.0,
+        "alive_curve": [
+          100.0,
+          99.45,
+          96.7,
+          90.85,
+          85.2,
+          78.25,
+          72.55,
+          66.2,
+          60.55,
+          54.5,
+          50.45,
+          46.5,
+          42.9,
+          39.75,
+          36.9,
+          34.15,
+          32.5,
+          30.5,
+          28.4,
+          26.8,
+          25.6,
+          24.3,
+          23.45,
+          22.55,
+          21.7,
+          20.95,
+          19.8,
+          19.2,
+          18.9,
+          18.45,
+          17.95,
+          17.35,
+          17.05,
+          16.7,
+          16.55,
+          16.2,
+          15.85,
+          15.6,
+          15.35,
+          15.2
+        ]
+      },
+      "K-means-Repair+2opt": {
+        "fnd": 4.1,
+        "fnd_std": 0.0,
+        "tnd10": 8.6,
+        "tnd10_std": 0.0,
+        "tnd25": 12.85,
+        "tnd25_std": 0.0,
+        "alive_r20": 51.2,
+        "alive_r20_std": 0.0,
+        "mean_ch_res_e": 0.5426508564925558,
+        "mean_ch_res_e_std": 0.0,
+        "low_bat_ch_rate_pct": 19.878996977064656,
+        "low_bat_ch_rate_pct_std": 0.0,
+        "mean_max_drain_pct": 1004.395293479851,
+        "mean_max_drain_pct_std": 0.0,
+        "alive_curve": [
+          100.0,
+          99.95,
+          99.75,
+          98.95,
+          97.8,
+          95.65,
+          93.4,
+          90.5,
+          87.0,
+          83.55,
+          79.65,
+          76.6,
+          73.3,
+          69.45,
+          66.4,
+          62.85,
+          60.1,
+          57.0,
+          54.45,
+          51.2,
+          48.55,
+          46.7,
+          45.0,
+          43.25,
+          41.2,
+          39.55,
+          38.5,
+          36.45,
+          34.55,
+          33.35,
+          31.85,
+          30.6,
+          29.1,
+          27.9,
+          27.0,
+          26.3,
+          25.85,
+          25.35,
+          24.75,
+          24.1
+        ]
+      },
+      "Seq2Seq-RL": {
+        "fnd": 3.91,
+        "fnd_std": 0.3380088756231112,
+        "tnd10": 9.070000000000002,
+        "tnd10_std": 0.5805170109479998,
+        "tnd25": 15.26,
+        "tnd25_std": 0.8905054744357275,
+        "alive_r20": 63.2,
+        "alive_r20_std": 2.1177818584547348,
+        "mean_ch_res_e": 0.49505514024375047,
+        "mean_ch_res_e_std": 0.0329896735466254,
+        "low_bat_ch_rate_pct": 22.897840061626937,
+        "low_bat_ch_rate_pct_std": 4.538164096591022,
+        "mean_max_drain_pct": 1085.1637798097186,
+        "mean_max_drain_pct_std": 125.61851297923528,
+        "alive_curve": [
+          100.0,
+          99.97,
+          99.54,
+          98.42,
+          96.93,
+          95.25,
+          93.38,
+          91.56,
+          88.85,
+          86.55,
+          84.01,
+          81.45,
+          79.21,
+          76.97,
+          74.63,
+          72.2,
+          69.94,
+          67.64,
+          65.31,
+          63.2,
+          60.69,
+          58.44,
+          56.13,
+          54.34,
+          52.34,
+          50.6,
+          49.01,
+          47.3,
+          45.67,
+          43.94,
+          42.37,
+          40.87,
+          39.45,
+          38.03,
+          36.81,
+          35.75,
+          34.73,
+          33.75,
+          32.68,
+          31.46
+        ]
+      },
+      "GAT-DRL": {
+        "fnd": 3.7199999999999998,
+        "fnd_std": 0.12041594578792303,
+        "tnd10": 8.809999999999999,
+        "tnd10_std": 0.27928480087537894,
+        "tnd25": 15.1,
+        "tnd25_std": 0.6041522986797282,
+        "alive_r20": 63.74000000000001,
+        "alive_r20_std": 2.375763035321497,
+        "mean_ch_res_e": 0.5316048467524899,
+        "mean_ch_res_e_std": 0.03330421527476413,
+        "low_bat_ch_rate_pct": 19.00522462669561,
+        "low_bat_ch_rate_pct_std": 5.0062361730682285,
+        "mean_max_drain_pct": 1531.2820980442916,
+        "mean_max_drain_pct_std": 596.4055576655416,
+        "alive_curve": [
+          100.0,
+          99.97,
+          99.45,
+          98.45,
+          97.04,
+          95.04,
+          92.93,
+          90.78,
+          88.38,
+          85.8,
+          83.42,
+          81.16,
+          78.85,
+          76.21,
+          74.29,
+          71.97,
+          69.56,
+          67.74,
+          65.73,
+          63.74,
+          61.78,
+          59.78,
+          57.81,
+          56.11,
+          54.32,
+          52.65,
+          50.99,
+          49.62,
+          48.11,
+          46.85,
+          45.51,
+          44.28,
+          42.93,
+          41.71,
+          40.47,
+          39.47,
+          38.26,
+          37.1,
+          35.97,
+          34.99
+        ]
+      },
+      "ACO-Joint": {
+        "fnd": 3.65,
+        "fnd_std": 0.0,
+        "tnd10": 7.35,
+        "tnd10_std": 0.0,
+        "tnd25": 9.95,
+        "tnd25_std": 0.0,
+        "alive_r20": 33.6,
+        "alive_r20_std": 0.0,
+        "mean_ch_res_e": 0.47867916739076294,
+        "mean_ch_res_e_std": 0.0,
+        "low_bat_ch_rate_pct": 30.034186322530893,
+        "low_bat_ch_rate_pct_std": 0.0,
+        "mean_max_drain_pct": 1400.173222650305,
+        "mean_max_drain_pct_std": 0.0,
+        "alive_curve": [
+          100.0,
+          99.95,
+          99.6,
+          98.75,
+          97.1,
+          93.55,
+          88.8,
+          84.1,
+          78.15,
+          71.8,
+          66.15,
+          61.9,
+          57.5,
+          52.8,
+          49.0,
+          44.75,
+          42.0,
+          38.2,
+          35.8,
+          33.6,
+          31.4,
+          29.35,
+          27.75,
+          26.2,
+          25.2,
+          23.35,
+          22.3,
+          21.7,
+          20.6,
+          19.35,
+          18.45,
+          17.9,
+          17.15,
+          16.75,
+          16.2,
+          15.7,
+          15.05,
+          14.85,
+          14.4,
+          14.0
+        ]
+      },
+      "AeroGraph": {
+        "fnd": 4.0200000000000005,
+        "fnd_std": 0.21965882636488804,
+        "tnd10": 9.09,
+        "tnd10_std": 0.6258993529314438,
+        "tnd25": 15.879999999999999,
+        "tnd25_std": 0.5472659317004853,
+        "alive_r20": 66.0,
+        "alive_r20_std": 0.8344159634139291,
+        "mean_ch_res_e": 0.5180636334523384,
+        "mean_ch_res_e_std": 0.027886384164117862,
+        "low_bat_ch_rate_pct": 20.832193223081124,
+        "low_bat_ch_rate_pct_std": 4.154926912132184,
+        "mean_max_drain_pct": 1044.96321979859,
+        "mean_max_drain_pct_std": 411.12359883767107,
+        "alive_curve": [
+          100.0,
+          99.99,
+          99.58,
+          98.73,
+          97.31,
+          95.35,
+          93.31,
+          91.36,
+          89.23,
+          86.89,
+          84.57,
+          82.57,
+          80.57,
+          78.2,
+          75.92,
+          73.83,
+          71.48,
+          69.64,
+          67.74,
+          66.0,
+          64.08,
+          62.34,
+          60.34,
+          58.59,
+          56.66,
+          54.9,
+          53.43,
+          51.66,
+          49.85,
+          48.25,
+          46.77,
+          45.37,
+          44.01,
+          42.55,
+          41.27,
+          40.04,
+          38.79,
+          37.56,
+          36.43,
+          35.31
+        ]
+      },
+      "AeroGraph+JPR": {
+        "fnd": 4.529999999999999,
+        "fnd_std": 0.27064737205448736,
+        "tnd10": 9.95,
+        "tnd10_std": 0.6528782428600298,
+        "tnd25": 16.610000000000003,
+        "tnd25_std": 0.7805446816166266,
+        "alive_r20": 67.19,
+        "alive_r20_std": 1.3966030216206733,
+        "mean_ch_res_e": 0.5087602120217083,
+        "mean_ch_res_e_std": 0.024122208079445595,
+        "low_bat_ch_rate_pct": 22.947646383227685,
+        "low_bat_ch_rate_pct_std": 3.2840143364682484,
+        "mean_max_drain_pct": 12768.823739748896,
+        "mean_max_drain_pct_std": 15882.862274634164,
+        "alive_curve": [
+          100.0,
+          99.99,
+          99.74,
+          99.19,
+          98.2,
+          96.65,
+          94.81,
+          93.17,
+          91.05,
+          88.78,
+          86.52,
+          84.27,
+          82.19,
+          80.04,
+          77.62,
+          75.55,
+          73.19,
+          71.35,
+          69.28,
+          67.19,
+          65.17,
+          63.31,
+          61.11,
+          59.18,
+          57.43,
+          55.6,
+          53.92,
+          52.24,
+          50.2,
+          48.55,
+          46.99,
+          45.6,
+          43.97,
+          42.71,
+          41.3,
+          39.93,
+          38.71,
+          37.66,
+          36.52,
+          35.38
+        ]
+      }
+    },
+    "stats": {
+      "AeroGraph_vs_K-means-Repair+2opt": {
+        "fnd": {
+          "n": 20,
+          "wins": 9,
+          "ties": 0,
+          "win_rate_pct": 45.0,
+          "saving_pct": -1.9512195121951021,
+          "p_wilcoxon": 0.7364106592073427
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 12,
+          "ties": 0,
+          "win_rate_pct": 60.0,
+          "saving_pct": 5.697674418604654,
+          "p_wilcoxon": 0.09595509126023463
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 19,
+          "ties": 1,
+          "win_rate_pct": 95.0,
+          "saving_pct": 23.57976653696498,
+          "p_wilcoxon": 0.0001410298607440723
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 28.906249999999993,
+          "p_wilcoxon": 9.542330812821151e-05
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 8,
+          "ties": 0,
+          "win_rate_pct": 40.0,
+          "saving_pct": -4.794991654338575,
+          "p_wilcoxon": 0.48978275936518967
+        }
+      },
+      "AeroGraph_vs_GAT-DRL": {
+        "fnd": {
+          "n": 20,
+          "wins": 12,
+          "ties": 3,
+          "win_rate_pct": 60.0,
+          "saving_pct": 8.064516129032278,
+          "p_wilcoxon": 0.0664441511560403
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 10,
+          "ties": 3,
+          "win_rate_pct": 50.0,
+          "saving_pct": 3.178206583427936,
+          "p_wilcoxon": 0.17565122884790085
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 14,
+          "ties": 1,
+          "win_rate_pct": 70.0,
+          "saving_pct": 5.165562913907281,
+          "p_wilcoxon": 0.006069972362023292
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 17,
+          "ties": 0,
+          "win_rate_pct": 85.0,
+          "saving_pct": 3.5456542202698316,
+          "p_wilcoxon": 0.0002713657639412158
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 5,
+          "ties": 0,
+          "win_rate_pct": 25.0,
+          "saving_pct": -9.612980810651745,
+          "p_wilcoxon": 0.007601272165390901
+        }
+      },
+      "AeroGraph_vs_Seq2Seq-RL": {
+        "fnd": {
+          "n": 20,
+          "wins": 9,
+          "ties": 2,
+          "win_rate_pct": 45.0,
+          "saving_pct": 2.8132992327366044,
+          "p_wilcoxon": 0.46685427082272546
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 10,
+          "ties": 1,
+          "win_rate_pct": 50.0,
+          "saving_pct": 0.220507166482906,
+          "p_wilcoxon": 1.0
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 11,
+          "ties": 2,
+          "win_rate_pct": 55.0,
+          "saving_pct": 4.062909567496718,
+          "p_wilcoxon": 0.12685632663333868
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 14,
+          "ties": 0,
+          "win_rate_pct": 70.0,
+          "saving_pct": 4.430379746835438,
+          "p_wilcoxon": 0.01684269442735732
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 15,
+          "ties": 0,
+          "win_rate_pct": 75.0,
+          "saving_pct": 9.021142749649572,
+          "p_wilcoxon": 0.03491905408172665
+        }
+      },
+      "AeroGraph_vs_Greedy+2opt": {
+        "fnd": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 51.698113207547195,
+          "p_wilcoxon": 9.237730602368319e-05
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 102.0,
+          "p_wilcoxon": 9.44883198891393e-05
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 130.14492753623185,
+          "p_wilcoxon": 9.356029688239182e-05
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 146.26865671641792,
+          "p_wilcoxon": 9.56917315705946e-05
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 0,
+          "ties": 0,
+          "win_rate_pct": 0.0,
+          "saving_pct": -822.8282603550934,
+          "p_wilcoxon": 9.56917315705946e-05
+        }
+      },
+      "AeroGraph+JPR_vs_K-means-Repair+2opt": {
+        "fnd": {
+          "n": 20,
+          "wins": 12,
+          "ties": 0,
+          "win_rate_pct": 60.0,
+          "saving_pct": 10.487804878048774,
+          "p_wilcoxon": 0.23816695275919836
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 16,
+          "ties": 0,
+          "win_rate_pct": 80.0,
+          "saving_pct": 15.697674418604649,
+          "p_wilcoxon": 0.0014872810808312356
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 29.260700389105086,
+          "p_wilcoxon": 9.488817432548241e-05
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 31.23046874999999,
+          "p_wilcoxon": 9.542330812821151e-05
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 6,
+          "ties": 0,
+          "win_rate_pct": 30.0,
+          "saving_pct": -15.43664104231957,
+          "p_wilcoxon": 0.02896510115341339
+        }
+      },
+      "AeroGraph+JPR_vs_GAT-DRL": {
+        "fnd": {
+          "n": 20,
+          "wins": 16,
+          "ties": 1,
+          "win_rate_pct": 80.0,
+          "saving_pct": 21.774193548387085,
+          "p_wilcoxon": 0.000417607563925251
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 16,
+          "ties": 1,
+          "win_rate_pct": 80.0,
+          "saving_pct": 12.939841089670837,
+          "p_wilcoxon": 0.0007635603595235397
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 16,
+          "ties": 1,
+          "win_rate_pct": 80.0,
+          "saving_pct": 10.000000000000023,
+          "p_wilcoxon": 0.0005294623508754401
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 17,
+          "ties": 2,
+          "win_rate_pct": 85.0,
+          "saving_pct": 5.412613743332269,
+          "p_wilcoxon": 0.0003238158011629088
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 1,
+          "ties": 0,
+          "win_rate_pct": 5.0,
+          "saving_pct": -20.743884031732847,
+          "p_wilcoxon": 0.00012992610033373927
+        }
+      },
+      "AeroGraph+JPR_vs_Seq2Seq-RL": {
+        "fnd": {
+          "n": 20,
+          "wins": 15,
+          "ties": 2,
+          "win_rate_pct": 75.0,
+          "saving_pct": 15.856777493606145,
+          "p_wilcoxon": 0.002035778024100554
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 14,
+          "ties": 3,
+          "win_rate_pct": 70.0,
+          "saving_pct": 9.70231532524806,
+          "p_wilcoxon": 0.0035479018323271994
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 15,
+          "ties": 1,
+          "win_rate_pct": 75.0,
+          "saving_pct": 8.846657929226756,
+          "p_wilcoxon": 0.006529603652934718
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 17,
+          "ties": 0,
+          "win_rate_pct": 85.0,
+          "saving_pct": 6.313291139240498,
+          "p_wilcoxon": 0.0012361640575365507
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 9,
+          "ties": 0,
+          "win_rate_pct": 45.0,
+          "saving_pct": -0.21751537029999332,
+          "p_wilcoxon": 0.8665856286390512
+        }
+      },
+      "AeroGraph+JPR_vs_Greedy+2opt": {
+        "fnd": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 70.94339622641508,
+          "p_wilcoxon": 9.46214624254855e-05
+        },
+        "tnd10": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 121.11111111111109,
+          "p_wilcoxon": 9.47547472055399e-05
+        },
+        "tnd25": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 140.72463768115944,
+          "p_wilcoxon": 9.488817432548241e-05
+        },
+        "alive_r20": {
+          "n": 20,
+          "wins": 20,
+          "ties": 0,
+          "win_rate_pct": 100.0,
+          "saving_pct": 150.7089552238806,
+          "p_wilcoxon": 9.542330812821151e-05
+        },
+        "low_bat_ch_rate_pct": {
+          "n": 20,
+          "wins": 0,
+          "ties": 0,
+          "win_rate_pct": 0.0,
+          "saving_pct": -916.5389867647251,
+          "p_wilcoxon": 9.56917315705946e-05
+        }
+      }
+    }
+  },
+  "exp4_sensitivity": {
+    "w25": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 53942.15986564073,
+          "uav_energy_J": 40087.28617359707,
+          "raw_wsn_energy_J": 359.19544005904953,
+          "node_energy_J": 554.1949476817466,
+          "n_ch": 11.14,
+          "max_drain_ratio": 0.2358565909317634,
+          "route_length_m": 3614.1649436861853,
+          "time_ms": 2.0443161425646394
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 54361.70953048035,
+          "uav_energy_J": 46534.85132957043,
+          "raw_wsn_energy_J": 204.7126467034738,
+          "node_energy_J": 313.07432803639654,
+          "n_ch": 16.6,
+          "max_drain_ratio": 0.16280995561880077,
+          "route_length_m": 4312.216536166469,
+          "time_ms": 5.746870104921982
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 52891.75815589319,
+          "uav_energy_J": 40683.50954359249,
+          "raw_wsn_energy_J": 319.59170091745693,
+          "node_energy_J": 488.32994449202795,
+          "n_ch": 12.6,
+          "max_drain_ratio": 0.21253049413327837,
+          "route_length_m": 3678.715617131288,
+          "time_ms": 187.95883230050094
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 56439.12803688178,
+          "weighted_energy_J_std": 514.8109934058376,
+          "uav_energy_J": 49980.97955956626,
+          "uav_energy_J_std": 667.8485747217345,
+          "raw_wsn_energy_J": 172.41851180773932,
+          "raw_wsn_energy_J_std": 4.180584338857137,
+          "node_energy_J": 258.32593909262096,
+          "node_energy_J_std": 7.360819370396111,
+          "n_ch": 34.736000000000004,
+          "n_ch_std": 1.468087190871167,
+          "max_drain_ratio": 0.17951079215953597,
+          "max_drain_ratio_std": 0.008383118258598216,
+          "route_length_m": 4685.314789638353,
+          "route_length_m_std": 72.30524234226434,
+          "time_ms": 54.79087172704749,
+          "time_ms_std": 3.5748056323928177
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 54251.312404267606,
+          "weighted_energy_J_std": 429.65608137467626,
+          "uav_energy_J": 47689.44923601697,
+          "uav_energy_J_std": 539.5408816558669,
+          "raw_wsn_energy_J": 174.22546385482588,
+          "raw_wsn_energy_J_std": 4.889163727992378,
+          "node_energy_J": 262.47452673002584,
+          "node_energy_J_std": 6.928478924109516,
+          "n_ch": 30.595999999999997,
+          "n_ch_std": 1.488381671480807,
+          "max_drain_ratio": 0.17256263663246751,
+          "max_drain_ratio_std": 0.005795520066259138,
+          "route_length_m": 4437.220144159899,
+          "route_length_m_std": 58.41389152914055,
+          "time_ms": 41.89651193260215,
+          "time_ms_std": 3.597229656944937
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 55227.896771549465,
+          "weighted_energy_J_std": 555.7096607804868,
+          "uav_energy_J": 49051.23405801907,
+          "uav_energy_J_std": 869.6446670271291,
+          "raw_wsn_energy_J": 163.64264239236152,
+          "raw_wsn_energy_J_std": 8.188048381778268,
+          "node_energy_J": 247.06650854121617,
+          "node_energy_J_std": 12.790497616219938,
+          "n_ch": 32.32,
+          "n_ch_std": 0.8841945487278245,
+          "max_drain_ratio": 0.16143052647685313,
+          "max_drain_ratio_std": 0.0041346170322492035,
+          "route_length_m": 4584.655034791964,
+          "route_length_m_std": 94.15288252618346,
+          "time_ms": 37.79754853481427,
+          "time_ms_std": 4.05919364408011
+        },
+        "AeroGraph+JPR": {
+          "weighted_energy_J": 49496.41165418868,
+          "weighted_energy_J_std": 243.94816729320615,
+          "uav_energy_J": 41196.05150004041,
+          "uav_energy_J_std": 348.68574293665097,
+          "raw_wsn_energy_J": 219.34481934493706,
+          "raw_wsn_energy_J_std": 3.287376972789731,
+          "node_energy_J": 332.01440616593084,
+          "node_energy_J_std": 5.327322939963418,
+          "n_ch": 23.912,
+          "n_ch_std": 0.6512449615927938,
+          "max_drain_ratio": 0.18909428711828016,
+          "max_drain_ratio_std": 0.0015177104270571585,
+          "route_length_m": 3734.2064451037622,
+          "route_length_m_std": 37.7507837833327,
+          "time_ms": 55.42894175299443,
+          "time_ms_std": 4.857256999229127
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 47800.6919677762,
+          "weighted_energy_J_std": 260.32987707877595,
+          "uav_energy_J": 38872.271437245465,
+          "uav_energy_J_std": 432.57505795812665,
+          "raw_wsn_energy_J": 236.02315751455626,
+          "raw_wsn_energy_J_std": 6.07212560549874,
+          "node_energy_J": 357.1368212212297,
+          "node_energy_J_std": 9.121240521457008,
+          "n_ch": 20.54,
+          "n_ch_std": 0.914002188181188,
+          "max_drain_ratio": 0.1919281586698612,
+          "max_drain_ratio_std": 0.0033286785518521537,
+          "route_length_m": 3482.620251840538,
+          "route_length_m_std": 46.833137900928286,
+          "time_ms": 143.58880070899613,
+          "time_ms_std": 7.849047726902937
+        }
+      }
+    },
+    "w100": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 95506.78094177174,
+          "uav_energy_J": 40087.28617359707,
+          "raw_wsn_energy_J": 359.19544005904953,
+          "node_energy_J": 554.1949476817466,
+          "n_ch": 11.14,
+          "max_drain_ratio": 0.2358565909317634,
+          "route_length_m": 3614.1649436861853,
+          "time_ms": 2.3894517973531038
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 77842.2841332101,
+          "uav_energy_J": 46534.85132957043,
+          "raw_wsn_energy_J": 204.7126467034738,
+          "node_energy_J": 313.07432803639654,
+          "n_ch": 16.6,
+          "max_drain_ratio": 0.16280995561880077,
+          "route_length_m": 4312.216536166469,
+          "time_ms": 7.58988342480734
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 84375.20146083245,
+          "uav_energy_J": 41773.16340339254,
+          "raw_wsn_energy_J": 279.0374163409805,
+          "node_energy_J": 426.02038057439927,
+          "n_ch": 13.52,
+          "max_drain_ratio": 0.20859752006830334,
+          "route_length_m": 3796.687997973537,
+          "time_ms": 194.4194259995129
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 75813.57346882836,
+          "weighted_energy_J_std": 358.3556096664928,
+          "uav_energy_J": 49980.97955956626,
+          "uav_energy_J_std": 667.8485747217345,
+          "raw_wsn_energy_J": 172.41851180773932,
+          "raw_wsn_energy_J_std": 4.180584338857137,
+          "node_energy_J": 258.32593909262096,
+          "node_energy_J_std": 7.360819370396111,
+          "n_ch": 34.736000000000004,
+          "n_ch_std": 1.468087190871167,
+          "max_drain_ratio": 0.17951079215953597,
+          "max_drain_ratio_std": 0.008383118258598216,
+          "route_length_m": 4685.314789638353,
+          "route_length_m_std": 72.30524234226434,
+          "time_ms": 56.19796846807003,
+          "time_ms_std": 4.638185840516333
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 73936.90190901954,
+          "weighted_energy_J_std": 474.4817758657812,
+          "uav_energy_J": 47689.44923601697,
+          "uav_energy_J_std": 539.5408816558669,
+          "raw_wsn_energy_J": 174.22546385482588,
+          "raw_wsn_energy_J_std": 4.889163727992378,
+          "node_energy_J": 262.47452673002584,
+          "node_energy_J_std": 6.928478924109516,
+          "n_ch": 30.595999999999997,
+          "n_ch_std": 1.488381671480807,
+          "max_drain_ratio": 0.17256263663246751,
+          "max_drain_ratio_std": 0.005795520066259138,
+          "route_length_m": 4437.220144159899,
+          "route_length_m_std": 58.41389152914055,
+          "time_ms": 42.8488739146851,
+          "time_ms_std": 2.653592225211547
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 73757.88491214068,
+          "weighted_energy_J_std": 439.7540076018077,
+          "uav_energy_J": 49051.23405801907,
+          "uav_energy_J_std": 869.6446670271291,
+          "raw_wsn_energy_J": 163.64264239236152,
+          "raw_wsn_energy_J_std": 8.188048381778268,
+          "node_energy_J": 247.06650854121617,
+          "node_energy_J_std": 12.790497616219938,
+          "n_ch": 32.32,
+          "n_ch_std": 0.8841945487278245,
+          "max_drain_ratio": 0.16143052647685313,
+          "max_drain_ratio_std": 0.0041346170322492035,
+          "route_length_m": 4584.655034791964,
+          "route_length_m_std": 94.15288252618346,
+          "time_ms": 37.70028250943869,
+          "time_ms_std": 4.803566703768346
+        },
+        "AeroGraph+JPR": {
+          "weighted_energy_J": 70787.79857969913,
+          "weighted_energy_J_std": 260.04431007671445,
+          "uav_energy_J": 46278.14203667625,
+          "uav_energy_J_std": 406.4545180168673,
+          "raw_wsn_energy_J": 162.39457725024135,
+          "raw_wsn_energy_J_std": 4.021921017534832,
+          "node_energy_J": 245.09656543022885,
+          "node_energy_J_std": 6.37008708230187,
+          "n_ch": 29.827999999999996,
+          "n_ch_std": 0.5714192856388394,
+          "max_drain_ratio": 0.14888387123078822,
+          "max_drain_ratio_std": 0.0034754574426709025,
+          "route_length_m": 4284.42366763791,
+          "route_length_m_std": 44.005173535877006,
+          "time_ms": 54.80470539908856,
+          "time_ms_std": 6.33620797773915
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 68805.54007667594,
+          "weighted_energy_J_std": 241.56333963041573,
+          "uav_energy_J": 45722.24729334547,
+          "uav_energy_J_std": 301.54766225738945,
+          "raw_wsn_energy_J": 153.91096925951584,
+          "raw_wsn_energy_J_std": 1.8497490095745184,
+          "node_energy_J": 230.83292783330472,
+          "node_energy_J_std": 3.403086036845247,
+          "n_ch": 28.595999999999997,
+          "n_ch_std": 0.7362608233499868,
+          "max_drain_ratio": 0.13778341074700431,
+          "max_drain_ratio_std": 0.0047313450760005605,
+          "route_length_m": 4224.2392101805135,
+          "route_length_m_std": 32.64733597185362,
+          "time_ms": 143.89708634698763,
+          "time_ms_std": 12.035857092794163
+        }
+      }
+    },
+    "w200": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 150926.2757099464,
+          "uav_energy_J": 40087.28617359707,
+          "raw_wsn_energy_J": 359.19544005904953,
+          "node_energy_J": 554.1949476817466,
+          "n_ch": 11.14,
+          "max_drain_ratio": 0.2358565909317634,
+          "route_length_m": 3614.1649436861853,
+          "time_ms": 2.0585505035705864
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 109149.71693684974,
+          "uav_energy_J": 46534.85132957043,
+          "raw_wsn_energy_J": 204.7126467034738,
+          "node_energy_J": 313.07432803639654,
+          "n_ch": 16.6,
+          "max_drain_ratio": 0.16280995561880077,
+          "route_length_m": 4312.216536166469,
+          "time_ms": 5.828391780378297
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 120551.86998093057,
+          "uav_energy_J": 44075.80373473715,
+          "raw_wsn_energy_J": 251.5271022957266,
+          "node_energy_J": 382.380331230967,
+          "n_ch": 14.76,
+          "max_drain_ratio": 0.19389829073805426,
+          "route_length_m": 4045.985478700087,
+          "time_ms": 191.66408594348468
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 101646.16737809044,
+          "weighted_energy_J_std": 945.7531407682375,
+          "uav_energy_J": 49980.97955956626,
+          "uav_energy_J_std": 667.8485747217345,
+          "raw_wsn_energy_J": 172.41851180773932,
+          "raw_wsn_energy_J_std": 4.180584338857137,
+          "node_energy_J": 258.32593909262096,
+          "node_energy_J_std": 7.360819370396111,
+          "n_ch": 34.736000000000004,
+          "n_ch_std": 1.468087190871167,
+          "max_drain_ratio": 0.17951079215953597,
+          "max_drain_ratio_std": 0.008383118258598216,
+          "route_length_m": 4685.314789638353,
+          "route_length_m_std": 72.30524234226434,
+          "time_ms": 59.17091600946151,
+          "time_ms_std": 5.315069333650614
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 100184.35458202213,
+          "weighted_energy_J_std": 1057.9404294742292,
+          "uav_energy_J": 47689.44923601697,
+          "uav_energy_J_std": 539.5408816558669,
+          "raw_wsn_energy_J": 174.22546385482588,
+          "raw_wsn_energy_J_std": 4.889163727992378,
+          "node_energy_J": 262.47452673002584,
+          "node_energy_J_std": 6.928478924109516,
+          "n_ch": 30.595999999999997,
+          "n_ch_std": 1.488381671480807,
+          "max_drain_ratio": 0.17256263663246751,
+          "max_drain_ratio_std": 0.005795520066259138,
+          "route_length_m": 4437.220144159899,
+          "route_length_m_std": 58.41389152914055,
+          "time_ms": 41.817551844986156,
+          "time_ms_std": 5.065127539065794
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 98464.5357662623,
+          "weighted_energy_J_std": 1703.6495863074388,
+          "uav_energy_J": 49051.23405801907,
+          "uav_energy_J_std": 869.6446670271291,
+          "raw_wsn_energy_J": 163.64264239236152,
+          "raw_wsn_energy_J_std": 8.188048381778268,
+          "node_energy_J": 247.06650854121617,
+          "node_energy_J_std": 12.790497616219938,
+          "n_ch": 32.32,
+          "n_ch_std": 0.8841945487278245,
+          "max_drain_ratio": 0.16143052647685313,
+          "max_drain_ratio_std": 0.0041346170322492035,
+          "route_length_m": 4584.655034791964,
+          "route_length_m_std": 94.15288252618346,
+          "time_ms": 36.627188553567976,
+          "time_ms_std": 2.6739376348004926
+        },
+        "AeroGraph+JPR": {
+          "weighted_energy_J": 94492.59837589206,
+          "weighted_energy_J_std": 1107.28447899299,
+          "uav_energy_J": 48014.659578343264,
+          "uav_energy_J_std": 500.4549771512959,
+          "raw_wsn_energy_J": 154.11020598470242,
+          "raw_wsn_energy_J_std": 5.129446185103446,
+          "node_energy_J": 232.38969398774393,
+          "node_energy_J_std": 8.018839885789166,
+          "n_ch": 31.52,
+          "n_ch_std": 0.6236986451805058,
+          "max_drain_ratio": 0.14519322767415876,
+          "max_drain_ratio_std": 0.003653264385522865,
+          "route_length_m": 4472.42934202921,
+          "route_length_m_std": 54.18222000308067,
+          "time_ms": 53.157453794498,
+          "time_ms_std": 3.9638904844208454
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 90025.68530186036,
+          "weighted_energy_J_std": 317.54487863562497,
+          "uav_energy_J": 48917.967333441215,
+          "uav_energy_J_std": 360.93160479027193,
+          "raw_wsn_energy_J": 137.31238323792778,
+          "raw_wsn_energy_J_std": 1.7414374027443609,
+          "node_energy_J": 205.53858984209575,
+          "node_energy_J_std": 2.7974925023439083,
+          "n_ch": 31.048000000000002,
+          "n_ch_std": 0.6078815674125999,
+          "max_drain_ratio": 0.12601206380700172,
+          "max_drain_ratio_std": 0.0020826488939373966,
+          "route_length_m": 4570.226789855189,
+          "route_length_m_std": 39.07659331940128,
+          "time_ms": 143.6103238405194,
+          "time_ms_std": 9.871615024098116
+        }
+      }
+    },
+    "w50": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 67797.03355768441,
+          "uav_energy_J": 40087.28617359707,
+          "raw_wsn_energy_J": 359.19544005904953,
+          "node_energy_J": 554.1949476817466,
+          "n_ch": 11.14,
+          "max_drain_ratio": 0.2358565909317634,
+          "route_length_m": 3614.1649436861853,
+          "time_ms": 2.072874093428254
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 62188.56773139027,
+          "uav_energy_J": 46534.85132957043,
+          "raw_wsn_energy_J": 204.7126467034738,
+          "node_energy_J": 313.07432803639654,
+          "n_ch": 16.6,
+          "max_drain_ratio": 0.16280995561880077,
+          "route_length_m": 4312.216536166469,
+          "time_ms": 5.462427196325734
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 64177.93426787056,
+          "uav_energy_J": 41169.14890921784,
+          "raw_wsn_energy_J": 302.48480212246153,
+          "node_energy_J": 460.1757071730546,
+          "n_ch": 12.56,
+          "max_drain_ratio": 0.20571649939065675,
+          "route_length_m": 3731.293811278241,
+          "time_ms": 186.45740703796037
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 62897.27651419731,
+          "weighted_energy_J_std": 389.57165754151964,
+          "uav_energy_J": 49980.97955956626,
+          "uav_energy_J_std": 667.8485747217345,
+          "raw_wsn_energy_J": 172.41851180773932,
+          "raw_wsn_energy_J_std": 4.180584338857137,
+          "node_energy_J": 258.32593909262096,
+          "node_energy_J_std": 7.360819370396111,
+          "n_ch": 34.736000000000004,
+          "n_ch_std": 1.468087190871167,
+          "max_drain_ratio": 0.17951079215953597,
+          "max_drain_ratio_std": 0.008383118258598216,
+          "route_length_m": 4685.314789638353,
+          "route_length_m_std": 72.30524234226434,
+          "time_ms": 55.89088808582164,
+          "time_ms_std": 6.693376408924503
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 60813.17557251826,
+          "weighted_energy_J_std": 371.6303389105739,
+          "uav_energy_J": 47689.44923601697,
+          "uav_energy_J_std": 539.5408816558669,
+          "raw_wsn_energy_J": 174.22546385482588,
+          "raw_wsn_energy_J_std": 4.889163727992378,
+          "node_energy_J": 262.47452673002584,
+          "node_energy_J_std": 6.928478924109516,
+          "n_ch": 30.595999999999997,
+          "n_ch_std": 1.488381671480807,
+          "max_drain_ratio": 0.17256263663246751,
+          "max_drain_ratio_std": 0.005795520066259138,
+          "route_length_m": 4437.220144159899,
+          "route_length_m_std": 58.41389152914055,
+          "time_ms": 45.27861457155086,
+          "time_ms_std": 7.378852649124028
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 61404.55948507987,
+          "weighted_energy_J_std": 256.59431768644623,
+          "uav_energy_J": 49051.23405801907,
+          "uav_energy_J_std": 869.6446670271291,
+          "raw_wsn_energy_J": 163.64264239236152,
+          "raw_wsn_energy_J_std": 8.188048381778268,
+          "node_energy_J": 247.06650854121617,
+          "node_energy_J_std": 12.790497616219938,
+          "n_ch": 32.32,
+          "n_ch_std": 0.8841945487278245,
+          "max_drain_ratio": 0.16143052647685313,
+          "max_drain_ratio_std": 0.0041346170322492035,
+          "route_length_m": 4584.655034791964,
+          "route_length_m_std": 94.15288252618346,
+          "time_ms": 38.36947540822439,
+          "time_ms_std": 2.7469280931230675
+        },
+        "AeroGraph+JPR": {
+          "weighted_energy_J": 57546.11073359469,
+          "weighted_energy_J_std": 97.82233033079385,
+          "uav_energy_J": 43312.18395224551,
+          "uav_energy_J_std": 337.53592194902143,
+          "raw_wsn_energy_J": 188.58774774544526,
+          "raw_wsn_energy_J_std": 3.017071323591905,
+          "node_energy_J": 284.6785356269836,
+          "node_energy_J_std": 5.365457220682381,
+          "n_ch": 26.288,
+          "n_ch_std": 0.5402962150524464,
+          "max_drain_ratio": 0.1656488142549724,
+          "max_drain_ratio_std": 0.0042977463227780455,
+          "route_length_m": 3963.311478155262,
+          "route_length_m_std": 36.54363812322635,
+          "time_ms": 56.58823089930229,
+          "time_ms_std": 4.160684548744078
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 56009.87389215422,
+          "weighted_energy_J_std": 131.50396212147103,
+          "uav_energy_J": 41632.39841112365,
+          "uav_energy_J_std": 436.2968867433759,
+          "raw_wsn_energy_J": 191.36922458349446,
+          "raw_wsn_energy_J_std": 4.716304442797462,
+          "node_energy_J": 287.5495096206112,
+          "node_energy_J_std": 7.186326089098145,
+          "n_ch": 24.303999999999995,
+          "n_ch_std": 0.9372726390970769,
+          "max_drain_ratio": 0.16572392418262455,
+          "max_drain_ratio_std": 0.0075735015211070445,
+          "route_length_m": 3781.447946164565,
+          "route_length_m_std": 47.23608512947621,
+          "time_ms": 148.95084887673147,
+          "time_ms_std": 5.9458118799358255
+        }
+      }
+    },
+    "R260": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 110347.58144239396,
+          "uav_energy_J": 36870.04741260367,
+          "raw_wsn_energy_J": 480.25498265078056,
+          "node_energy_J": 734.7753402979029,
+          "n_ch": 8.38,
+          "max_drain_ratio": 0.3088049532132062,
+          "route_length_m": 3265.847619832528,
+          "time_ms": 1.3397755194455385
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 78981.26205000705,
+          "uav_energy_J": 45881.14014539025,
+          "raw_wsn_energy_J": 217.03147730038836,
+          "node_energy_J": 331.00121904616805,
+          "n_ch": 16.04,
+          "max_drain_ratio": 0.1896076140084173,
+          "route_length_m": 4241.441891459483,
+          "time_ms": 7.396955217700452
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 90518.22815466838,
+          "uav_energy_J": 38802.338036265,
+          "raw_wsn_energy_J": 341.09903994912565,
+          "node_energy_J": 517.1589011840338,
+          "n_ch": 11.28,
+          "max_drain_ratio": 0.24911851971374685,
+          "route_length_m": 3475.048847637395,
+          "time_ms": 198.8403013604693
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 81195.7906890107,
+          "weighted_energy_J_std": 761.2472943511677,
+          "uav_energy_J": 46236.96516376829,
+          "uav_energy_J_std": 835.6951657552692,
+          "raw_wsn_energy_J": 232.50902978929352,
+          "raw_wsn_energy_J_std": 7.870545758254635,
+          "node_energy_J": 349.58825525242406,
+          "node_energy_J_std": 12.61005610794086,
+          "n_ch": 31.380000000000003,
+          "n_ch_std": 1.4618481453283705,
+          "max_drain_ratio": 0.24730532934402177,
+          "max_drain_ratio_std": 0.008816955230787994,
+          "route_length_m": 4279.96561548777,
+          "route_length_m_std": 90.47730843682658,
+          "time_ms": 55.46224955888465,
+          "time_ms_std": 8.198852723912848
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 80650.66516248646,
+          "weighted_energy_J_std": 1018.2393163347668,
+          "uav_energy_J": 44105.06123878308,
+          "uav_energy_J_std": 740.2233769587214,
+          "raw_wsn_energy_J": 241.79604459521548,
+          "raw_wsn_energy_J_std": 10.394265924608245,
+          "node_energy_J": 365.45603923703385,
+          "node_energy_J_std": 15.120503261339659,
+          "n_ch": 27.416000000000004,
+          "n_ch_std": 1.4209433486244274,
+          "max_drain_ratio": 0.24332315146149686,
+          "max_drain_ratio_std": 0.01144886110988194,
+          "route_length_m": 4049.1530693792347,
+          "route_length_m_std": 80.14096710576997,
+          "time_ms": 38.71059654140845,
+          "time_ms_std": 3.2138612323048767
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 79530.30792216874,
+          "weighted_energy_J_std": 851.1508169088353,
+          "uav_energy_J": 45469.92267128495,
+          "uav_energy_J_std": 496.73799328141934,
+          "raw_wsn_energy_J": 225.57413158059904,
+          "raw_wsn_energy_J_std": 7.867255364123694,
+          "node_energy_J": 340.60385250883786,
+          "node_energy_J_std": 12.037268740938641,
+          "n_ch": 29.267999999999994,
+          "n_ch_std": 1.1082057570686064,
+          "max_drain_ratio": 0.2254519960062864,
+          "max_drain_ratio_std": 0.008114544560703471,
+          "route_length_m": 4196.921052086656,
+          "route_length_m_std": 53.77979731376747,
+          "time_ms": 26.72663980186917,
+          "time_ms_std": 1.6894223466607436
+        },
+        "AeroGraph+JPR": {
+          "weighted_energy_J": 75583.7380792325,
+          "weighted_energy_J_std": 736.7722667044014,
+          "uav_energy_J": 43093.797525034344,
+          "uav_energy_J_std": 305.214471605149,
+          "raw_wsn_energy_J": 215.55308770272723,
+          "raw_wsn_energy_J_std": 6.158022896660586,
+          "node_energy_J": 324.8994055419816,
+          "node_energy_J_std": 9.997994062698531,
+          "n_ch": 26.976,
+          "n_ch_std": 0.9416368726850076,
+          "max_drain_ratio": 0.19981616568787736,
+          "max_drain_ratio_std": 0.009948023874530433,
+          "route_length_m": 3939.6676700504904,
+          "route_length_m_std": 33.044326470220696,
+          "time_ms": 38.537788811605424,
+          "time_ms_std": 2.650267336752899
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 72523.22129934198,
+          "weighted_energy_J_std": 186.73444873208084,
+          "uav_energy_J": 43363.90560205158,
+          "uav_energy_J_std": 588.3660267403033,
+          "raw_wsn_energy_J": 194.21288972217832,
+          "raw_wsn_energy_J_std": 4.865373725138866,
+          "node_energy_J": 291.593156972904,
+          "node_energy_J_std": 7.233487459033296,
+          "n_ch": 25.828000000000003,
+          "n_ch_std": 0.6827298147876658,
+          "max_drain_ratio": 0.18250737852196275,
+          "max_drain_ratio_std": 0.006069003851992249,
+          "route_length_m": 3968.911170308723,
+          "route_length_m_std": 63.699990925545166,
+          "time_ms": 108.15669868444093,
+          "time_ms_std": 4.201990061861136
+        }
+      }
+    },
+    "R180": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 84345.87261179647,
+          "uav_energy_J": 44779.47143227317,
+          "raw_wsn_energy_J": 256.17212108732804,
+          "node_energy_J": 395.66401179523297,
+          "n_ch": 14.72,
+          "max_drain_ratio": 0.16264571334523356,
+          "route_length_m": 4122.168711433591,
+          "time_ms": 4.382645876612514
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 76157.9621785864,
+          "uav_energy_J": 48154.19614896294,
+          "raw_wsn_energy_J": 182.08911797990626,
+          "node_energy_J": 280.03766029623455,
+          "n_ch": 18.38,
+          "max_drain_ratio": 0.13683520735786264,
+          "route_length_m": 4487.5363976345425,
+          "time_ms": 8.105712787946686
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 78782.96161368793,
+          "uav_energy_J": 45859.283140296604,
+          "raw_wsn_energy_J": 215.0376526455419,
+          "node_energy_J": 329.2367847339133,
+          "n_ch": 17.0,
+          "max_drain_ratio": 0.15050930490527964,
+          "route_length_m": 4239.075522629797,
+          "time_ms": 287.7424880419858
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 73741.26326842429,
+          "weighted_energy_J_std": 202.77614100835999,
+          "uav_energy_J": 55333.84909630866,
+          "uav_energy_J_std": 583.6356665232194,
+          "raw_wsn_energy_J": 123.66314697007729,
+          "raw_wsn_energy_J_std": 3.187033887000709,
+          "node_energy_J": 184.07414172115625,
+          "node_energy_J_std": 6.180077750535985,
+          "n_ch": 39.303999999999995,
+          "n_ch_std": 1.479148403643124,
+          "max_drain_ratio": 0.1218137641037043,
+          "max_drain_ratio_std": 0.006350741971450846,
+          "route_length_m": 5264.848150538236,
+          "route_length_m_std": 63.187854110691795,
+          "time_ms": 70.9438455561176,
+          "time_ms_std": 7.39394048452131
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 71038.89675548606,
+          "weighted_energy_J_std": 365.963756080958,
+          "uav_energy_J": 52178.13521328767,
+          "uav_energy_J_std": 577.6606865981391,
+          "raw_wsn_energy_J": 125.3579699231993,
+          "raw_wsn_energy_J_std": 2.4622222824886304,
+          "node_energy_J": 188.6076154219839,
+          "node_energy_J_std": 3.0719108350163395,
+          "n_ch": 34.944,
+          "n_ch_std": 1.3779985486204243,
+          "max_drain_ratio": 0.11553017352668413,
+          "max_drain_ratio_std": 0.0022025977805180106,
+          "route_length_m": 4923.191874383492,
+          "route_length_m_std": 62.54096739441329,
+          "time_ms": 51.543835051357746,
+          "time_ms_std": 1.7080214029289162
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 71539.34900651917,
+          "weighted_energy_J_std": 533.329064558752,
+          "uav_energy_J": 53461.77351738635,
+          "uav_energy_J_std": 531.20827711739,
+          "raw_wsn_energy_J": 120.15339917201615,
+          "raw_wsn_energy_J_std": 3.4673756756791514,
+          "node_energy_J": 180.77575489132812,
+          "node_energy_J_std": 5.481655488002323,
+          "n_ch": 35.808,
+          "n_ch_std": 0.7663680577894677,
+          "max_drain_ratio": 0.11060694734941864,
+          "max_drain_ratio_std": 0.00308617036472127,
+          "route_length_m": 5062.166160128343,
+          "route_length_m_std": 57.511754408090155,
+          "time_ms": 32.23598533519544,
+          "time_ms_std": 1.8470598594837095
+        },
+        "AeroGraph+JPR": {
+          "weighted_energy_J": 67811.43718653177,
+          "weighted_energy_J_std": 300.268274361998,
+          "uav_energy_J": 48878.51509740729,
+          "uav_energy_J_std": 156.67153317152807,
+          "raw_wsn_energy_J": 126.27347520702514,
+          "raw_wsn_energy_J_std": 2.415896686084913,
+          "node_energy_J": 189.3292208912448,
+          "node_energy_J_std": 3.9378800310303883,
+          "n_ch": 32.284000000000006,
+          "n_ch_std": 0.5845340024327059,
+          "max_drain_ratio": 0.10354510854058482,
+          "max_drain_ratio_std": 0.0017428996683307519,
+          "route_length_m": 4565.955457107992,
+          "route_length_m_std": 16.96218814095845,
+          "time_ms": 51.80455638305284,
+          "time_ms_std": 2.8317317829299724
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 66620.44456582051,
+          "weighted_energy_J_std": 147.81703618586857,
+          "uav_energy_J": 47862.65348662478,
+          "uav_energy_J_std": 194.65286763557276,
+          "raw_wsn_energy_J": 125.24894535382491,
+          "raw_wsn_energy_J_std": 1.8303478316361042,
+          "node_energy_J": 187.57791079195732,
+          "node_energy_J_std": 2.796288816395182,
+          "n_ch": 31.416000000000004,
+          "n_ch_std": 0.4116794869798581,
+          "max_drain_ratio": 0.10277602519858606,
+          "max_drain_ratio_std": 0.003432078711222041,
+          "route_length_m": 4455.972262213197,
+          "route_length_m_std": 21.074272372104012,
+          "time_ms": 134.5085985113401,
+          "time_ms_std": 6.18931629436751
+        }
+      }
+    }
+  },
+  "exp5_robustness": {
+    "pre_failure": {
+      "10pct": {
+        "baselines": {
+          "Greedy+2opt": {
+            "weighted_energy_J": 88508.64142536864,
+            "uav_energy_J": 39992.17865230073,
+            "raw_wsn_energy_J": 312.83558387940025,
+            "node_energy_J": 485.1646277306789,
+            "n_ch": 11.06,
+            "max_drain_ratio": 0.2162450161881295,
+            "route_length_m": 3675.9327806802366,
+            "time_ms": 2.457047823118046
+          },
+          "K-means-Repair+2opt": {
+            "weighted_energy_J": 73565.23147146263,
+            "uav_energy_J": 44836.37530269966,
+            "raw_wsn_energy_J": 187.25840017515264,
+            "node_energy_J": 287.28856168762974,
+            "n_ch": 15.78,
+            "max_drain_ratio": 0.1666569444971432,
+            "route_length_m": 4200.394202053515,
+            "time_ms": 5.297859640559182
+          },
+          "ACO-Joint": {
+            "weighted_energy_J": 79494.55273978706,
+            "uav_energy_J": 41339.87414113915,
+            "raw_wsn_energy_J": 249.50204194542385,
+            "node_energy_J": 381.54678598647916,
+            "n_ch": 13.54,
+            "max_drain_ratio": 0.18775825784836153,
+            "route_length_m": 3821.8422766533913,
+            "time_ms": 187.4286898970604
+          }
+        },
+        "neural": {
+          "Seq2Seq-RL": {
+            "weighted_energy_J": 72612.107531077,
+            "weighted_energy_J_std": 460.2114295105436,
+            "uav_energy_J": 49446.635693452336,
+            "uav_energy_J_std": 588.7607141697551,
+            "raw_wsn_energy_J": 154.6936581354997,
+            "raw_wsn_energy_J_std": 3.5557565816269183,
+            "node_energy_J": 231.65471837624668,
+            "node_energy_J_std": 6.461868614305443,
+            "n_ch": 32.712,
+            "n_ch_std": 1.2752725198952566,
+            "max_drain_ratio": 0.17388518834693203,
+            "max_drain_ratio_std": 0.007477187209185352,
+            "route_length_m": 4699.52829836151,
+            "route_length_m_std": 63.74272212437705,
+            "time_ms": 53.44304105010815,
+            "time_ms_std": 8.101456418737795
+          },
+          "GAT-DRL": {
+            "weighted_energy_J": 70706.33315391748,
+            "weighted_energy_J_std": 399.2972542443225,
+            "uav_energy_J": 46553.288971824586,
+            "uav_energy_J_std": 734.3624038959674,
+            "raw_wsn_energy_J": 159.98473203432962,
+            "raw_wsn_energy_J_std": 6.713261020317564,
+            "node_energy_J": 241.53044182092907,
+            "node_energy_J_std": 9.737379065416468,
+            "n_ch": 29.048000000000002,
+            "n_ch_std": 1.5905722240753488,
+            "max_drain_ratio": 0.17040996402306066,
+            "max_drain_ratio_std": 0.004237092273081547,
+            "route_length_m": 4386.277445090381,
+            "route_length_m_std": 79.50642344766486,
+            "time_ms": 45.39902238524519,
+            "time_ms_std": 6.932132903749514
+          },
+          "GAT-DRL-S16+JPR": {
+            "weighted_energy_J": 65705.94030931676,
+            "weighted_energy_J_std": 287.33059841186457,
+            "uav_energy_J": 43917.94595956354,
+            "uav_energy_J_std": 330.42008250632904,
+            "raw_wsn_energy_J": 145.20022025962265,
+            "raw_wsn_energy_J_std": 3.17797898931057,
+            "node_energy_J": 217.87994349753208,
+            "node_energy_J_std": 4.4104181044775705,
+            "n_ch": 26.288,
+            "n_ch_std": 0.5940707028628829,
+            "max_drain_ratio": 0.1422249110416211,
+            "max_drain_ratio_std": 0.003913657687947305,
+            "route_length_m": 4100.9596015419065,
+            "route_length_m_std": 35.77323519830112,
+            "time_ms": 319.01853289525025,
+            "time_ms_std": 45.88110859030563
+          },
+          "AeroGraph-Uni": {
+            "weighted_energy_J": 70849.11688242939,
+            "weighted_energy_J_std": 569.8744213258293,
+            "uav_energy_J": 46454.37826777999,
+            "uav_energy_J_std": 482.45966863973854,
+            "raw_wsn_energy_J": 161.8279417521786,
+            "raw_wsn_energy_J_std": 5.35762520256923,
+            "node_energy_J": 243.94738614649418,
+            "node_energy_J_std": 7.295907622835739,
+            "n_ch": 29.056,
+            "n_ch_std": 1.3840809224897217,
+            "max_drain_ratio": 0.1699873171536593,
+            "max_drain_ratio_std": 0.0020672080785890334,
+            "route_length_m": 4375.568786425999,
+            "route_length_m_std": 52.23394131805984,
+            "time_ms": 28.665365017019212,
+            "time_ms_std": 3.3171975068946695
+          },
+          "AeroGraph-Uni-S16+JPR": {
+            "weighted_energy_J": 65765.78147434222,
+            "weighted_energy_J_std": 251.5914469886659,
+            "uav_energy_J": 43765.64858832536,
+            "uav_energy_J_std": 320.5835530739516,
+            "raw_wsn_energy_J": 147.16771052496344,
+            "raw_wsn_energy_J_std": 3.092509755804495,
+            "node_energy_J": 220.00132886016848,
+            "node_energy_J_std": 3.8466771870161804,
+            "n_ch": 26.419999999999998,
+            "n_ch_std": 1.2107848694132253,
+            "max_drain_ratio": 0.14041390501116258,
+            "max_drain_ratio_std": 0.003109836280081694,
+            "route_length_m": 4084.470986079855,
+            "route_length_m_std": 34.708274260545835,
+            "time_ms": 94.62307650153525,
+            "time_ms_std": 7.050412275164686
+          },
+          "AeroGraph": {
+            "weighted_energy_J": 70567.50223265623,
+            "weighted_energy_J_std": 288.7174260455055,
+            "uav_energy_J": 47800.690879501926,
+            "uav_energy_J_std": 347.781040469917,
+            "raw_wsn_energy_J": 150.82911215372533,
+            "raw_wsn_energy_J_std": 2.9072127186787644,
+            "node_energy_J": 227.66811353154304,
+            "node_energy_J_std": 4.064514196210703,
+            "n_ch": 30.556,
+            "n_ch_std": 0.7361249893869924,
+            "max_drain_ratio": 0.16129523148304545,
+            "max_drain_ratio_std": 0.004084365758154666,
+            "route_length_m": 4521.328563931794,
+            "route_length_m_std": 37.65283533576426,
+            "time_ms": 31.508896878454834,
+            "time_ms_std": 5.024373686170302
+          },
+          "AeroGraph-S16+JPR": {
+            "weighted_energy_J": 65548.46780319711,
+            "weighted_energy_J_std": 104.01531826534149,
+            "uav_energy_J": 44337.4453517663,
+            "uav_energy_J_std": 378.46668823529825,
+            "raw_wsn_energy_J": 141.4538145152697,
+            "raw_wsn_energy_J_std": 2.5365638978314333,
+            "node_energy_J": 212.11022451430804,
+            "node_energy_J_std": 4.168607758896455,
+            "n_ch": 27.192,
+            "n_ch_std": 0.8026954590627753,
+            "max_drain_ratio": 0.13569719505676414,
+            "max_drain_ratio_std": 0.006377122983745232,
+            "route_length_m": 4146.377090421463,
+            "route_length_m_std": 40.97504531282357,
+            "time_ms": 100.5440075644292,
+            "time_ms_std": 6.6550932414620805
+          }
+        }
+      },
+      "20pct": {
+        "baselines": {
+          "Greedy+2opt": {
+            "weighted_energy_J": 84438.04532754593,
+            "uav_energy_J": 38886.85607283987,
+            "raw_wsn_energy_J": 292.6445512237577,
+            "node_energy_J": 455.5118925470605,
+            "n_ch": 10.74,
+            "max_drain_ratio": 0.23654194326880645,
+            "route_length_m": 3623.412290010901,
+            "time_ms": 1.9516309991013259
+          },
+          "K-means-Repair+2opt": {
+            "weighted_energy_J": 71034.96994775483,
+            "uav_energy_J": 43457.72635145464,
+            "raw_wsn_energy_J": 178.9065752920359,
+            "node_energy_J": 275.77243596300184,
+            "n_ch": 14.94,
+            "max_drain_ratio": 0.17359874428392139,
+            "route_length_m": 4118.28177947264,
+            "time_ms": 4.5061897020787
+          },
+          "ACO-Joint": {
+            "weighted_energy_J": 75638.2329228497,
+            "uav_energy_J": 40436.98745497111,
+            "raw_wsn_energy_J": 229.73909008364714,
+            "node_energy_J": 352.01245467878596,
+            "n_ch": 12.86,
+            "max_drain_ratio": 0.20858338035286525,
+            "route_length_m": 3791.2386948123913,
+            "time_ms": 183.77004452049732
+          }
+        },
+        "neural": {
+          "Seq2Seq-RL": {
+            "weighted_energy_J": 68594.20041769951,
+            "weighted_energy_J_std": 400.18702016025077,
+            "uav_energy_J": 47636.990341857,
+            "uav_energy_J_std": 829.2877928596557,
+            "raw_wsn_energy_J": 140.64091945265093,
+            "raw_wsn_energy_J_std": 4.017735101811826,
+            "node_energy_J": 209.57210075842514,
+            "node_energy_J_std": 7.931037288522049,
+            "n_ch": 30.395999999999997,
+            "n_ch_std": 1.3190451091604114,
+            "max_drain_ratio": 0.17683834270579105,
+            "max_drain_ratio_std": 0.006219959247993888,
+            "route_length_m": 4570.753652702659,
+            "route_length_m_std": 89.78360829651021,
+            "time_ms": 60.37021041638218,
+            "time_ms_std": 41.647915819095964
+          },
+          "GAT-DRL": {
+            "weighted_energy_J": 66624.59228735321,
+            "weighted_energy_J_std": 363.3538228996517,
+            "uav_energy_J": 45464.26132978389,
+            "uav_energy_J_std": 399.8956916628382,
+            "raw_wsn_energy_J": 139.79652052366686,
+            "raw_wsn_energy_J_std": 5.160733070689461,
+            "node_energy_J": 211.60330957569317,
+            "node_energy_J_std": 6.49246423556837,
+            "n_ch": 27.344,
+            "n_ch_std": 1.0603207062016662,
+            "max_drain_ratio": 0.17509110113264342,
+            "max_drain_ratio_std": 0.007252524103442727,
+            "route_length_m": 4335.5211408604755,
+            "route_length_m_std": 43.29507614709891,
+            "time_ms": 42.23879028297961,
+            "time_ms_std": 3.857541359204433
+          },
+          "GAT-DRL-S16+JPR": {
+            "weighted_energy_J": 62513.422394110494,
+            "weighted_energy_J_std": 165.99353938435937,
+            "uav_energy_J": 42756.378936723086,
+            "uav_energy_J_std": 307.18734636832636,
+            "raw_wsn_energy_J": 131.9839950397584,
+            "raw_wsn_energy_J_std": 2.8561861232506223,
+            "node_energy_J": 197.5704345738741,
+            "node_energy_J_std": 3.859683289967761,
+            "n_ch": 24.955999999999996,
+            "n_ch_std": 0.46268779970947915,
+            "max_drain_ratio": 0.14454131563458045,
+            "max_drain_ratio_std": 0.0028658197688518593,
+            "route_length_m": 4042.3497542984965,
+            "route_length_m_std": 33.25792157734793,
+            "time_ms": 277.06630074232817,
+            "time_ms_std": 17.380506375159687
+          },
+          "AeroGraph-Uni": {
+            "weighted_energy_J": 67288.01254976001,
+            "weighted_energy_J_std": 693.5648463116221,
+            "uav_energy_J": 45330.86937152313,
+            "uav_energy_J_std": 345.82000233674546,
+            "raw_wsn_energy_J": 145.74147672536338,
+            "raw_wsn_energy_J_std": 4.847869884418088,
+            "node_energy_J": 219.57143178236888,
+            "node_energy_J_std": 6.968918274714023,
+            "n_ch": 27.268,
+            "n_ch_std": 1.2605237006895194,
+            "max_drain_ratio": 0.18050811555408663,
+            "max_drain_ratio_std": 0.005580599218416863,
+            "route_length_m": 4321.079337383434,
+            "route_length_m_std": 37.440521732308746,
+            "time_ms": 37.70201158290729,
+            "time_ms_std": 10.539644210327586
+          },
+          "AeroGraph-Uni-S16+JPR": {
+            "weighted_energy_J": 62539.847108565235,
+            "weighted_energy_J_std": 409.2749376718303,
+            "uav_energy_J": 42949.480693802594,
+            "uav_energy_J_std": 282.48105402779004,
+            "raw_wsn_energy_J": 131.6160235539663,
+            "raw_wsn_energy_J_std": 4.352711316067719,
+            "node_energy_J": 195.90366414762633,
+            "node_energy_J_std": 6.128028318102753,
+            "n_ch": 25.42,
+            "n_ch_std": 0.9255268769733269,
+            "max_drain_ratio": 0.1436195435708594,
+            "max_drain_ratio_std": 0.006465299308698457,
+            "route_length_m": 4063.256094254629,
+            "route_length_m_std": 30.58307203408778,
+            "time_ms": 121.48351384466514,
+            "time_ms_std": 34.18573689155522
+          },
+          "AeroGraph": {
+            "weighted_energy_J": 66759.20707631376,
+            "weighted_energy_J_std": 385.43851998198335,
+            "uav_energy_J": 46417.381002938826,
+            "uav_energy_J_std": 823.3925062725214,
+            "raw_wsn_energy_J": 134.7830674051549,
+            "raw_wsn_energy_J_std": 3.2552355876223897,
+            "node_energy_J": 203.41826073374924,
+            "node_energy_J_std": 5.06339706437878,
+            "n_ch": 28.616000000000003,
+            "n_ch_std": 0.6482900585386143,
+            "max_drain_ratio": 0.16877606505510614,
+            "max_drain_ratio_std": 0.004236048467123508,
+            "route_length_m": 4438.71152196949,
+            "route_length_m_std": 89.1453496530185,
+            "time_ms": 32.19503252371214,
+            "time_ms_std": 2.1043301922820845
+          },
+          "AeroGraph-S16+JPR": {
+            "weighted_energy_J": 62546.47497801196,
+            "weighted_energy_J_std": 181.79162551636063,
+            "uav_energy_J": 43290.93199587781,
+            "uav_energy_J_std": 170.98282201683384,
+            "raw_wsn_energy_J": 128.53602431946447,
+            "raw_wsn_energy_J_std": 1.1231523810146917,
+            "node_energy_J": 192.55542982134153,
+            "node_energy_J_std": 2.0833507991406095,
+            "n_ch": 25.776,
+            "n_ch_std": 0.40630038149133046,
+            "max_drain_ratio": 0.14081981501718194,
+            "max_drain_ratio_std": 0.004046789365544114,
+            "route_length_m": 4100.223634620971,
+            "route_length_m_std": 18.511613036596476,
+            "time_ms": 105.01283313380554,
+            "time_ms_std": 6.48107268714531
+          }
+        }
+      }
+    },
+    "mid_replan": {
+      "10pct": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 95832.75031443071,
+          "replan_ms": 0.8419085911009461
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 81994.72260007479,
+          "replan_ms": 2.4180979828815907
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 88084.45504747878,
+          "replan_ms": 101.44731622422114
+        },
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 81896.77427276979,
+          "weighted_energy_J_std": 470.8029091526031,
+          "replan_ms": 27.06310970033519,
+          "replan_ms_std": 2.148395121579935
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 79346.80207040082,
+          "weighted_energy_J_std": 671.9993515771781,
+          "replan_ms": 21.0027442954015,
+          "replan_ms_std": 1.4243843748139742
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 79540.58295344953,
+          "weighted_energy_J_std": 500.1520198512884,
+          "replan_ms": 21.346641176147386,
+          "replan_ms_std": 13.66938752200144
+        },
+        "AeroGraph+2opt": {
+          "weighted_energy_J": 84606.46869991571,
+          "weighted_energy_J_std": 569.2365908280548,
+          "replan_ms": 17.570079028606415,
+          "replan_ms_std": 1.1246256306021545
+        }
+      },
+      "20pct": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 93622.62827943191,
+          "replan_ms": 0.7199589197989553
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 80540.29591506971,
+          "replan_ms": 2.168841982493177
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 85509.2722390312,
+          "replan_ms": 99.72998673911206
+        },
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 80321.06823223895,
+          "weighted_energy_J_std": 294.2619007307283,
+          "replan_ms": 22.567667574388906,
+          "replan_ms_std": 0.7878583603415197
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 77688.6581271846,
+          "weighted_energy_J_std": 435.42420746972186,
+          "replan_ms": 22.364912391174585,
+          "replan_ms_std": 3.05559160998206
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 78174.64367181982,
+          "weighted_energy_J_std": 469.1573722152707,
+          "replan_ms": 15.860397597309202,
+          "replan_ms_std": 1.2982518269392074
+        },
+        "AeroGraph+2opt": {
+          "weighted_energy_J": 83056.3738070007,
+          "weighted_energy_J_std": 541.3979388255254,
+          "replan_ms": 18.466536479536444,
+          "replan_ms_std": 1.2317387852261807
+        }
+      }
+    },
+    "wind": {
+      "4ms": {
+        "baselines": {
+          "Greedy+2opt": {
+            "weighted_energy_J": 95909.28440107433
+          },
+          "K-means-Repair+2opt": {
+            "weighted_energy_J": 78408.00596961167
+          },
+          "ACO-Joint": {
+            "weighted_energy_J": 86581.90171114978
+          }
+        },
+        "neural": {
+          "Seq2Seq-RL": {
+            "weighted_energy_J": 77515.39982746667,
+            "weighted_energy_J_std": 327.1177898097817
+          },
+          "GAT-DRL": {
+            "weighted_energy_J": 75384.45827889226,
+            "weighted_energy_J_std": 347.5213052480197
+          },
+          "GAT-DRL-S16+JPR": {
+            "weighted_energy_J": 69976.63710713323,
+            "weighted_energy_J_std": 402.3072845674438
+          },
+          "AeroGraph": {
+            "weighted_energy_J": 75542.00752201807,
+            "weighted_energy_J_std": 681.2248395267819
+          },
+          "AeroGraph-S16+JPR": {
+            "weighted_energy_J": 69890.29761237741,
+            "weighted_energy_J_std": 172.77490108127984
+          }
+        }
+      },
+      "8ms": {
+        "baselines": {
+          "Greedy+2opt": {
+            "weighted_energy_J": 99285.24804398039
+          },
+          "K-means-Repair+2opt": {
+            "weighted_energy_J": 82591.26510881419
+          },
+          "ACO-Joint": {
+            "weighted_energy_J": 90252.31188219288
+          }
+        },
+        "neural": {
+          "Seq2Seq-RL": {
+            "weighted_energy_J": 82126.13318604091,
+            "weighted_energy_J_std": 284.8798304462379
+          },
+          "GAT-DRL": {
+            "weighted_energy_J": 79628.63134319887,
+            "weighted_energy_J_std": 340.7050636999369
+          },
+          "GAT-DRL-S16+JPR": {
+            "weighted_energy_J": 73936.12673051585,
+            "weighted_energy_J_std": 379.7472827809638
+          },
+          "AeroGraph": {
+            "weighted_energy_J": 79945.77245934475,
+            "weighted_energy_J_std": 693.1026307589901
+          },
+          "AeroGraph-S16+JPR": {
+            "weighted_energy_J": 73922.74458866296,
+            "weighted_energy_J_std": 137.96799023797294
+          }
+        }
+      }
+    },
+    "bursty": {
+      "baselines": {
+        "Greedy+2opt": {
+          "weighted_energy_J": 90989.680975973,
+          "uav_energy_J": 40167.322673656665,
+          "raw_wsn_energy_J": 328.6489188594033,
+          "node_energy_J": 508.22358302316354,
+          "n_ch": 11.24,
+          "max_drain_ratio": 0.41892650881705257,
+          "route_length_m": 3676.9809708071225,
+          "time_ms": 3.207281017675996
+        },
+        "K-means-Repair+2opt": {
+          "weighted_energy_J": 74814.08232923993,
+          "uav_energy_J": 45220.74334390039,
+          "raw_wsn_energy_J": 193.3857829745685,
+          "node_energy_J": 295.9333898533954,
+          "n_ch": 16.56,
+          "max_drain_ratio": 0.26623822191446717,
+          "route_length_m": 4224.094223795083,
+          "time_ms": 8.673872681101784
+        },
+        "ACO-Joint": {
+          "weighted_energy_J": 79901.09383509363,
+          "uav_energy_J": 41034.03289378685,
+          "raw_wsn_energy_J": 254.15070767968098,
+          "node_energy_J": 388.67060941306795,
+          "n_ch": 13.4,
+          "max_drain_ratio": 0.3216162724558654,
+          "route_length_m": 3770.8161527316197,
+          "time_ms": 259.6031408221461
+        }
+      },
+      "neural": {
+        "Seq2Seq-RL": {
+          "weighted_energy_J": 72094.5197667942,
+          "weighted_energy_J_std": 585.8467498023683,
+          "uav_energy_J": 50670.306358569374,
+          "uav_energy_J_std": 835.100361075368,
+          "raw_wsn_energy_J": 141.88363608647106,
+          "raw_wsn_energy_J_std": 3.602075690425819,
+          "node_energy_J": 214.24213408224819,
+          "node_energy_J_std": 6.69171243411879,
+          "n_ch": 28.032,
+          "n_ch_std": 3.7944854723664445,
+          "max_drain_ratio": 0.2612458913578498,
+          "max_drain_ratio_std": 0.02729938862656147,
+          "route_length_m": 4814.096193327261,
+          "route_length_m_std": 90.41291135917457,
+          "time_ms": 90.4078007505741,
+          "time_ms_std": 99.16457755714771
+        },
+        "GAT-DRL": {
+          "weighted_energy_J": 70480.84783559306,
+          "weighted_energy_J_std": 1124.873265095022,
+          "uav_energy_J": 48980.763298223166,
+          "uav_energy_J_std": 1058.7726472585146,
+          "raw_wsn_energy_J": 140.1700459745577,
+          "raw_wsn_energy_J_std": 4.742678136401067,
+          "node_energy_J": 215.00084537369884,
+          "node_energy_J_std": 8.098919972208481,
+          "n_ch": 24.876,
+          "n_ch_std": 1.7760855835234965,
+          "max_drain_ratio": 0.2725457040971623,
+          "max_drain_ratio_std": 0.014325754233007582,
+          "route_length_m": 4631.1762545119045,
+          "route_length_m_std": 114.62899786420122,
+          "time_ms": 36.8627805528231,
+          "time_ms_std": 3.687020562983826
+        },
+        "GAT-DRL-S16+JPR": {
+          "weighted_energy_J": 64077.02882964232,
+          "weighted_energy_J_std": 362.3420074883879,
+          "uav_energy_J": 44177.991457357486,
+          "uav_energy_J_std": 202.58858654849044,
+          "raw_wsn_energy_J": 132.05135453208305,
+          "raw_wsn_energy_J_std": 3.2646896755175567,
+          "node_energy_J": 198.99037372284823,
+          "node_energy_J_std": 5.3272912505211245,
+          "n_ch": 23.636000000000003,
+          "n_ch_std": 1.1852763390872192,
+          "max_drain_ratio": 0.19898717716265396,
+          "max_drain_ratio_std": 0.008266119888160903,
+          "route_length_m": 4111.199728376337,
+          "route_length_m_std": 21.933440304590995,
+          "time_ms": 262.3792660746258,
+          "time_ms_std": 25.506863496110196
+        },
+        "AeroGraph": {
+          "weighted_energy_J": 69615.96058043506,
+          "weighted_energy_J_std": 890.321209223688,
+          "uav_energy_J": 49128.07263153312,
+          "uav_energy_J_std": 283.3585108399007,
+          "raw_wsn_energy_J": 134.39648160179829,
+          "raw_wsn_energy_J_std": 5.066894355587292,
+          "node_energy_J": 204.8788794890194,
+          "node_energy_J_std": 8.359691277049402,
+          "n_ch": 26.836000000000002,
+          "n_ch_std": 2.630148284793083,
+          "max_drain_ratio": 0.255581939169262,
+          "max_drain_ratio_std": 0.01938732751780039,
+          "route_length_m": 4647.124835443878,
+          "route_length_m_std": 30.678070705711956,
+          "time_ms": 29.67269096360542,
+          "time_ms_std": 4.332597408323412
+        },
+        "AeroGraph-S16+JPR": {
+          "weighted_energy_J": 63866.04114523609,
+          "weighted_energy_J_std": 241.57747697944936,
+          "uav_energy_J": 44644.80948374222,
+          "uav_energy_J_std": 274.5539544551278,
+          "raw_wsn_energy_J": 128.0664759659192,
+          "raw_wsn_energy_J_std": 2.8044632566542074,
+          "node_energy_J": 192.2123166149388,
+          "node_energy_J_std": 4.145239386969978,
+          "n_ch": 24.948,
+          "n_ch_std": 1.630864801263427,
+          "max_drain_ratio": 0.19134121287982475,
+          "max_drain_ratio_std": 0.0057281784451387015,
+          "route_length_m": 4161.740212858991,
+          "route_length_m_std": 29.724837282428204,
+          "time_ms": 95.03878786182031,
+          "time_ms_std": 7.584483107437979
+        }
+      }
+    }
+  },
+  "exp6_ablation_footprint": {
+    "ablation": {
+      "Uni-50": {
+        "AeroGraph": {
+          "weighted_energy_J": 54384.23499489554,
+          "weighted_energy_J_std": 117.61238479234466
+        },
+        "Abl_wo_G2G": {
+          "weighted_energy_J": 58460.90937122006,
+          "weighted_energy_J_std": 4279.1053429494405
+        },
+        "Abl_SumAgg": {
+          "weighted_energy_J": 91537.9922149906,
+          "weighted_energy_J_std": 12563.378472030086
+        },
+        "Abl_wo_Scale": {
+          "weighted_energy_J": 54909.02140250631,
+          "weighted_energy_J_std": 595.4962259102684
+        },
+        "Abl_wo_Aug": {
+          "weighted_energy_J": 54573.51032827479,
+          "weighted_energy_J_std": 263.8697662099861
+        }
+      },
+      "Uni-100": {
+        "AeroGraph": {
+          "weighted_energy_J": 74537.48879016141,
+          "weighted_energy_J_std": 680.1589229004057
+        },
+        "Abl_wo_G2G": {
+          "weighted_energy_J": 78919.04107068699,
+          "weighted_energy_J_std": 7073.181160322311
+        },
+        "Abl_SumAgg": {
+          "weighted_energy_J": 134802.31722956884,
+          "weighted_energy_J_std": 6161.35919581161
+        },
+        "Abl_wo_Scale": {
+          "weighted_energy_J": 75001.81106493197,
+          "weighted_energy_J_std": 366.800570122133
+        },
+        "Abl_wo_Aug": {
+          "weighted_energy_J": 74935.33872318213,
+          "weighted_energy_J_std": 719.5751372642045
+        }
+      },
+      "Uni-200": {
+        "AeroGraph": {
+          "weighted_energy_J": 108385.83706611977,
+          "weighted_energy_J_std": 1008.3094866897627
+        },
+        "Abl_wo_G2G": {
+          "weighted_energy_J": 116336.69463576488,
+          "weighted_energy_J_std": 8090.500564193319
+        },
+        "Abl_SumAgg": {
+          "weighted_energy_J": 195455.87331580222,
+          "weighted_energy_J_std": 2917.4859857135107
+        },
+        "Abl_wo_Scale": {
+          "weighted_energy_J": 109716.90974873364,
+          "weighted_energy_J_std": 570.0930659355076
+        },
+        "Abl_wo_Aug": {
+          "weighted_energy_J": 110801.46294323339,
+          "weighted_energy_J_std": 1878.022526347276
+        }
+      },
+      "Uni-300": {
+        "AeroGraph": {
+          "weighted_energy_J": 139026.59532949116,
+          "weighted_energy_J_std": 1122.4802919063534
+        },
+        "Abl_wo_G2G": {
+          "weighted_energy_J": 148753.0230433829,
+          "weighted_energy_J_std": 10423.012495205778
+        },
+        "Abl_SumAgg": {
+          "weighted_energy_J": 246876.84829680758,
+          "weighted_energy_J_std": 983.5739668617322
+        },
+        "Abl_wo_Scale": {
+          "weighted_energy_J": 140124.57056048376,
+          "weighted_energy_J_std": 2316.8698770530136
+        },
+        "Abl_wo_Aug": {
+          "weighted_energy_J": 143221.0052608242,
+          "weighted_energy_J_std": 2292.761043595762
+        }
+      },
+      "Clus-100": {
+        "AeroGraph": {
+          "weighted_energy_J": 55854.74922921039,
+          "weighted_energy_J_std": 808.9026464990783
+        },
+        "Abl_wo_G2G": {
+          "weighted_energy_J": 58625.76533324932,
+          "weighted_energy_J_std": 5005.942163131665
+        },
+        "Abl_SumAgg": {
+          "weighted_energy_J": 77493.00542786233,
+          "weighted_energy_J_std": 453.2772791345417
+        },
+        "Abl_wo_Scale": {
+          "weighted_energy_J": 57401.52090259554,
+          "weighted_energy_J_std": 794.8924470874229
+        },
+        "Abl_wo_Aug": {
+          "weighted_energy_J": 57442.8128000855,
+          "weighted_energy_J_std": 678.1572950077032
+        }
+      },
+      "Clus-200": {
+        "AeroGraph": {
+          "weighted_energy_J": 84084.49753283558,
+          "weighted_energy_J_std": 860.5239967355362
+        },
+        "Abl_wo_G2G": {
+          "weighted_energy_J": 91156.45353676092,
+          "weighted_energy_J_std": 6578.652304946619
+        },
+        "Abl_SumAgg": {
+          "weighted_energy_J": 118060.2528000179,
+          "weighted_energy_J_std": 1701.2413792387908
+        },
+        "Abl_wo_Scale": {
+          "weighted_energy_J": 86671.61647232133,
+          "weighted_energy_J_std": 1314.9264033867705
+        },
+        "Abl_wo_Aug": {
+          "weighted_energy_J": 88208.22989609468,
+          "weighted_energy_J_std": 2220.6023159646343
+        }
+      }
+    },
+    "footprint": {
+      "AeroGraph": {
+        "params": 56576,
+        "size_kb": 234.3388671875
+      },
+      "GAT-DRL": {
+        "params": 56712,
+        "size_kb": 235.9482421875
+      },
+      "Seq2Seq-RL": {
+        "params": 80896,
+        "size_kb": 327.4619140625
+      },
+      "MLP-DQN": {
+        "params": 194610,
+        "size_kb": 763.2783203125
+      }
+    }
+  },
+  "elapsed_s": 1595.4429550960194
+}

@@ -1,0 +1,344 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\textfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlist{topsep=1.5pt, partopsep=0pt, itemsep=1pt, parsep=0pt, leftmargin=*}
+\emergencystretch=2.0em
+
+\newcommand{\eg}{\emph{e.g.}}
+\newcommand{\ie}{\emph{i.e.}}
+\newcommand{\etal}{\emph{et al.}}
+\newcommand{\AeroGraph}{AeroGraph}
+
+\begin{document}
+
+\title{AeroGraph: Scale-Invariant Air-Ground Heterogeneous Graph Policies with Joint Test-Time Refinement for UAV-Assisted WSNs}
+\titlerunning{AeroGraph: Scale-Invariant Graph Policies with Joint Test-Time Refinement}
+
+\author{Hao Zhong\inst{1} \and Bo Xiao\inst{1}}
+\authorrunning{H. Zhong and B. Xiao}
+
+\institute{Software Engineering Institute, East China Normal University, Shanghai 200062, China\\
+\email{haozi1771@gmail.com}, \email{bxiao@sei.ecnu.edu.cn}}
+
+\maketitle
+
+\begin{abstract}
+Unmanned aerial vehicle (UAV)-assisted wireless sensor networks (WSNs) conserve sensor batteries by harvesting data from dynamically elected cluster heads (CHs) along an energy-efficient tour. Yet learning-based planners still face three bottlenecks: (i)~\emph{degree-shift scale collapse} in unnormalized GNNs or fixed-size models; (ii)~\emph{tour-only post-processing}, where 2-opt ignores suboptimal CH cardinalities; and (iii)~\emph{heavy inference cost} under test-time search. We propose \AeroGraph{}, a compact ($56.6\text{K}$ params, $234.3\text{ KB}$) air-ground heterogeneous GNN policy using normalized distance-weighted ground-to-ground (G2G) mean aggregation, dynamic air-to-ground (A2G) edges, and 16-D scale-/battery-aware features. We prove that normalized G2G mean aggregation bounds message norms and converges to a density-invariant limit under uniform scaling, avoiding the $\Theta(N)$ drift of sum aggregation. We pair \AeroGraph{} with \emph{Physics-Guided Joint CH-Set and Tour Test-Time Refinement} (\AeroGraph{}-$\text{S}_K$+JPR), combining stratified-temperature rollouts ($\tau \in \{0.5, 0.75, 1.0\}$), redundant-CH pruning, battery-aware swaps, and 2-opt polish. Trained across 5 seeds on small graphs ($N \in \{30,40,50\}$) with domain randomization (35\% clustered hotspots, 50\% pre-failures, $D_4$ symmetry), \AeroGraph{}-$\text{S}_{16}$+JPR stays within $+4.39\%$ ($N{=}30$) and $+4.21\%$ ($N{=}50$) of an Offline-ILS reference at $79.6\times$--$81.8\times$ higher speed. Transferred zero-shot to $N{=}500$ (50 instances), it reaches $183.31 \pm 2.58\text{ kJ-eq}$, significantly beating K-means-Repair+2opt ($187.32$, $p{=}5.2\times 10^{-8}$) and equal-budget GAT-DRL-$\text{S}_{16}$+JPR ($189.68$, $p{=}1.4\times 10^{-9}$, $10.7\times$ slower), while matching Seq2Seq-RL-$\text{S}_{16}$+JPR ($183.48$) at $7.0\times$ lower CPU latency ($1.83\text{ s}$ vs.\ $12.74\text{ s}$). Over 40-round $N{=}100$ lifetime missions, \AeroGraph{}+JPR extends 25\%-node-death lifetime by $+29.3\%$ over K-means ($p{=}9.5\times 10^{-5}$) and zero-retrain adapts CH counts to beat K-means across all six objective-weight and range regimes.
+
+\keywords{UAV-assisted WSNs \and Heterogeneous GNNs \and Size Generalization \and Joint Test-Time Refinement \and Reinforcement Learning}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Unmanned aerial vehicles (UAVs) serve as agile data collectors for wireless sensor networks (WSNs) in precision agriculture, environmental telemetry, and disaster response~\cite{mozaffari2019tutorial,wu2021comprehensive}. Rather than visiting every sensor or relaying over multi-hop ground trees, a rotary-wing UAV harvests data from dynamically elected \emph{cluster heads} (CHs) that aggregate nearby member traffic over ground-to-ground (G2G) links~\cite{zhan2018energy,zhu2022joint}. Because each CH decision simultaneously shapes G2G transmission distances, CH reception load, and UAV hovering/propulsion energy, joint clustering and routing forms a coupled set-cover and traveling salesman problem (TSP)~\cite{zeng2019energy,gong2018flight}.
+
+Classical heuristics and metaheuristics---such as K-means with TSP routing~\cite{heinzelman2002application}, ant colony optimization (ACO)~\cite{dorigo2005ant}, and iterated local search (ILS)---either decouple clustering from flight geometry or run too slowly at large $N$. Fixed-dimension deep reinforcement learning (DRL) planners such as MLP-DQN and pruned DQN~\cite{chu2026lightweight,li2017pruning} bind weights to a single size $N$, blocking zero-shot transfer. Variable-size neural solvers based on Transformers~\cite{kool2019attention} or graph attention (GAT-DRL, following recent GAT-based UAV planners~\cite{wu2024gadrl,velickovic2018graph}) generalize across $N$, but suffer from three structural issues: (1)~\emph{degree-shift representation drift}, where unnormalized GNN sums~\cite{xu2019powerful,yehudai2021local} grow as $\Theta(N)$ and overwhelm $O(1)$ self-state and A2G cues inside pre-LayerNorm residual blocks; (2)~\emph{tour-only post-processing}, where parallel sampling~\cite{kwon2020pomo} plus 2-opt cannot prune excess CHs or swap high-drain heads when $N$, objective weight $w_{\mathrm{wsn}}$, or range $R_{\mathrm{g2g}}$ shifts; and (3)~\emph{inference bottlenecks}, where quadratic Transformer self-attention $O(m N^2 D)$ and multi-head GAT attention $O(m |E_{\mathrm{g2g}}| H D)$ take $12.7$--$19.7\text{ s}$ per $N{=}500$ instance under 16-rollout search on a CPU.
+
+We propose \AeroGraph{}, a compact ($56.6\text{K}$ parameters, $234.3\text{ KB}$) air-ground heterogeneous GNN policy trained via REINFORCE on $N \in \{30,40,50\}$, paired with \emph{Physics-Guided Joint CH-Set and Tour Test-Time Refinement} (\AeroGraph{}-$\text{S}_K$+JPR). Our contributions are:
+\begin{itemize}
+    \item \textbf{Scale-invariant heterogeneous GNN with stability bound:} Normalized distance-weighted G2G mean aggregation, bidirectional A2G edges, and 16-D scale-/battery-aware features. Proposition~\ref{prop:scale_inv} proves $O(1)$ boundedness and a density-invariant limit under uniform scaling, while clarifying its boundary under non-uniform clustered densities.
+    \item \textbf{Joint CH-Set \& Tour Refinement ($\text{S}_K$+JPR):} A model-agnostic three-stage pipeline combining stratified-temperature rollouts ($\tau \in \{0.5, 0.75, 1.0\}$), coverage-preserving redundant-CH pruning, battery-aware local CH swaps, and exact 2-opt polish. Benchmarking identical $\text{S}_{16}$+JPR budgets across \AeroGraph{}, GAT-DRL, and Seq2Seq-RL separates policy quality from search budget.
+    \item \textbf{Rigorous 5-seed evaluation and transparent boundaries:} Across 5 seeds and 50 instances per scale ($N{=}30 \to 500$), \AeroGraph{}-$\text{S}_{16}$+JPR significantly beats K-means-Repair+2opt ($p{=}5.2\times 10^{-8}$ at $N{=}500$) and equal-budget GAT-DRL-$\text{S}_{16}$+JPR ($p{=}1.4\times 10^{-9}$, $10.7\times$ faster), matches Seq2Seq-RL-$\text{S}_{16}$+JPR at $7.0\times$ lower latency, extends TND-25\% lifetime by $+29.3\%$ ($p{=}9.5\times 10^{-5}$), and zero-retrain beats K-means across all six $(w_{\mathrm{wsn}}, R_{\mathrm{g2g}})$ regimes. We also report candidly where K-means retains an edge (raw ms speed and large-scale clustered hotspots at $N{=}100, 200$).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Classical UAV-WSN Clustering and Routing.}
+Early schemes decoupled clustering (\eg, LEACH~\cite{heinzelman2002application}, K-means) from UAV path planning~\cite{zhan2018energy,gong2018flight}. Zeng \etal{}~\cite{zeng2019energy} introduced the rotary-wing propulsion power model balancing cruise drag and hovering power, motivating joint optimization via ACO~\cite{dorigo2005ant} and iterative heuristics~\cite{zhu2022joint}. While strong on small graphs, metaheuristics incur high latency at scale and lack learned structural priors.
+
+\textbf{DRL, GNNs, and Test-Time Search.}
+Fixed-dimension DRL planners such as pruned MLP-DQN~\cite{chu2026lightweight,li2017pruning} cannot generalize to unseen $N$. Permutation-equivariant neural solvers employ Pointer/Attention networks~\cite{vinyals2015pointer,kool2019attention} or GNNs~\cite{khalil2017learning,hamilton2017inductive,velickovic2018graph}. Recent UAV-DRL works apply graph attention (GADRL~\cite{wu2024gadrl}), federated AoI-aware RL~\cite{zhang2025aoi}, and multi-UAV GNN-MARL~\cite{du2024distributed}. Since those target multi-UAV AoI or distinct MAC models, we do not claim direct head-to-head superiority over their full systems; instead, we implement a controlled 5-seed multi-head \emph{GAT-DRL} baseline in our simulator under identical features and budgets. For size generalization~\cite{yehudai2021local,joshi2022learning} and test-time search (POMO~\cite{kwon2020pomo}, SGBS~\cite{choo2022sgbs}), prior work focuses on fixed-node-set TSP/CVRP; \AeroGraph{}-$\text{S}_K$+JPR explicitly optimizes the coupled CH-set cardinality and tour order required in UAV-WSNs.
+
+\section{System Model and Problem Formulation}
+\label{sec:problem}
+
+Consider $N$ stationary sensors $\mathcal{V}{=}\{1,\dots,N\}$ in an $L{\times}L$ field ($L{=}1000\text{ m}$) with positions $\mathbf{x}_i \in [0,L]^2$, heterogeneous traffic $B_i \sim \mathcal{U}[1,3]\text{ Mbits}$, full battery $E_0{=}100\text{ J}$, and normalized residual energy $E_i^{\mathrm{res}} \in [0.4, 1.0]$. Active sensors form $\mathcal{V}_{\mathrm{alive}} \subseteq \mathcal{V}$. A rotary-wing UAV departs from and returns to depot $\mathbf{x}_0{=}(0,0)$ at altitude $H{=}100\text{ m}$ and cruise speed $v{=}15\text{ m/s}$.
+
+\textbf{G2G Clustering and Sensor Energy.}
+Two active sensors share a G2G link if $\|\mathbf{x}_i{-}\mathbf{x}_j\|_2 \le R_{\mathrm{g2g}}$ ($220\text{ m}$ default). Given ordered CHs $\pi{=}(c_1,\dots,c_m)$ with $\mathcal{C}{=}\{c_1,\dots,c_m\} \subseteq \mathcal{V}_{\mathrm{alive}}$, every $i \in \mathcal{V}_{\mathrm{alive}}$ must lie within $R_{\mathrm{g2g}}$ of at least one CH and joins its nearest CH $c(i) = \arg\min_{c \in \mathcal{C}} \|\mathbf{x}_i{-}\mathbf{x}_c\|_2$. Under the first-order radio model~\cite{heinzelman2002application}, non-CH member $i \notin \mathcal{C}$ expends $e_i^{\mathrm{tx}} = B_i(\epsilon_{\mathrm{elec}} + \epsilon_{\mathrm{g2g}} d_{i,c(i)}^2)$, while CH $c \in \mathcal{C}$ expends
+\begin{equation}
+\label{eq:ch_energy}
+e_c = \sum_{i \in \mathcal{G}_c \setminus \{c\}} B_i \epsilon_{\mathrm{elec}} + B_c^{\mathrm{agg}}\bigl(\epsilon_{\mathrm{elec}} + \epsilon_{\mathrm{a2g}} H^2\bigr),
+\quad B_c^{\mathrm{agg}} = \sum_{i \in \mathcal{G}_c} B_i,
+\end{equation}
+where $\mathcal{G}_c{=}\{i \in \mathcal{V}_{\mathrm{alive}} : c(i){=}c\}$, $\epsilon_{\mathrm{elec}}{=}50\text{ nJ/bit}$, $\epsilon_{\mathrm{g2g}}{=}100\text{ pJ/bit/m}^2$, and $\epsilon_{\mathrm{a2g}}{=}0.1\text{ pJ/bit/m}^2$.
+
+\textbf{Rotary-Wing UAV Propulsion Energy.}
+Following Zeng \etal{}~\cite{zeng2019energy}, propulsion power at horizontal speed $v$ is
+\begin{equation}
+\label{eq:uav_power}
+P(v) = P_0\!\left(1 + \frac{3v^2}{U_{\mathrm{tip}}^2}\right) + P_i\!\left(\sqrt{1+\frac{v^4}{4v_0^4}} - \frac{v^2}{2v_0^2}\right)^{1/2} + \frac{1}{2} d_0 \rho s A v^3,
+\end{equation}
+with $P_0 = 79.86\text{ W}$, $P_i = 88.63\text{ W}$, $U_{\mathrm{tip}} = 120\text{ m/s}$, $v_0 = 4.03\text{ m/s}$, $d_0 = 0.6$, $\rho = 1.225\text{ kg/m}^3$, $s = 0.05$, and $A = 0.503\text{ m}^2$, yielding $P_{\mathrm{hover}} = P(0) = 168.49\text{ W}$ and $P_{\mathrm{fly}} = P(15) = 138.55\text{ W}$. Hovering above each CH $c$ at A2G rate $R_{\mathrm{a2g}}{=}5\text{ Mbps}$ for $B_c^{\mathrm{agg}}/R_{\mathrm{a2g}}$ seconds, total UAV energy along $\pi$ ($c_0{=}c_{m+1}{=}\mathbf{x}_0$) is
+\begin{equation}
+\label{eq:uav_energy}
+E_{\mathrm{uav}}(\pi) = P_{\mathrm{fly}} \frac{1}{v}\sum_{k=0}^{m} \|\mathbf{x}_{c_{k+1}} - \mathbf{x}_{c_k}\|_2 + P_{\mathrm{hover}} \sum_{c \in \mathcal{C}} \frac{B_c^{\mathrm{agg}}}{R_{\mathrm{a2g}}}.
+\end{equation}
+
+\textbf{Lifetime-Aware Joint Objective.}
+With inverse-residual-weighted sensor cost $E_{\mathrm{wsn}}^{\mathrm{bal}}(\pi) = \sum_{i \in \mathcal{V}_{\mathrm{alive}}} e_i / E_i^{\mathrm{res}}$, we minimize weighted system energy ($\text{kJ-eq} = 10^3\text{ J-eq}$):
+\begin{equation}
+\label{eq:objective}
+\min_{\pi \subseteq \mathcal{V}_{\mathrm{alive}}} \; E_{\mathrm{tot}}(\pi) = E_{\mathrm{uav}}(\pi) + w_{\mathrm{wsn}} E_{\mathrm{wsn}}^{\mathrm{bal}}(\pi), \quad \text{s.t.} \; \bigcup_{c \in \pi} \mathcal{N}_{\mathrm{g2g}}(c) \supseteq \mathcal{V}_{\mathrm{alive}},
+\end{equation}
+where $\mathcal{N}_{\mathrm{g2g}}(c){=}\{i \in \mathcal{V}_{\mathrm{alive}} : \|\mathbf{x}_i{-}\mathbf{x}_c\|_2 \le R_{\mathrm{g2g}}\}$. Default $w_{\mathrm{wsn}}{=}100$ reflects the $\sim 100\times$ practical scarcity of non-rechargeable sensor batteries vs.\ rechargeable UAV packs, placing $E_{\mathrm{uav}}$ ($\sim 46\text{ kJ}$) and $w_{\mathrm{wsn}}E_{\mathrm{wsn}}^{\mathrm{bal}}$ ($\sim 23\text{ kJ-eq}$ at $N{=}100$) on comparable scales; Section~\ref{sec:sensitivity} varies $w_{\mathrm{wsn}} \in \{25,50,100,200\}$ and $R_{\mathrm{g2g}} \in \{180,220,260\}\text{ m}$.
+
+\section{The \AeroGraph{} Framework and Joint Refinement}
+\label{sec:method}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_framework.pdf}
+    \caption{Overview of \AeroGraph{} and Physics-Guided Joint CH-Set \& Tour Refinement ($\text{S}_K$+JPR). Normalized G2G mean aggregation bounds message scale as $N$ grows, while $\text{S}_K$+JPR jointly refines CH cardinality, battery load, and tour order without retraining.}
+    \label{fig:framework}
+\end{figure}
+
+Figure~\ref{fig:framework} illustrates \AeroGraph{}'s four stages: scale-invariant heterogeneous graph encoding, normalized G2G mean aggregation, masked pointer decoding, and $\text{S}_K$+JPR.
+
+\subsection{Air-Ground Heterogeneous Graph and Normalized GNN Encoder}
+\label{sec:gnn}
+
+At step $t$, given UAV position $\mathbf{u}_t$, uncovered set $\mathcal{U}_t$, and elected CHs $\mathcal{S}_t$, we build $\mathcal{G}_t = (\mathcal{V}_{\mathrm{alive}} \cup \{u\}, \mathcal{E}_{\mathrm{g2g}} \cup \mathcal{E}_{\mathrm{a2g},t})$. Each sensor $i$ carries a 16-D scale-invariant feature $\mathbf{f}_{i,t}$: normalized coordinates $\mathbf{x}_i/L$, relative UAV offset $(\mathbf{x}_i{-}\mathbf{u}_t)/L$ and distance, depot distance, traffic $B_i/B_{\max}$, residual battery $E_i^{\mathrm{res}}$, uncovered/selected flags, normalized G2G degree, uncovered coverage share, local uncovered traffic share, mean G2G squared-distance proxy, inverse-battery CH burden proxy, and two scale ratios ($|\mathcal{U}_t|/|\mathcal{V}_{\mathrm{alive}}|$ and $\log|\mathcal{V}_{\mathrm{alive}}|/\log 500$). The UAV node carries 6-D $\mathbf{f}_{u,t}$ (position, depot distance, uncovered/CH fractions, mean uncovered battery). Static G2G edges carry $w_{ij} = \exp(-\|\mathbf{x}_i{-}\mathbf{x}_j\|_2 / R_{\mathrm{g2g}})$; dynamic A2G edges carry 3-D relative geometry $\mathbf{e}_{i,t}^{\mathrm{a2g}}$.
+
+Projected embeddings $\mathbf{h}_i^{(0)}, \mathbf{h}_u^{(0)} \in \mathbb{R}^{D}$ ($D{=}64$) pass through $L_{\mathrm{gnn}}{=}2$ layers with \emph{normalized distance-weighted G2G mean aggregation} and bidirectional A2G fusion:
+\begin{align}
+\label{eq:g2g_msg}
+\mathbf{m}_i^{\mathrm{g2g},(\ell)} &= \frac{\sum_{j \in \mathcal{N}_{\mathrm{g2g}}(i)} w_{ij}\, \mathbf{W}_g^{(\ell)} \mathbf{h}_j^{(\ell-1)}}{\sum_{j \in \mathcal{N}_{\mathrm{g2g}}(i)} w_{ij} + \varepsilon}, \\
+\label{eq:node_upd}
+\mathbf{h}_i^{(\ell)} &= \mathrm{LN}\!\left(\mathbf{h}_i^{(\ell-1)} + \sigma\!\bigl(\mathbf{W}_s^{(\ell)} \mathbf{h}_i^{(\ell-1)} + \mathbf{m}_i^{\mathrm{g2g},(\ell)} + \psi_{\mathrm{a2g}}^{(\ell)}(\mathbf{h}_u^{(\ell-1)}, \mathbf{e}_{i,t}^{\mathrm{a2g}})\bigr)\right), \\
+\label{eq:uav_upd}
+\mathbf{h}_u^{(\ell)} &= \mathrm{LN}\!\left(\mathbf{h}_u^{(\ell-1)} + \sigma\!\Bigl(\mathbf{W}_u^{(\ell)} \mathbf{h}_u^{(\ell-1)} + \frac{1}{|\mathcal{U}_t|}\sum_{i \in \mathcal{U}_t} \psi_{\mathrm{g2a}}^{(\ell)}(\mathbf{h}_i^{(\ell)}, \mathbf{e}_{i,t}^{\mathrm{a2g}})\Bigr)\right),
+\end{align}
+with GELU $\sigma$, LayerNorm $\mathrm{LN}$, and $\varepsilon{=}10^{-6}$.
+
+\begin{proposition}[Boundedness and Density-Invariant Limit of Normalized G2G Mean Aggregation]
+\label{prop:scale_inv}
+Let $N$ sensors be drawn i.i.d.\ uniformly on $[0,L]^2$, with $\|\mathbf{W}_g^{(\ell)}\mathbf{h}_j^{(\ell-1)}\|_2 \le M$ and $\mathbf{h}_j^{(\ell-1)} = g(\mathbf{x}_j)$ for a continuous field $g$ on $[0,L]^2$. Then for fixed $R_{\mathrm{g2g}} > 0$:
+(1)~$\|\mathbf{m}_i^{\mathrm{g2g},(\ell)}\|_2 \le M$ deterministically for all $N \ge 1$, whereas unnormalized sum aggregation scales as $\Theta(N\pi R_{\mathrm{g2g}}^2/L^2)$; and
+(2)~as $N \to \infty$, $\mathbf{m}_i^{\mathrm{g2g},(\ell)}$ converges almost surely to the $N$-independent integral
+\begin{equation*}
+\mathbf{m}_i^\star = \frac{\int_{\mathcal{B}(\mathbf{x}_i, R_{\mathrm{g2g}})\cap[0,L]^2} w(\|\mathbf{x}_i{-}\mathbf{y}\|_2)\,\mathbf{W}_g^{(\ell)} g(\mathbf{y})\,d\mathbf{y}}{\int_{\mathcal{B}(\mathbf{x}_i, R_{\mathrm{g2g}})\cap[0,L]^2} w(\|\mathbf{x}_i{-}\mathbf{y}\|_2)\,d\mathbf{y}}.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Since $w_{ij} > 0$, $\alpha_{ij} = w_{ij}/(\sum_k w_{ik}+\varepsilon)$ satisfies $\sum_j \alpha_{ij} < 1$, yielding $\|\mathbf{m}_i^{\mathrm{g2g},(\ell)}\|_2 \le M$. Dividing numerator and denominator of Eq.~\eqref{eq:g2g_msg} by $N$ and applying the Strong Law of Large Numbers gives $\mathbf{m}_i^\star$ as $N \to \infty$. \qed
+\end{proof}
+
+\emph{Mechanism and boundary.} While LayerNorm in Eq.~\eqref{eq:node_upd} rescales the layer output, an unnormalized $\Theta(N)$ G2G sum swamps the $O(1)$ self-state $\mathbf{W}_s^{(\ell)}\mathbf{h}_i^{(\ell-1)}$ and A2G geometry $\psi_{\mathrm{a2g}}^{(\ell)}$ \emph{before} normalization, erasing battery and UAV-proximity signals at large $N$. Proposition~\ref{prop:scale_inv} guarantees representation stability under uniform density, not exact energy optimality on arbitrary layouts: strongly non-uniform clustered hotspots break the uniform integral limit (Section~\ref{sec:clustered}).
+
+\subsection{Pointer Decoding, Training, and Joint Refinement ($\text{S}_K$+JPR)}
+\label{sec:jpr}
+
+Using context $\mathbf{q}_t = [\mathbf{h}_u^{(L)} \,\|\, \bar{\mathbf{h}}_{\mathcal{U}_t}^{(L)}]$ (where $\bar{\mathbf{h}}_{\mathcal{U}_t}^{(L)}$ is the mean embedding over $\mathcal{U}_t$), logits are $\ell_{i,t} = 10\tanh\bigl((\mathbf{W}_q\mathbf{q}_t)^\top(\mathbf{W}_k\mathbf{h}_i^{(L)}) / \sqrt{D}\bigr)$ for feasible candidates $i \in \mathcal{M}_t = \{j \in \mathcal{V}_{\mathrm{alive}}\setminus\mathcal{S}_t \mid \mathcal{N}_{\mathrm{g2g}}(j)\cap\mathcal{U}_t \neq \emptyset\}$ and $-\infty$ otherwise, guaranteeing 100\% coverage. All neural policies are trained over \textbf{5 random seeds} via REINFORCE~\cite{williams1992simple} with greedy rollout baseline~\cite{kool2019attention} on small graphs $N \in \{30,40,50\}$ using \emph{domain randomization} (35\% Gaussian-mixture clustered hotspots, 50\% pre-failures $0$--$15\%$, $D_4$ symmetry); we also train a 5-seed \emph{Uniform-Only} ablation (\AeroGraph{}-Uni) without domain randomization.
+
+\begin{algorithm}[t]
+\caption{\AeroGraph{}-$\text{S}_K$+JPR: Physics-Guided Joint CH-Set \& Tour Refinement}
+\label{alg:jpr}
+\scriptsize
+\begin{algorithmic}[1]
+\REQUIRE Graph $\mathcal{G}$, policy $\pi_\theta$, budget $K \ge 1$, temps $\mathcal{T}{=}\{0.5, 0.75, 1.0\}$, top-$r$ ($r{=}3$)
+\STATE \textbf{Stage 1 (Stratified Parallel Rollouts):} Batch $K$ copies of $\mathcal{G}$; run $b{=}0$ greedily ($\tau{=}0$) and $b \ge 1$ with $\tau_b = \mathcal{T}[(b{-}1)\bmod 3]$ under feasibility mask $\mathcal{M}_t^{(b)}$ to produce $\{\pi^{(b)}\}_{b=0}^{K-1}$
+\STATE Score all $K$ tours with exact physics $E_{\mathrm{tot}}$ (Eq.~\eqref{eq:objective}); select top-$r$ distinct tours $\mathcal{P}_{\mathrm{top}}$
+\STATE \textbf{Stage 2 (CH-Set Prune \& Battery-Aware Swap):} For each $\pi \in \mathcal{P}_{\mathrm{top}}$:
+\STATE \quad Iteratively remove the redundant CH $c^\star \in \pi$ preserving 100\% G2G coverage with largest strict $E_{\mathrm{tot}}$ drop
+\STATE \quad For high-drain / detour CHs $c \in \pi$, test feasible $v \in \mathcal{N}_{\mathrm{g2g}}(c)\setminus\pi$ preserving coverage; accept strict $E_{\mathrm{tot}}$ drops
+\STATE \textbf{Stage 3 (Exact 2-opt Polish):} Apply 2-opt edge reversals on $\pi$, accepting strictly lower $E_{\mathrm{tot}}$
+\RETURN $\pi^\star = \arg\min_{\pi \in \mathcal{P}_{\mathrm{top}}} E_{\mathrm{tot}}(\pi)$
+\end{algorithmic}
+\end{algorithm}
+
+Because greedy decoding locks in CH cardinality $|\pi|$ and tour-only 2-opt cannot alter $\mathcal{C}$, Algorithm~\ref{alg:jpr} applies three model-agnostic stages: (1)~stratified-temperature parallel rollouts for CH-set diversity without greedy regression; (2)~exact-physics redundant-CH pruning and battery-aware local CH swaps; and (3)~exact 2-opt tour polish. Per episode ($m{=}|\pi|$, $H$ heads), \AeroGraph{} costs $O(m(|E_{\mathrm{g2g}}|D + ND^2))$, vs.\ $O(mN^2D)$ for Transformer Seq2Seq-RL and $O(m(|E_{\mathrm{g2g}}|HD + ND^2))$ for multi-head GAT-DRL, yielding $7.0\times$--$10.7\times$ faster $\text{S}_{16}$+JPR at $N{=}500$.
+
+\section{Performance Evaluation}
+\label{sec:eval}
+
+\subsection{Setup and Baselines}
+\label{sec:setup}
+
+All inference timings are measured on CPU (PyTorch, Linux x86-64, no GPU) to model onboard UAV budgets. Neural models are trained across \textbf{5 seeds} on $N \in \{30,40,50\}$ (2,400 batches, Adam $\text{lr}{=}3{\times}10^{-4}$) and tested on \textbf{50 held-out instances} per scale (20 topologies $\times$ 40 rounds for lifetime). We report mean $\pm$ seed-std and two-sided paired Wilcoxon $p$-values across the 50 instances. Baselines comprise: \textbf{Greedy+2opt}, \textbf{K-means-Repair+2opt} (strongest classical baseline), \textbf{ACO-Joint}~\cite{dorigo2005ant}, \textbf{Offline-ILS (Ref.)} (multi-start heuristic reference taking $2.37$--$3.88\text{ s}$ at $N{=}30,50$, not exact optimum), fixed-$N{=}50$ \textbf{MLP-DQN} ($194.6\text{K}$ params, $763.3\text{ KB}$) and 50\%--90\% \textbf{Pruned-DQN}~\cite{chu2026lightweight}, plus variable-size 5-seed \textbf{Seq2Seq-RL}~\cite{kool2019attention} ($80.9\text{K}$, $327.5\text{ KB}$), 4-head \textbf{GAT-DRL}~\cite{velickovic2018graph,wu2024gadrl} ($56.7\text{K}$, $235.9\text{ KB}$), and \textbf{\AeroGraph{}-Uni} under identical features and $\text{S}_{16}$+JPR budgets.
+
+\subsection{Zero-Shot Scaling ($N{=}30 \to 500$) and Equal-Budget JPR}
+\label{sec:scaling}
+
+\begin{table}[t]
+\centering
+\caption{Zero-shot scaling on uniform topologies ($N{=}30 \to 500$, 50 instances, 5 seeds). $E_{\mathrm{tot}}$ in $\text{kJ-eq}$ ($\downarrow$) with onboard CPU latency in parentheses. \textbf{Bold}: best online method.}
+\label{tab:scaling}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Method} & \textbf{$N{=}30$} & \textbf{$N{=}50$} & \textbf{$N{=}100$} & \textbf{$N{=}200$} & \textbf{$N{=}300$} & \textbf{$N{=}500$} \\
+\midrule
+Offline-ILS (Ref.) & 40.55 (2.37s) & 48.48 (3.88s) & --- & --- & --- & --- \\
+\midrule
+Greedy+2opt & 49.93 (1.0ms) & 64.11 (1.4ms) & 95.25 (3.5ms) & 156.04 (6.5ms) & 212.28 (7.4ms) & 318.79 (18.3ms) \\
+ACO-Joint & 46.44 (110ms) & 59.06 (137ms) & 85.82 (211ms) & 131.92 (361ms) & 177.64 (549ms) & --- \\
+K-means-Rep+2opt & 46.88 (3.5ms) & 57.32 (3.7ms) & 77.49 (6.2ms) & 113.30 (14.8ms) & 141.10 (19.5ms) & 187.32 (41.1ms) \\
+\midrule
+Seq2Seq-RL ($K{=}1$) & 46.50$\pm$0.17 & 55.92$\pm$0.54 & 76.44$\pm$0.34 & 112.95$\pm$1.12 & 144.78$\pm$2.86 & 202.97$\pm$4.33 \\
+GAT-DRL ($K{=}1$) & 45.23$\pm$0.33 & 54.52$\pm$0.24 & 74.43$\pm$0.35 & 110.64$\pm$1.54 & 142.85$\pm$3.08 & 203.99$\pm$6.62 \\
+\AeroGraph{}-Uni ($K{=}1$) & --- & 54.57$\pm$0.26 & 74.94$\pm$0.72 & 110.80$\pm$1.88 & --- & 202.15$\pm$4.27 \\
+\AeroGraph{} ($K{=}1$) & 45.24$\pm$0.22 & 54.38$\pm$0.12 & 74.54$\pm$0.68 & 108.39$\pm$1.01 & 139.03$\pm$1.12 & 195.33$\pm$3.22 \\
+\midrule
+\AeroGraph{}-K1+2opt & 44.36$\pm$0.14 & 53.47$\pm$0.24 & 73.88$\pm$0.68 & 107.86$\pm$0.99 & 138.54$\pm$1.03 & 194.76$\pm$3.20 \\
+\AeroGraph{}-K1+JPR & 43.01$\pm$0.15 & 51.59$\pm$0.16 & 71.32$\pm$0.41 & 105.18$\pm$0.69 & 135.86$\pm$0.85 & 190.17$\pm$2.28 \\
+\AeroGraph{}-$\text{S}_{16}$+2opt & 43.08$\pm$0.15 & 51.68$\pm$0.15 & 70.34$\pm$0.13 & 103.52$\pm$0.87 & 133.00$\pm$1.09 & 186.01$\pm$3.18 \\
+\midrule
+Seq2Seq-$\text{S}_{16}$+JPR & 42.61 (57ms) & 50.91 (123ms) & 69.22 (415ms) & 102.44 (1.76s) & 131.42 (4.04s) & 183.48 (12.74s) \\
+GAT-DRL-$\text{S}_{16}$+JPR & 42.37 (39ms) & 50.63 (84ms) & 68.93 (306ms) & 103.41 (2.28s) & 133.63 (5.36s) & 189.68 (19.69s) \\
+\AeroGraph{}-Uni-$\text{S}_{16}$+JPR & --- & 50.62 (46ms) & 69.32 (115ms) & 102.93 (339ms) & --- & 187.05 (2.13s) \\
+\textbf{\AeroGraph{}-$\text{S}_{16}$+JPR} & \textbf{42.33} (30ms) & \textbf{50.52} (47ms) & \textbf{68.87} (115ms) & \textbf{101.95} (339ms) & \textbf{131.39} (784ms) & \textbf{183.31} (1.83s) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:scaling} and Fig.~\ref{fig:scaling} summarize scaling from $N{=}30$ to $500$. At $N{=}50$, fixed-dimension MLP-DQN ($96.08 \pm 0.38\text{ kJ-eq}$) and 50\%--90\% Pruned-DQN ($96.88$--$99.19\text{ kJ-eq}$) lag \AeroGraph{} ($54.38$) by $>43\%$ and cannot run on $N \neq 50$. Across variable-size solvers:
+(1)~\textbf{Statistically significant $N{=}500$ lead:} Greedy \AeroGraph{} ($195.33\text{ kJ-eq}$) trails K-means ($187.32$) at $N{=}500$ due to conservative CH election ($85.6$ vs.\ $30.0$ CHs), but \AeroGraph{}-$\text{S}_{16}$+JPR prunes redundant heads to $71.0$ CHs and achieves $183.31 \pm 2.58\text{ kJ-eq}$, winning \textbf{44/50} instances vs.\ K-means ($-2.14\%$, $p{=}5.2\times 10^{-8}$) and \textbf{48/50} vs.\ equal-budget GAT-DRL-$\text{S}_{16}$+JPR ($189.68 \pm 2.37$, $-3.36\%$, $p{=}1.4\times 10^{-9}$, $10.7\times$ slower). Against Seq2Seq-$\text{S}_{16}$+JPR ($183.48 \pm 3.52$), it is statistically tied ($p{=}0.89$) while running \textbf{$7.0\times$ faster} ($1.83\text{ s}$ vs.\ $12.74\text{ s}$).
+(2)~\textbf{Stage-by-stage JPR gains:} Across all six scales, \AeroGraph{}-K1+JPR beats K1+2opt on $48/50$--$50/50$ instances ($p \le 1.3\times 10^{-9}$) and \AeroGraph{}-$\text{S}_{16}$+JPR beats $\text{S}_{16}$+2opt on \textbf{50/50} instances ($p{=}7.8\times 10^{-10}$), isolating the gain of joint CH pruning/swapping over tour-only 2-opt.
+(3)~\textbf{Offline-ILS gap and unbiased runtime:} \AeroGraph{}-$\text{S}_{16}$+JPR stays within $+4.39\%$ ($N{=}30$, $79.6\times$ faster) and $+4.21\%$ ($N{=}50$, $81.8\times$ faster) of Offline-ILS (Fig.~\ref{fig:tts_lifetime}(a)). Classical Greedy+2opt ($1.0$--$18.3\text{ ms}$) and K-means ($3.5$--$41.1\text{ ms}$) remain fastest in raw ms, while \AeroGraph{} spans $9.7$--$501.8\text{ ms}$ ($K{=}1$) to $29.8\text{ ms}$--$1.83\text{ s}$ ($\text{S}_{16}$+JPR) for $2.1\%$--$11.9\%$ lower energy.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig2_scaling.pdf}
+    \caption{5-seed zero-shot scaling ($N{=}30 \to 500$, 50 instances): (a)~weighted system energy $E_{\mathrm{tot}}$ ($\pm 1\sigma$ shaded); (b)~onboard CPU latency (log scale), showing \AeroGraph{}-$\text{S}_{16}$+JPR running $7.0\times$ faster than Seq2Seq-$\text{S}_{16}$+JPR and $10.7\times$ faster than GAT-DRL-$\text{S}_{16}$+JPR at $N{=}500$.}
+    \label{fig:scaling}
+\end{figure}
+
+\subsection{Multi-Round Network Lifetime ($N{=}100$, 40 Rounds, 5 Seeds)}
+\label{sec:lifetime}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig3_tts_lifetime.pdf}
+    \caption{(a)~Equal-budget JPR Pareto frontier at $N{=}50$ alongside Offline-ILS, K-means, GAT-DRL-$\text{S}_{16}$+JPR, and Seq2Seq-$\text{S}_{16}$+JPR. (b)~40-round $N{=}100$ survival curves (5 seeds, 20 topologies, $E_0{=}100\text{ J}$).}
+    \label{fig:tts_lifetime}
+\end{figure}
+
+Over 40 consecutive rounds on 20 $N{=}100$ topologies ($E_0{=}100\text{ J}$, batteries depleting each round), Table~\ref{tab:lifetime} and Fig.~\ref{fig:tts_lifetime}(b) show \AeroGraph{}+JPR achieves the longest network lifetime across all metrics: $\text{FND}{=}4.53 \pm 0.27$ ($+10.5\%$ vs.\ K-means $4.10$, $p{=}0.24$; $+21.8\%$ vs.\ GAT-DRL $3.72$, $p{=}4.2\times 10^{-4}$; $+15.9\%$ vs.\ Seq2Seq-RL $3.91$, $p{=}2.0\times 10^{-3}$), $\text{TND-10\%}{=}9.95 \pm 0.65$ ($+15.7\%$ vs.\ K-means, $p{=}1.5\times 10^{-3}$), and $\text{TND-25\%}{=}16.61 \pm 0.78$ ($+29.3\%$ vs.\ K-means $12.85$, 20/20 wins, $p{=}9.5\times 10^{-5}$), keeping $67.2\%$ alive at round 20 ($p{=}9.5\times 10^{-5}$) and $47.0\%$ at round 30 (vs.\ $31.9\%$). Physically, this gain comes from denser, shorter-range G2G clusters ($\sim 29$--$32$ CHs vs.\ $16.6$ for K-means, sharply lowering $d_{i,c}^2$ member transmission and spreading CH reception load) combined with JPR's battery-aware local swaps replacing overloaded low-battery CHs (lifting FND from $4.02$ to $4.53$).
+
+\begin{table}[t]
+\centering
+\caption{Multi-round lifetime ($N{=}100$, 40 rounds, 20 topologies, 5 seeds for neural policies).}
+\label{tab:lifetime}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method} & \textbf{FND ($\uparrow$)} & \textbf{TND-10\% ($\uparrow$)} & \textbf{TND-25\% ($\uparrow$)} & \textbf{Alive@R20 (\%)} & \textbf{Alive@R30 (\%)} \\
+\midrule
+Greedy+2opt & 2.65 & 4.50 & 6.90 & 26.8 & 17.9 \\
+ACO-Joint & 3.65 & 7.35 & 9.95 & 33.6 & 18.4 \\
+K-means-Rep+2opt & 4.10 & 8.60 & 12.85 & 51.2 & 31.9 \\
+\midrule
+Seq2Seq-RL ($K{=}1$) & 3.91$\pm$0.34 & 9.07$\pm$0.58 & 15.26$\pm$0.89 & 63.2 & 42.4 \\
+GAT-DRL ($K{=}1$) & 3.72$\pm$0.12 & 8.81$\pm$0.28 & 15.10$\pm$0.60 & 63.7 & 45.5 \\
+\AeroGraph{} ($K{=}1$) & 4.02$\pm$0.22 & 9.09$\pm$0.63 & 15.88$\pm$0.55 & 66.0 & 46.8 \\
+\textbf{\AeroGraph{}+JPR} & \textbf{4.53}$\pm$0.27 & \textbf{9.95}$\pm$0.65 & \textbf{16.61}$\pm$0.78 & \textbf{67.2} & \textbf{47.0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Sensitivity, Energy Decomposition, and Zero-Retrain Adaptation}
+\label{sec:sensitivity}
+
+Table~\ref{tab:sensitivity} and Fig.~\ref{fig:ablation_sens}(b) test zero-retrain transfer across $w_{\mathrm{wsn}} \in \{25,50,100,200\}$ and $R_{\mathrm{g2g}} \in \{180,220,260\}\text{ m}$ at $N{=}100$ (50 instances, 5 seeds). Because greedy \AeroGraph{} ($K{=}1$) was trained at $w_{\mathrm{wsn}}{=}100, R_{\mathrm{g2g}}{=}220\text{ m}$, it elects $\sim 32.3$ CHs regardless of $w_{\mathrm{wsn}}$ and therefore \emph{trails} K-means when UAV propulsion dominates ($w{=}25$: $55.23$ vs.\ $54.36$; $R{=}260\text{ m}$: $79.53$ vs.\ $78.98$). In contrast, \AeroGraph{}-$\text{S}_{16}$+JPR uses exact physics to adapt $|\pi|$ from $20.5$ CHs ($w{=}25$) to $31.0$ CHs ($w{=}200$) and $31.4 \to 25.8$ CHs ($R{=}180 \to 260\text{ m}$), beating K-means by \textbf{$8.2\%$--$17.5\%$} across \emph{all six} regimes without retraining.
+
+\begin{table}[t]
+\centering
+\caption{Zero-retrain sensitivity and energy decomposition at $N{=}100$ (50 instances, 5 seeds, $E_{\mathrm{tot}}$ in $\text{kJ-eq}$). Right columns decompose \AeroGraph{}-$\text{S}_{16}$+JPR into $E_{\mathrm{uav}}$, $w_{\mathrm{wsn}}E_{\mathrm{wsn}}^{\mathrm{bal}}$, and CH count $|\pi|$.}
+\label{tab:sensitivity}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Regime} & \textbf{K-means} & \textbf{ACO} & \textbf{GAT ($K{=}1$)} & \textbf{Aero ($K{=}1$)} & \textbf{Aero-$\text{S}_{16}$+JPR} & \textbf{$E_{\mathrm{uav}}$ / $w E_{\mathrm{wsn}}^{\mathrm{bal}}$} & \textbf{$|\pi|$ (KM / S16)} \\
+\midrule
+$w{=}25$ & 54.36 & 52.89 & 54.25 & 55.23 & \textbf{47.80}$\pm$0.26 ($-12.1\%$) & 38.87 / 8.93 & 16.6 / 20.5 \\
+$w{=}50$ & 62.19 & 64.18 & 60.81 & 61.40 & \textbf{56.01}$\pm$0.13 ($-9.9\%$) & 41.63 / 14.38 & 16.6 / 24.3 \\
+$w{=}100$ (def.) & 77.84 & 84.38 & 73.94 & 73.76 & \textbf{68.81}$\pm$0.24 ($-11.6\%$) & 45.72 / 23.08 & 16.6 / 28.6 \\
+$w{=}200$ & 109.15 & 120.55 & 100.18 & 98.46 & \textbf{90.03}$\pm$0.32 ($-17.5\%$) & 48.92 / 41.11 & 16.6 / 31.0 \\
+\midrule
+$R{=}180\text{ m}$ & 76.16 & 78.78 & 71.04 & 71.54 & \textbf{66.62}$\pm$0.15 ($-12.5\%$) & 47.86 / 18.76 & 18.4 / 31.4 \\
+$R{=}260\text{ m}$ & 78.98 & 90.52 & 80.65 & 79.53 & \textbf{72.52}$\pm$0.19 ($-8.2\%$) & 43.36 / 29.16 & 16.0 / 25.8 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Clustered Hotspots, Fault/OOD Robustness, and Ablations}
+\label{sec:clustered}
+
+\begin{table}[t]
+\centering
+\caption{Clustered hotspots ($N{=}50, 100, 200$) and $N{=}100$ fault/OOD robustness (50 instances, 5 seeds; $E_{\mathrm{tot}}$ in $\text{kJ-eq}$). Each row uses one explicit decoding configuration.}
+\label{tab:robustness}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{3}{c}{\textbf{Clustered Hotspots}} & \textbf{Pre-Fail} & \textbf{Mid-Replan} & \textbf{Wind} & \textbf{Bursty} \\
+\cmidrule(lr){2-4}
+ & $N{=}50$ & $N{=}100$ & $N{=}200$ & 20\% & 20\% (ms) & 8 m/s & $12\times$ \\
+\midrule
+Greedy+2opt & 45.67 & 69.58 & 111.02 & 84.44 & 93.62 (0.7) & 99.29 & 90.99 \\
+ACO-Joint & 38.43 & 56.97 & 89.60 & 75.64 & 85.51 (99.7) & 90.25 & 79.90 \\
+K-means-Rep+2opt & \textbf{36.31} & \textbf{48.90} & \textbf{71.58} & 71.03 & 80.54 (2.2) & 82.59 & 74.81 \\
+\midrule
+Seq2Seq-RL ($K{=}1$) & 41.61 & 57.98 & 88.69 & 68.59 & 80.32 (22.6) & 82.13 & 72.09 \\
+GAT-DRL ($K{=}1$) & 39.93 & 55.87 & 85.34 & 66.62 & \textbf{77.69} (22.4) & 79.63 & 70.48 \\
+\AeroGraph{}-Uni ($K{=}1$) & 40.74 & 57.44 & 88.21 & 67.29 & --- & --- & --- \\
+\AeroGraph{} ($K{=}1$) & 39.62 & 55.85 & 84.08 & 66.76 & 78.17 (15.9) & 79.95 & 69.62 \\
+\midrule
+Seq2Seq-$\text{S}_{16}$+JPR & 36.98 & 51.31 & 77.79 & --- & --- & --- & --- \\
+GAT-DRL-$\text{S}_{16}$+JPR & 36.49 & 50.43 & 77.23 & \textbf{62.51} & --- & 73.94 & 64.08 \\
+\AeroGraph{}-Uni-$\text{S}_{16}$+JPR & 36.98 & 51.48 & 78.35 & 62.54 & --- & --- & --- \\
+\AeroGraph{}-$\text{S}_{16}$+JPR & 36.47 & 50.54 & 76.55 & 62.55 & --- & \textbf{73.92} & \textbf{63.87} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Clustered Hotspots and Fault/OOD Shifts.}
+Table~\ref{tab:robustness} reports all three clustered scales ($N{=}50, 100, 200$) with explicit per-row decoding modes. At $N{=}50$, \AeroGraph{}-$\text{S}_{16}$+JPR ($36.47$) statistically ties K-means ($36.31$, $p{=}0.71$) and beats Seq2Seq-$\text{S}_{16}$+JPR ($36.98$, $p{=}5.5\times 10^{-5}$). At $N{=}100$ and $200$, K-means leads ($48.90$ vs.\ $50.54$, $-3.4\%$; $71.58$ vs.\ $76.55$, $-7.0\%$) because Gaussian clusters match K-means' centroid objective and break Proposition~\ref{prop:scale_inv}'s uniform-density limit; yet \AeroGraph{}-$\text{S}_{16}$+JPR still outperforms GAT-DRL-$\text{S}_{16}$+JPR ($77.23$, $p{=}0.003$) and Seq2Seq-$\text{S}_{16}$+JPR ($77.79$, $p{=}1.2\times 10^{-4}$) at $N{=}200$. Under 20\% pre-failures, \AeroGraph{}-$\text{S}_{16}$+JPR ($62.55$, $105.0\text{ ms}$) and \AeroGraph{}-Uni-$\text{S}_{16}$+JPR ($62.54$) both save $11.9\%$ vs.\ K-means ($71.03$). Under 20\% mid-mission failures, greedy \AeroGraph{} replans in $15.9\text{ ms}$ ($78.17\text{ kJ-eq}$), beating K-means ($80.54$, $2.2\text{ ms}$) and running $29\%$ faster than GAT-DRL ($22.4\text{ ms}$, $77.69$). Under $8\text{ m/s}$ crosswinds and $12\times$ bursty traffic ($[0.5, 6.0]\text{ Mbits}$), \AeroGraph{}-$\text{S}_{16}$+JPR achieves the lowest energy ($73.92$ and $63.87\text{ kJ-eq}$, saving $10.5\%$ and $14.6\%$ vs.\ K-means).
+
+\textbf{Ablations and Footprint.}
+Figure~\ref{fig:ablation_sens}(a) shows 5-seed ablations at $N{=}200$: unnormalized \emph{Sum-Agg} collapses from $108.39 \pm 1.01$ to $195.46 \pm 2.92\text{ kJ-eq}$ ($+80.3\%$), validating Proposition~\ref{prop:scale_inv}; \emph{w/o G2G} rises to $116.34 \pm 8.09$; \emph{Uniform-Only} yields $110.80 \pm 1.88$; \emph{w/o Scale} yields $109.72 \pm 0.57$; and K1+JPR / $\text{S}_{16}$+JPR reduce energy to $105.18$ / $101.95\text{ kJ-eq}$. \AeroGraph{} uses only $56.6\text{K}$ parameters ($234.3\text{ KB}$) vs.\ $80.9\text{K}$ ($327.5\text{ KB}$) for Seq2Seq-RL and $194.6\text{K}$ ($763.3\text{ KB}$) for MLP-DQN.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig4_ablation_sens.pdf}
+    \caption{(a)~5-seed architecture and JPR ablation at $N{=}200$ (uniform), confirming $\Theta(N)$ Sum-Agg collapse. (b)~Zero-retrain sensitivity across $w_{\mathrm{wsn}}$ and $R_{\mathrm{g2g}}$ at $N{=}100$: greedy policies trail K-means at $w{=}25$ and $R{=}260\text{ m}$, while \AeroGraph{}-$\text{S}_{16}$+JPR adapts $|\pi|$ ($21 \to 31$) to win across all six regimes.}
+    \label{fig:ablation_sens}
+\end{figure}
+
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+
+We introduced \AeroGraph{}, a $56.6\text{K}$-parameter air-ground heterogeneous GNN policy with normalized G2G mean aggregation and Physics-Guided Joint CH-Set and Tour Test-Time Refinement ($\text{S}_K$+JPR). Proposition~\ref{prop:scale_inv} proves $O(1)$ boundedness and a density-invariant limit under uniform scaling, explaining \AeroGraph{}'s stability vs.\ Sum-Agg's $+80.3\%$ collapse. Across 5-seed evaluations up to $N{=}500$, \AeroGraph{}-$\text{S}_{16}$+JPR significantly beats K-means-Repair+2opt ($p{=}5.2\times 10^{-8}$) and equal-budget GAT-DRL-$\text{S}_{16}$+JPR ($p{=}1.4\times 10^{-9}$, $10.7\times$ faster), matches Seq2Seq-$\text{S}_{16}$+JPR at $7.0\times$ lower latency, extends TND-25\% lifetime by $+29.3\%$ ($p{=}9.5\times 10^{-5}$), and zero-retrain beats K-means across all six $(w_{\mathrm{wsn}}, R_{\mathrm{g2g}})$ regimes. \textbf{Limitations:} This study is a 5-seed simulation for a single UAV with deterministic LoS A2G links; closing the $3.4\%$--$7.0\%$ gap to K-means on large clustered hotspots ($N{=}100, 200$) via density-aware JPR proposals and extending to multi-UAV swarms with hardware-in-the-loop tests remain future work.
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

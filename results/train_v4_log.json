@@ -1,0 +1,115 @@
+{
+  "jobs": [
+    {
+      "name": "AeroGraph",
+      "seed": 3,
+      "skipped": false,
+      "params": 56576,
+      "size_kb": 234.3388671875,
+      "train_s": 93.26433557097334,
+      "best_val": 42536.33203125,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/AeroGraph_seed3.pt"
+    },
+    {
+      "name": "AeroGraph",
+      "seed": 4,
+      "skipped": false,
+      "params": 56576,
+      "size_kb": 234.3388671875,
+      "train_s": 94.20478943001945,
+      "best_val": 43132.5625,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/AeroGraph_seed4.pt"
+    },
+    {
+      "name": "Abl_wo_Aug",
+      "seed": 4,
+      "skipped": false,
+      "params": 56576,
+      "size_kb": 234.3837890625,
+      "train_s": 86.79846839100355,
+      "best_val": 49670.74609375,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/Abl_wo_Aug_seed4.pt"
+    },
+    {
+      "name": "Abl_wo_Aug",
+      "seed": 3,
+      "skipped": false,
+      "params": 56576,
+      "size_kb": 234.3837890625,
+      "train_s": 90.13055214495398,
+      "best_val": 48686.98828125,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/Abl_wo_Aug_seed3.pt"
+    },
+    {
+      "name": "Seq2Seq-RL",
+      "seed": 3,
+      "skipped": false,
+      "params": 80896,
+      "size_kb": 327.4619140625,
+      "train_s": 191.49894331599353,
+      "best_val": 44157.20703125,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/Seq2Seq-RL_seed3.pt"
+    },
+    {
+      "name": "Seq2Seq-RL",
+      "seed": 4,
+      "skipped": false,
+      "params": 80896,
+      "size_kb": 327.4619140625,
+      "train_s": 207.07700539095094,
+      "best_val": 43881.83203125,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/Seq2Seq-RL_seed4.pt"
+    },
+    {
+      "name": "GAT-DRL",
+      "seed": 0,
+      "skipped": false,
+      "params": 56712,
+      "size_kb": 235.9482421875,
+      "train_s": 152.67102135898313,
+      "best_val": 43555.9765625,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/GAT-DRL_seed0.pt"
+    },
+    {
+      "name": "GAT-DRL",
+      "seed": 1,
+      "skipped": false,
+      "params": 56712,
+      "size_kb": 235.9482421875,
+      "train_s": 152.23950955504552,
+      "best_val": 43961.859375,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/GAT-DRL_seed1.pt"
+    },
+    {
+      "name": "GAT-DRL",
+      "seed": 2,
+      "skipped": false,
+      "params": 56712,
+      "size_kb": 235.9482421875,
+      "train_s": 150.11472265300108,
+      "best_val": 43883.5625,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/GAT-DRL_seed2.pt"
+    },
+    {
+      "name": "GAT-DRL",
+      "seed": 3,
+      "skipped": false,
+      "params": 56712,
+      "size_kb": 235.9482421875,
+      "train_s": 149.37859998398926,
+      "best_val": 42825.51953125,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/GAT-DRL_seed3.pt"
+    },
+    {
+      "name": "GAT-DRL",
+      "seed": 4,
+      "skipped": false,
+      "params": 56712,
+      "size_kb": 235.9482421875,
+      "train_s": 143.0208127499791,
+      "best_val": 42472.5546875,
+      "ckpt": "/workspace/wasa2027-uav-gnn/results/checkpoints_v3/GAT-DRL_seed4.pt"
+    }
+  ],
+  "total_s": 476.8048149269889
+}

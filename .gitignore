@@ -1,0 +1,17 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# Python & inspection caches
+__pycache__/
+*.pyc
+.venv/
+check_wasa*/
+results/part2.log
