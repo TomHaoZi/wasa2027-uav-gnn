@@ -73,3 +73,24 @@ python plot_wasa_v4_figures.py
 # 5. Compile 12-page Springer LNCS PDF
 cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
+
+
+## v5 "Bulletproof WASA 2027" Upgrade (Zero-Retrain, 5 Seeds, 100% Real)
+
+Re-using the exact 5-seed checkpoints in `results/checkpoints_v3/` (no retraining), `run_wasa_v5.py` saves all 195 parallel evaluation jobs to `results/wasa_v5_results.json`:
+
+1. **Upgraded 3-Operator JPR (`jpr.py`: Prune + 2-to-1 CH Merge + Battery-Swap + 2-opt)**:
+   - **Uniform $N=500$ (50 inst., 5 seeds)**: `AeroGraph-S16+JPR` reaches **182.71 ± 2.45 kJ-eq** (`-2.46%` vs. K-means `187.32`, 46/50 wins, $p = 1.38\times 10^{-8}$; `-3.30%` vs. equal-budget `GAT-DRL-S16+JPR` `188.93`, $p = 9.35\times 10^{-10}$, **9.9× faster**; matches `Seq2Seq-S16+JPR` `182.59` at **6.1× lower latency**).
+   - **Clustered Hotspots ($N\in\{50,100,200\}$, 50 inst., 5 seeds)**: Beats K-means at $N=50$ (**36.25** vs. `36.31`), narrows gaps at $N=100$ (`50.44`) and $N=200$ (`76.36`), and outperforms both `GAT-DRL-S16+JPR` ($p=2.1\times 10^{-3}$) and `Seq2Seq-S16+JPR` ($p=4.4\times 10^{-4}$) at $N=200$.
+   - **Operator-Wise Ablation ($N=100$, 50 inst., 5 seeds)**: Monotonic descent at every stage — Uniform: `74.54 → 73.88 (+2opt) → 73.04 (+Prune) → 72.30 (+Merge) → 70.90 (+Swap) → 68.72 (S16+JPR)`; Clustered: `55.85 → 55.38 → 55.10 → 54.21 → 53.08 → 50.48`.
+2. **Realistic Extension A — Urban Probabilistic LoS/NLoS A2G (Al-Hourani et al., IEEE WCL 2014) + 3 Cylindrical NFZs ($r=90\text{ m}$, $N=100$, 50 inst., 5 seeds)**:
+   - `realistic_env.py`: `AeroGraph-S16+JPR` achieves **65.93 ± 0.22 kJ-eq** (21.8 m avg. NFZ detour vs. 34.2 m for K-means), beating K-means (`74.84`) by **-11.90%** (49/50 wins, $p = 8.28\times 10^{-10}$) and `Seq2Seq-S16+JPR` ($p = 1.94\times 10^{-4}$, 2.3× faster) while matching `GAT-DRL-S16+JPR` (`65.97`) at 1.9× lower latency.
+3. **Realistic Extension B — Cooperative Multi-UAV ($M\in\{2,3,4\}$ on $N=200,300$, 30 inst., 5 seeds)**:
+   - Balanced angular demand partitioning + parallel `S8+JPR` cuts mission makespan $T_{\max}$ by **7.0%–7.8%** vs. K-means across all 6 regimes (all $p \le 2.24\times 10^{-6}$) in **30.4–128.5 ms** parallel latency, while beating K-means on both energy (`112.34` vs. `114.97 kJ-eq`, $p=0.029$) and makespan at $N=200, M=2$.
+
+### Reproduce v5 Suite & Figures
+```bash
+python3 run_wasa_v5.py            # generates results/wasa_v5_results.json
+python3 plot_wasa_v5_figures.py   # generates paper/figures/fig1..fig5.pdf
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
