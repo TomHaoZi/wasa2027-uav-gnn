@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from env import EnvConfig, UAVWSNEnv, make_instance
@@ -34,6 +35,8 @@ from run_refits import (
 PARTIAL = OUT.with_name("wasa_refits_partial.json")
 PLAN = "docs/refits.md"
 STATUS = "intermediate observations only"
+LAST_SNAPSHOT = "ce2d99d7375ac6bf83bd17a83683560751fa8636"
+PUBLISHED_BLOCKS = (7, 10, 15, 20, 25, 30, 35, 40, 45)
 
 
 def jobs(i):
@@ -145,15 +148,51 @@ def verify(data, final=None):
                         raise ValueError("published observation differs from final data")
 
 
+def check_prefix(early, latest, count):
+    """Compare one whole record, including seed metadata and every edit."""
+    if not 0 < count <= len(latest["blocks"]):
+        raise ValueError("invalid earlier snapshot length")
+    expected = {
+        **latest,
+        "complete_layouts_per_case": count,
+        "complete_evaluations": count * len(CASES) * len(METHODS) * len(SEEDS),
+        "blocks": latest["blocks"][:count],
+    }
+    if early != expected:
+        raise ValueError("published observations or metadata differ from the later snapshot")
+
+
+def history():
+    """Read the fixed submission history locally without checking out a commit."""
+    path = PARTIAL.relative_to(ROOT).as_posix()
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT)
+
+    commits = git("log", "--reverse", "--format=%H", LAST_SNAPSHOT, "--", path).decode().split()
+    if len(commits) != len(PUBLISHED_BLOCKS) or commits[-1] != LAST_SNAPSHOT:
+        raise ValueError("the complete Git history of the nine snapshots is required")
+    latest = json.loads(git("cat-file", "blob", LAST_SNAPSHOT + ":" + path))
+    for commit, count in zip(commits, PUBLISHED_BLOCKS, strict=True):
+        earlier = json.loads(git("cat-file", "blob", commit + ":" + path))
+        check_prefix(earlier, latest, count)
+        print(commit, earlier["complete_evaluations"], "matching evaluations")
+    return latest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--save", action="store_true", help="export from the local cache")
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--save", action="store_true", help="export from the local cache")
+    modes.add_argument(
         "--compare", type=Path, help="compare an earlier snapshot with the full study"
     )
+    modes.add_argument(
+        "--history",
+        action="store_true",
+        help="read all nine published Git snapshots and compare them with the full study",
+    )
     args = parser.parse_args()
-    if args.save and args.compare:
-        parser.error("use --save or --compare separately")
     if args.save:
         data = snapshot()
         if PARTIAL.exists():
@@ -166,8 +205,10 @@ def main():
         verify(data)
         atomic_json(PARTIAL, data)
     else:
-        data = json.loads((args.compare or PARTIAL).read_text())
-        final = json.loads(OUT.read_text())["by_case_method_seed_layout"] if args.compare else None
+        data = history() if args.history else json.loads((args.compare or PARTIAL).read_text())
+        final = None
+        if args.compare or args.history:
+            final = json.loads(OUT.read_text())["by_case_method_seed_layout"]
         verify(data, final)
     print(
         "Verified",

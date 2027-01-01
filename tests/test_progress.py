@@ -24,6 +24,34 @@ class ProgressTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     progress.check_sources(broken, historical=True)
 
+    def test_full_snapshot_prefix_including_status_routes_and_metadata(self):
+        width = len(progress.METHODS) * len(progress.CASES) * len(progress.SEEDS)
+        latest = {
+            "status": progress.STATUS,
+            "inputs": {"workers": 4},
+            "complete_layouts_per_case": 2,
+            "complete_evaluations": 2 * width,
+            "blocks": [{"tour": [1, 3, 2]}, {"tour": [4, 0]}],
+        }
+        early = {
+            **latest,
+            "complete_layouts_per_case": 1,
+            "complete_evaluations": width,
+            "blocks": latest["blocks"][:1],
+        }
+        progress.check_prefix(early, latest, 1)
+        for diff in (
+            {"status": "final"},
+            {"inputs": {}},
+            {"complete_evaluations": width - 1},
+            {"blocks": [{"tour": [3, 1, 2]}]},
+        ):
+            with self.assertRaises(ValueError):
+                progress.check_prefix({**early, **diff}, latest, 1)
+        for count in (0, 2, 3):
+            with self.assertRaises(ValueError):
+                progress.check_prefix(early, latest, count)
+
     def test_append_only_exception_is_limited_to_final_comparison(self):
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td)
