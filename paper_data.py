@@ -18,6 +18,7 @@ import numpy as np
 
 from archive_audit import compare_replay
 from env import EnvConfig
+from publication_checks import render, source_lines
 from realistic_env import RealisticChannelNFZConfig
 
 ROOT = Path(__file__).resolve().parent
@@ -81,40 +82,6 @@ def pm(d, key, divisor=1):
 
 def row(*cells):
     return " & ".join(map(str, cells)) + r" \\"
-
-
-def render(text, tables, vals):
-    """Update tagged quantities while leaving author-edited prose untouched."""
-    for name, lines in tables.items():
-        start = f"% BEGIN rows {name}\n"
-        end = f"% END rows {name}"
-        if text.count(start) != 1 or text.count(end) != 1:
-            raise ValueError(f"missing or duplicate row markers for {name}")
-        before, rest = text.split(start)
-        _, after = rest.split(end)
-        text = before + start + "\n".join(lines) + "\n" + end + after
-    pattern = r"\\result\{(\w+)\}\{(?:[^{}]|\{[^{}]*\})*\}"
-
-    def update(match):
-        name = match[1]
-        return r"\result{" + name + "}{" + vals[name]["tex"] + "}"
-
-    if len(re.findall(pattern, text)) != text.count(r"\result{"):
-        raise ValueError("unrecognized numeric markup")
-    # Exclude equation exponents, reference keys, URLs and hardware/model
-    # names. Keep experimental counts and settings traceable even if they
-    # have no decimal point.
-    prose = re.sub(r"% BEGIN rows (\w+)\n.*?% END rows \1", "", text, flags=re.DOTALL)
-    prose = re.sub(pattern, "", prose.partition(r"\begin{abstract}")[2] or prose)
-    prose = re.sub(r"\\(?:cite|url|label|eqref|ref)\{[^}]*\}", "", prose)
-    decimal = re.search(r"\d+\.\d+", prose)
-    if decimal:
-        raise ValueError("untagged decimal in manuscript prose: " + decimal[0])
-    prose = re.sub(r"10\^\{[-+]?\d+\}", "", prose)
-    integer = re.search(r"(?<!\w)\d{2,}(?!\w)", prose)
-    if integer:
-        raise ValueError("untagged integer in manuscript prose: " + integer[0])
-    return re.sub(pattern, update, text)
 
 
 def format_scaling(blocks, control, search):
@@ -1304,16 +1271,13 @@ def refresh(write=False):
             "urban": "wasa_urban_validation + wasa_urban_geometry + wasa_statistics.tests.urban + wasa_grid_transfer",
         },
         "quantities": vals,
-        "source_lines": {
-            key: [
-                i for i, line in enumerate(updated.splitlines(), 1) if rf"\result{{{key}}}" in line
-            ]
-            for key in sorted(set(re.findall(r"\\result\{(\w+)\}", updated)))
-        },
+        "source_lines": source_lines(updated),
         "latex_table_rows": tables,
     }
     figures = publication_series(stats, life, population, urban, load("wasa_grid_transfer"))
-    verify_or_write(RESULTS / "wasa_figure_data.json", figures, write)
+    series = RESULTS / "wasa_figure_data.json"
+    verify_or_write(series, figures, write)
+    report["figure_data_sha256"] = hashlib.sha256(series.read_bytes()).hexdigest()
     verify_or_write(RESULTS / "wasa_split_sensitivity.json", split, write)
     paired_report.verify_or_write(stats, write)
     paired_report.check_restricted_report(stats, split, write)

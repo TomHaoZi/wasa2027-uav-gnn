@@ -15,6 +15,8 @@ from io import BytesIO
 from pathlib import Path
 from xml.etree import ElementTree
 
+from publication_checks import check_publication
+
 ROOT = Path(__file__).resolve().parent
 PAPER = ROOT / "paper"
 OUT = PAPER / "WASA2027_AeroGraph_LNCS_Overleaf.zip"
@@ -90,6 +92,7 @@ def archive_bytes():
         raise ValueError("check the figure list in main.tex")
     if sorted(p.name for p in (PAPER / "figures").glob("*.pdf")) != sorted(references):
         raise ValueError("paper/figures and the manuscript disagree")
+    check_publication(ROOT, tex, references)
     if "FINDINGS" in tex or "TODO" in tex or re.search(r"\\result\{\w+\}\{\}", tex):
         raise ValueError("unfilled manuscript section")
     labels = re.findall(r"\\label\{([^}]+)\}", tex)
@@ -248,6 +251,7 @@ def evidence_digests(root):
     reports = [
         "results/paper_metrics.json",
         "results/wasa_figure_data.json",
+        "results/wasa_figure_render.json",
         "results/wasa_statistics.json",
         "results/wasa_split_sensitivity.json",
         "results/wasa_archive_checks.json",

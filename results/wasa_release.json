@@ -4,9 +4,10 @@
     "report_sha256": {
       "docs/paired_results.md": "17374e7183bc0a88c69d466f34a6f3ef12ddd763e4f71bc370389092c904cbea",
       "docs/split_sensitivity.md": "1931d057718e5b4ee77421f08d570df97a260b218cb2720ff5540f00cd3bb5be",
-      "results/paper_metrics.json": "be9b13604769d56cd8b89aed010ba998ed248a9f16eb0672e3f4ad17c55de660",
+      "results/paper_metrics.json": "a3830fa1227ace777eebf6ddf89f421d07c70d304f4c50a714b99b0ed0e30401",
       "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
       "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
+      "results/wasa_figure_render.json": "0d3a968b1fe2ecc453f2a8b945c36230e5aadd15beaf6eac05a978a29ef12b29",
       "results/wasa_split_sensitivity.json": "bdac699e781c5f6b25ff8a77eba1f1b7fc27103d6c883d4a4bc45daa4b6e7b77",
       "results/wasa_statistics.json": "1e8d493c21075fc4f6917f80014c675c9dd768881c0aeddddb19c3c5c6ce0181"
     },

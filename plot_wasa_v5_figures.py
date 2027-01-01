@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from build_paper import RELEASE_DATE
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib
@@ -15,7 +15,9 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 from matplotlib.ticker import NullLocator
 
+from build_paper import FIGURES, RELEASE_DATE
 from figure_data import A, G, S, STAGES
+from publication_checks import figure_receipt
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "paper" / "figures"
@@ -55,14 +57,12 @@ STYLE = {
 }
 
 
-def load(stem):
-    return json.loads((ROOT / "results" / (stem + ".json")).read_text())
-
-
-def save(fig, stem):
+def render_pdf(fig, stem):
     # Stable dimensions, embedded TrueType fonts and no machine timestamp.
+    buf = BytesIO()
     fig.savefig(
-        OUT / (stem + ".pdf"),
+        buf,
+        format="pdf",
         metadata={
             "CreationDate": RELEASE_DATE,
             "Creator": "AeroGraph",
@@ -70,6 +70,7 @@ def save(fig, stem):
         },
     )
     plt.close(fig)
+    return stem + ".pdf", buf.getvalue()
 
 
 def panels(left, right, height=116):
@@ -180,7 +181,7 @@ def framework():
             dot((after + 6, y + 3), TEAL, 2.2)
         label(305, y, action, INK, ha="left")
     label(291, 11, "2-opt before and after")
-    save(fig, "fig1_framework")
+    return render_pdf(fig, "fig1_framework")
 
 
 def scaling(data):
@@ -240,7 +241,7 @@ def scaling(data):
         ["o", "s", "^", "D"],
         line=False,
     )
-    save(fig, "fig2_scaling")
+    return render_pdf(fig, "fig2_scaling")
 
 
 def stages_panel(left, operators):
@@ -293,7 +294,7 @@ def lifetime(operators, matched):
         columnspacing=0.95,
     )
     xlabel(right, "Completed rounds")
-    save(fig, "fig3_tts_lifetime")
+    return render_pdf(fig, "fig3_tts_lifetime")
 
 
 def ablation(pooling, population):
@@ -360,7 +361,7 @@ def ablation(pooling, population):
     )
     key(right, ["Center", "Corner"], [TEAL, BLUE], ["o", "^"], line=False)
     xlabel(right, "Sensors")
-    save(fig, "fig4_ablation_sens")
+    return render_pdf(fig, "fig4_ablation_sens")
 
 
 def urban_fleet(urban, multi):
@@ -449,18 +450,34 @@ def urban_fleet(urban, multi):
             x, -0.185, s, ha="center", va="top", transform=right.transAxes, color=TEXT, fontsize=6.7
         )
     key(right, ["Total cost", "Makespan"], [RUST, TEAL], ["s", "s"], line=False)
-    save(fig, "fig5_realistic_multiuav")
+    return render_pdf(fig, "fig5_realistic_multiuav")
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    data = load("wasa_figure_data")
+    results = ROOT / "results"
+    series = (results / "wasa_figure_data.json").read_bytes()
+    data = json.loads(series)
+    # Collect a complete new set in memory. A missing plot must not silently
+    # reuse an older PDF that happens to be in the output directory.
     with plt.rc_context(STYLE):
-        framework()
-        scaling(data["fig2"])
-        lifetime(data["fig3"]["savings_pct"], data["fig3"]["survival_pct"])
-        ablation(data["fig4"]["greedy_kJ_eq"], data["fig4"]["first_message"])
-        urban_fleet(data["fig5"]["urban_saving_kJ_eq"], data["fig5"]["fleet_saving_pct"])
+        pdfs = dict(
+            [
+                framework(),
+                scaling(data["fig2"]),
+                lifetime(data["fig3"]["savings_pct"], data["fig3"]["survival_pct"]),
+                ablation(data["fig4"]["greedy_kJ_eq"], data["fig4"]["first_message"]),
+                urban_fleet(data["fig5"]["urban_saving_kJ_eq"], data["fig5"]["fleet_saving_pct"]),
+            ]
+        )
+    if set(pdfs) != {stem + ".pdf" for stem in FIGURES}:
+        raise ValueError("incomplete set of rendered figures")
+    record = figure_receipt(ROOT, pdfs, series)
+    for name, contents in pdfs.items():
+        (OUT / name).write_bytes(contents)
+    (results / "wasa_figure_render.json").write_text(
+        json.dumps(record, indent=2, sort_keys=True) + "\n"
+    )
 
 
 if __name__ == "__main__":

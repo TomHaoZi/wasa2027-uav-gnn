@@ -1,5 +1,6 @@
 {
   "archived_tests_checked": 171,
+  "figure_data_sha256": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
   "latex_table_rows": {
     "control": [
       "Uniform & 15 & $33.12\\pm0.08$ & $33.32\\pm0.13$ & $[+0.003, +0.39]$ & $0.017$ \\\\",
@@ -8087,9 +8088,11 @@
       233,
       240,
       327,
+      375,
       375
     ],
     "Margin": [
+      115,
       115
     ],
     "MaxErrorP": [
@@ -8162,6 +8165,7 @@
     ],
     "QuarterLossPct": [
       263,
+      283,
       283,
       285,
       405
@@ -8325,6 +8329,7 @@
       240,
       296,
       299,
+      299,
       407
     ],
     "SlopeP500": [
@@ -8361,6 +8366,7 @@
       240
     ],
     "Stop5Seconds": [
+      240,
       240
     ],
     "Stop5interactionDiff": [

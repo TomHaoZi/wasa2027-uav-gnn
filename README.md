@@ -32,7 +32,7 @@ python reproduce.py --render
 
 The last command runs the tests, checks the supplied observations and derived values, redraws all five vector figures, builds a source ZIP, extracts it to a fresh temporary directory and compiles that exact project. The build runs pdfLaTeX, BibTeX and two more pdfLaTeX passes. It checks the final log and bibliography, page count, figure bounds, font embedding and absence of raster images. Page and figure PNGs go to `build/proofs/` and final TeX logs to `build/tex/`. Omit `--render` to skip the PNGs. Scripts resolve repository paths from their own location.
 
-For a read-only check before rebuilding, run `python build_paper.py --check` with the release toolchain. It verifies the exact ZIP bytes, compiles it separately, checks the PDF byte for byte and compares the release record with the source files, input hashes and derived reports. The check uses only the Python standard library, TeX and Poppler. Different TeX or compression library versions can change the bytes. Use the full numerical rebuild above to check a different toolchain.
+For a read-only check before rebuilding, run `python build_paper.py --check` with the release toolchain. It verifies the exact ZIP bytes, compiles it separately, checks the PDF byte for byte and compares the release record with the source files, input hashes and derived reports. Before packaging, the builder also compares every marked value and table against the numerical report. It checks that the plotted data, plotter and five PDF files match the same rendering run. The check uses only the Python standard library, TeX and Poppler. Different TeX or compression library versions can change the bytes. Use the full numerical rebuild above to check a different toolchain.
 
 The deliverables are [paper/main.pdf](paper/main.pdf) and [paper/WASA2027_AeroGraph_LNCS_Overleaf.zip](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip). Only the following files belong to the Overleaf source project. They appear directly at the root of the ZIP and under its `figures/` subdirectory.
 
@@ -129,9 +129,9 @@ The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells
 | `run_fleet_control.py` | `wasa_fleet_control.json` provides per-sector evidence for eight-start K-means and checks the one-start reference. |
 | `run_urban_validation.py`, `disk_routes.py` and `audit_urban.py` | `wasa_urban_validation.json` records orders and scores with additive and joint obstacle handling. `wasa_urban_geometry.json` checks the selected orders, available legs and triangle inequalities. |
 | `paired_stats.py`, `analyze_replication.py`, `archive_audit.py`, `paired_report.py`, `paper_data.py` | `wasa_statistics.json`, `wasa_archive_checks.json` and `paper_metrics.json` contain paired tests, intervals, cross-checks, protocol values and TeX output. |
-| `figure_data.py` and `plot_wasa_v5_figures.py` | `wasa_figure_data.json` supplies the plotted values for the five publication figures. |
+| `figure_data.py` and `plot_wasa_v5_figures.py` | `wasa_figure_data.json` supplies the data for the four empirical figures and identifies the conceptual schematic. `wasa_figure_render.json` links the series and plotting code to the five rendered PDFs. |
 | `run_stop_time.py` | `wasa_stop_time.json` records paired costs, accepted counts, terminal changes and the digest of the original tour histories for the [setup delay analysis](docs/stop_time.md). |
-| `build_paper.py` | `wasa_release.json` records the toolchain, final diagnostics and SHA-256 digests of the PDF, ZIP, each archived source and the numerical reports linked to the experiment inputs. |
+| `publication_checks.py` and `build_paper.py` | `wasa_release.json` records the toolchain, final diagnostics and SHA-256 digests of the PDF, ZIP, each archived source and the numerical reports linked to the experiment inputs. |
 
 The historical v4 and v5 summaries and all earlier checkpoints remain available. The current paper draws on the new replay and controls. For a historical rerun use a separate checkout. Direct calls to `run_wasa_v4_part1.py`, `run_wasa_v4_part2.py` or `run_wasa_v5.py` write to their original JSON paths. The new reproduction workflow reads those files without regenerating them. Legacy scripts write older publication plots under `archive/` to avoid overwriting publication figures. No credentials or network access are needed for an offline build after installing the dependencies.
 
@@ -139,6 +139,7 @@ The historical v4 and v5 summaries and all earlier checkpoints remain available.
 
 ### Submission audit and controlled replay
 
+- Added direct checks for stale table rows, changed or omitted numerical tags and mismatches between the plotting run and the release files. All five plots must render successfully before any figure is replaced.
 - Reconciled the older prune–swap and full JPR configurations, fixed coverage predicates and resolved repository paths relative to source files.
 - Re-evaluated the primary policies with the same full refinement across sizes. Added paired restart controls, a four-count K-means grid, a fresh test of the layout interaction, exact small-instance optima, uniform and clustered operator contrasts, an eight-configuration pooling experiment, lifetime controls, common-prefix replanning and joint disk routing.
 - Replaced unsupported policy-wide invariance and end-to-end linear-time claims with a conditional message bound, a finite-sample error bound and an explicit scoring budget. Proved the first-step rate for the actual shared neighborhood features under uniform sampling and measured both fluctuations and direct message errors at the center and a corner.
