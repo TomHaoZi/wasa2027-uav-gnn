@@ -311,11 +311,27 @@ def calculate(source, *, exhaustive=False, progress=False):
             if progress and (i + 1) % 10 == 0:
                 print(case, i + 1, "/", INSTANCES, flush=True)
         summary[case] = summaries(rows, tests, case)
+    # This count is a property of the traces even when the optional
+    # exhaustive cross-check is omitted. Include each terminal scan.
+    candidates_in_traces = sum(
+        (SCENES[case][0] - m) * (m + 1)
+        for case, rows in cases.items()
+        for row in rows
+        for name in METHODS
+        for trial in row[name]
+        for m in range(
+            len(trial["insertion"]["initial_order"]),
+            len(trial["insertion"]["final_order"]) + 1,
+        )
+    )
     if exhaustive:
+        if candidates != candidates_in_traces:
+            raise ArithmeticError("incorrect count of independently scored insertions")
         print("Full simulator checks of candidate insertions:", candidates, flush=True)
     return {
         "seeds": SEEDS,
         "instances_per_case": INSTANCES,
+        "candidate_gaps_including_terminal": candidates_in_traces,
         "starts": K,
         "equality_tolerance_J": TOL_J,
         "improvement_threshold_J": TOL,
