@@ -30,7 +30,8 @@
   },
   "verified_stages": [
     "mean",
-    "sum"
+    "sum",
+    "uav"
   ],
   "matches": {
     "mean": {
@@ -65,6 +66,24 @@
         "sum/2": "a9e1c4bb5a2dfe54d8518c788924e845ddff21b96653e30e9261c8948639fbad",
         "sum/3": "f455ecc8d5cedcf61e2fe0c985c214cfd3cd4397c992644be94261443d6082e0",
         "sum/4": "98f499c885640614c5e78ad0785e0aa8ac7fce90ad24410686dc2d17cee87145"
+      },
+      "fits": 10,
+      "greedy_tours": 2000
+    },
+    "uav": {
+      "file": "wasa_uav_ablation.json",
+      "json_content_sha256": "f598ca1bce4d4c072341e27bcc3b20148b4b068898e2e2a222bfa1a696887bf3",
+      "named_parameter_sha256": {
+        "uav_sum/0": "30e6185228adf9fd830ca39a0203a926690292be59321fa56306a400ee56dcb1",
+        "uav_sum/1": "0013b1f9b6d96228281558006923e5256f75ac723be55273cf921bbcc6c1ef0e",
+        "uav_sum/2": "6c0bccf8520527e13306f8f5041c6dc8eb7275a9fa7f2310a058212331314d44",
+        "uav_sum/3": "97bf930860307e77b0e1c2da7292ca50a97496a49930f6671fe018d7562ec4fa",
+        "uav_sum/4": "9e2a56477f08441d13d612bc372a1d219357424c665dbceeb7f33b83a24a473b",
+        "g2g_uav_sum/0": "91c885b6fdb0e21b71ce58dc0bc1f8354d07c04b7ff181aae60c0650365eec05",
+        "g2g_uav_sum/1": "6b6fa2624d8c76da70eee1a8b3b18f8155aefb01547653b33e083bf7d9e45459",
+        "g2g_uav_sum/2": "e314f842e3cf818ef0e02bebc4346c0bd2f33ee0602d9b0823c83be307e44725",
+        "g2g_uav_sum/3": "bed65d882c5cb09e5040e4a060d0b2374774862a13d25064ceee1d004bbd29f6",
+        "g2g_uav_sum/4": "c2a6e96c8dc1a6233e5ac8297f351d84e0469f5fd27708e7948dd7782c629e01"
       },
       "fits": 10,
       "greedy_tours": 2000
