@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+from pathlib import Path
 import json
 import math
 import os
@@ -15,8 +16,8 @@ from env import EnvConfig, UAVWSNEnv, make_test_suite
 from model import AeroGraphPolicy, Seq2SeqPointerPolicy
 from train_utils import evaluate_policy_suite
 
-ROOT = "/workspace/icccn2027-uav-gnn"
-CKPT_DIR = os.path.join(ROOT, "results", "checkpoints")
+ROOT = str(Path(__file__).resolve().parent)
+CKPT_DIR = os.path.join(ROOT, "results", "checkpoints_v3")
 SEEDS = [0, 1, 2]
 NUM_TEST = 50
 
@@ -86,7 +87,7 @@ def eval_models_per_instance(models, insts, env, dev):
     all_k = []
     all_cr = []
     for net in models:
-        ms, _ = evaluate_policy_suite(net, insts, env, dev)
+        ms, *_ = evaluate_policy_suite(net, insts, env, dev)
         all_e.append([m["weighted_energy_J"] for m in ms])
         all_uav.append([m["uav_energy_J"] for m in ms])
         all_wsn.append([m["node_energy_J"] for m in ms])

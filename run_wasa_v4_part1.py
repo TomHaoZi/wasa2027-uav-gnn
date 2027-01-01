@@ -8,83 +8,26 @@
 from __future__ import annotations
 
 import json
-import math
-import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+from functools import partial
 
 import numpy as np
 import torch
 
+from paired_stats import paired_wilcoxon
 from baselines import run_baseline
 from env import EnvConfig, UAVWSNEnv, make_test_suite
-from jpr import run_jpr_pipeline
+from jpr import run_jpr_pipeline as _pipeline
 from model import AeroGraphPolicy, GATDRLPolicy, Seq2SeqPointerPolicy
 
-ROOT = Path("/workspace/wasa2027-uav-gnn")
+# Restore the algorithm used for the archived v4 results.
+run_jpr_pipeline = partial(_pipeline, legacy_v4=True)
+ROOT = Path(__file__).resolve().parent
 CKPT_DIR = ROOT / "results" / "checkpoints_v3"
 OUT_PATH = ROOT / "results" / "wasa_v4_part1.json"
 SEEDS = [0, 1, 2, 3, 4]
-
-
-def _norm_sf(z: float) -> float:
-    return 0.5 * math.erfc(z / math.sqrt(2.0))
-
-
-def paired_wilcoxon(a: np.ndarray, b: np.ndarray, lower_is_better: bool = True) -> dict:
-    """Two-sided paired Wilcoxon signed-rank test with average-rank tie correction & continuity correction.
-    Positive diff means A outperforms B.
-    """
-    a_arr = np.asarray(a, dtype=np.float64)
-    b_arr = np.asarray(b, dtype=np.float64)
-    diff = (b_arr - a_arr) if lower_is_better else (a_arr - b_arr)
-    n = len(diff)
-    wins = int(np.sum(diff > 1e-9))
-    ties = int(np.sum(np.abs(diff) <= 1e-9))
-    nz = diff[np.abs(diff) > 1e-9]
-    m = len(nz)
-    if m == 0:
-        p_w = 1.0
-    else:
-        abs_d = np.abs(nz)
-        order = np.argsort(abs_d)
-        sorted_abs = abs_d[order]
-        ranks_sorted = np.empty(m, dtype=np.float64)
-        tie_term = 0.0
-        i = 0
-        while i < m:
-            j = i + 1
-            while j < m and abs(sorted_abs[j] - sorted_abs[i]) <= 1e-12:
-                j += 1
-            avg_r = 0.5 * (i + 1 + j)
-            ranks_sorted[i:j] = avg_r
-            t_len = j - i
-            if t_len > 1:
-                tie_term += t_len * (t_len * t_len - 1.0)
-            i = j
-        ranks = np.empty(m, dtype=np.float64)
-        ranks[order] = ranks_sorted
-        w_pos = float(np.sum(ranks[nz > 0]))
-        mean_w = m * (m + 1.0) / 4.0
-        var_w = (m * (m + 1.0) * (2.0 * m + 1.0) - 0.5 * tie_term) / 24.0
-        if var_w <= 1e-12:
-            p_w = 1.0
-        else:
-            z_w = (abs(w_pos - mean_w) - 0.5) / math.sqrt(var_w)
-            p_w = 2.0 * _norm_sf(max(0.0, z_w))
-
-    mean_a = float(np.mean(a_arr))
-    mean_b = float(np.mean(b_arr))
-    pct_diff = 100.0 * (mean_b - mean_a) / max(abs(mean_b), 1e-9) if lower_is_better else 100.0 * (mean_a - mean_b) / max(abs(mean_b), 1e-9)
-    return {
-        "n": n,
-        "wins": wins,
-        "ties": ties,
-        "win_rate_pct": 100.0 * wins / max(1, n),
-        "saving_pct": float(pct_diff),
-        "p_wilcoxon": float(p_w),
-    }
 
 
 def _load_model(name: str, seed: int, device: torch.device):
@@ -257,7 +200,7 @@ def main():
             if done_cnt % 15 == 0 or done_cnt == total_jobs:
                 print(f"  [NEURAL] progress {done_cnt}/{total_jobs} ({time.perf_counter()-t0:.1f}s)", flush=True)
 
-    # Aggregate across 5 seeds and compute exact paired Wilcoxon tests
+    # Aggregate across 5 seeds and compute asymptotic paired Wilcoxon tests
     neural_per_inst = {}
     for (lay, ns, name), seed_list in collected.items():
         ks_keys = list(seed_list[0]["ks"].keys())

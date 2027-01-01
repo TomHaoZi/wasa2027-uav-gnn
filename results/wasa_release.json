@@ -1,0 +1,46 @@
+{
+  "bibliography_entries": 22,
+  "figures": 5,
+  "final_diagnostics": {
+    "bibtex_errors": 0,
+    "bibtex_warnings": 0,
+    "latex_errors": 0,
+    "latex_warnings": 0,
+    "overfull_hboxes": 0,
+    "overfull_vboxes": 0,
+    "undefined_references": 0,
+    "underfull_hboxes": 0,
+    "underfull_vboxes": 0
+  },
+  "metadata": {
+    "Author": "Hao Zhong and Bo Xiao",
+    "Keywords": "UAV routing, Sensor networks, Graph neural networks",
+    "Title": "AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks"
+  },
+  "numeric_tags": 319,
+  "pages": 12,
+  "passes": [
+    "pdflatex",
+    "bibtex",
+    "pdflatex",
+    "pdflatex"
+  ],
+  "pdf_sha256": "539a02f64d38a2882040f8fe5e3ae4eb4e19aa7ba4f429cfa12052e32996ca27",
+  "tables": 6,
+  "toolchain": {
+    "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)"
+  },
+  "zip_member_sha256": {
+    "figures/fig1_framework.pdf": "d5ab3a97834c57305bf20b935290b1db39ef8c93c78797fee459c332d9fae0d4",
+    "figures/fig2_scaling.pdf": "9616e74927ca1449f4e4af4a5706d6a16928e0a909dc16d4eb5a7581484cd562",
+    "figures/fig3_tts_lifetime.pdf": "a42103f6d1ead781478ab51bf048527fbd31621b74a6791ca5d3fda7cbb3203b",
+    "figures/fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
+    "figures/fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3",
+    "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
+    "main.tex": "994ebd1e023f813cd09a625896edc9ee4c245278daa06224d96094f9877a997a",
+    "references.bib": "0896c50aa96ab0c78114c5a2f6b8166470ed2e0d9e18332efa352cdea344e31f",
+    "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
+  },
+  "zip_sha256": "801def26275232bf5147a03f78e6167346fa4488dae1aef6dfefc61a7f5b8cdc"
+}

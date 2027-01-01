@@ -6,9 +6,9 @@ Implemented methods:
   2. greedy_tsp:        Energy-aware Greedy Set-Cover CH selection -> NN + 2-opt TSP.
   3. aco_joint:         Joint Covering-Tour Ant Colony Optimization (energy-aware heuristic,
                         evaluates exact lifetime-aware objective).
-  4. polish_two_opt:    Sub-millisecond 2-opt tour polish for any CH sequence (AeroGraph+2opt).
+  4. polish_two_opt:    Bounded 2-opt tour polish for any CH sequence (AeroGraph+2opt).
   5. offline_ils_ref:   Multi-start Iterated Local Search (drop/replace/add CH + 2-opt)
-                        offline near-global-optimum reference solver for N=30 Optimality Gap.
+                        offline heuristic reference for small instances.
 """
 from __future__ import annotations
 
@@ -294,7 +294,7 @@ def offline_ils_ref(
     iters: int = 120,
     seed: int = 0,
 ) -> list[int]:
-    """Strong multi-start Iterated Local Search offline reference solver (for N=30 Optimality Gap)."""
+    """Multi-start iterated local search. The returned feasible cost is an upper bound."""
     rng = np.random.default_rng(seed)
     env = UAVWSNEnv(cfg)
     n = len(inst.pos)

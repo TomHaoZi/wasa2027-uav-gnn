@@ -1,6 +1,7 @@
 """Generate 4 publication-grade AgentFigureGallery vector PDFs for WASA 2027 AeroGraph v4."""
 from __future__ import annotations
 
+from pathlib import Path
 import json
 import os
 import numpy as np
@@ -40,8 +41,8 @@ C_ILS      = "#374151"
 C_SUB      = "#4B5563"
 C_GRID     = "#E5E7EB"
 
-ROOT = "/workspace/wasa2027-uav-gnn"
-FIG_DIR = os.path.join(ROOT, "paper", "figures")
+ROOT = str(Path(__file__).resolve().parent)
+FIG_DIR = os.path.join(ROOT, "archive", "v4")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 with open(os.path.join(ROOT, "results", "wasa_v4_part1.json")) as f:

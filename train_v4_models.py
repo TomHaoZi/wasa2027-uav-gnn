@@ -1,19 +1,20 @@
-"""Train missing 5-seed checkpoints (AeroGraph s3-4, Seq2Seq-RL s3-4, Abl_wo_Aug s3-4)
-and the new 2024-style 5-seed GAT-DRL baseline (s0-4) in parallel across CPU cores."""
+"""Fill missing primary five-seed checkpoints without replacing existing weights."""
+
 from __future__ import annotations
 
-import json
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
 
 import torch
 
 from env import EnvConfig
+from experiment_cache import atomic_json
 from model import AeroGraphPolicy, GATDRLPolicy, Seq2SeqPointerPolicy
 from train_utils import train_pointer_policy
 
-ROOT = "/workspace/wasa2027-uav-gnn"
+ROOT = str(Path(__file__).resolve().parent)
 CKPT_DIR = os.path.join(ROOT, "results", "checkpoints_v3")
 os.makedirs(CKPT_DIR, exist_ok=True)
 
@@ -25,9 +26,15 @@ def _train_job(job: dict) -> dict:
     torch.set_num_threads(2)
     name = job["name"]
     seed = job["seed"]
+    torch.manual_seed(seed)
     ckpt_path = os.path.join(CKPT_DIR, f"{name}_seed{seed}.pt")
     if os.path.exists(ckpt_path):
-        return {"name": name, "seed": seed, "skipped": True, "ckpt": ckpt_path}
+        return {
+            "name": name,
+            "seed": seed,
+            "skipped": True,
+            "ckpt": os.path.relpath(ckpt_path, ROOT),
+        }
 
     cfg = EnvConfig()
     dev = torch.device("cpu")
@@ -48,11 +55,26 @@ def _train_job(job: dict) -> dict:
 
     t0 = time.perf_counter()
     trained, hist = train_pointer_policy(
-        model, cfg, seed=seed, num_steps=steps, batch_size=32, lr=lr,
-        n_choices=[30, 40, 50], use_aug=aug, val_every=50, device=dev, verbose=False,
+        model,
+        cfg,
+        seed=seed,
+        num_steps=steps,
+        batch_size=32,
+        lr=lr,
+        n_choices=[30, 40, 50],
+        use_aug=aug,
+        val_every=50,
+        device=dev,
+        verbose=False,
     )
     train_s = time.perf_counter() - t0
-    torch.save(trained.state_dict(), ckpt_path)
+    target = Path(ckpt_path)
+    temp = target.with_suffix(f".{os.getpid()}.tmp")
+    try:
+        torch.save(trained.state_dict(), temp)
+        temp.replace(target)
+    finally:
+        temp.unlink(missing_ok=True)
     return {
         "name": name,
         "seed": seed,
@@ -61,23 +83,15 @@ def _train_job(job: dict) -> dict:
         "size_kb": os.path.getsize(ckpt_path) / 1024.0,
         "train_s": train_s,
         "best_val": hist[-1]["best_val_cost"] if hist else None,
-        "ckpt": ckpt_path,
+        "ckpt": os.path.relpath(ckpt_path, ROOT),
     }
 
 
 def main():
     jobs = [
-        {"name": "AeroGraph", "seed": 3},
-        {"name": "AeroGraph", "seed": 4},
-        {"name": "Seq2Seq-RL", "seed": 3},
-        {"name": "Seq2Seq-RL", "seed": 4},
-        {"name": "Abl_wo_Aug", "seed": 3},
-        {"name": "Abl_wo_Aug", "seed": 4},
-        {"name": "GAT-DRL", "seed": 0},
-        {"name": "GAT-DRL", "seed": 1},
-        {"name": "GAT-DRL", "seed": 2},
-        {"name": "GAT-DRL", "seed": 3},
-        {"name": "GAT-DRL", "seed": 4},
+        {"name": name, "seed": seed}
+        for name in ("AeroGraph", "Seq2Seq-RL", "GAT-DRL", "Abl_wo_Aug")
+        for seed in range(5)
     ]
     t_all = time.perf_counter()
     results = []
@@ -94,9 +108,12 @@ def main():
                     f"| size={res['size_kb']:.1f}KB | best_val={res['best_val']:.0f} | {res['train_s']:.1f}s",
                     flush=True,
                 )
-    out_path = os.path.join(ROOT, "results", "train_v4_log.json")
-    with open(out_path, "w") as f:
-        json.dump({"jobs": results, "total_s": time.perf_counter() - t_all}, f, indent=2)
+    if all(r["skipped"] for r in results):
+        return
+    # The historical log identifies the original checkpoint validation scores.
+    # A replacement has a new initialization and cannot fill in that history.
+    out_path = Path(ROOT) / "results" / "train_v4_recovery.json"
+    atomic_json(out_path, {"jobs": results, "total_s": time.perf_counter() - t_all}, indent=2)
     print(f"All training finished in {time.perf_counter() - t_all:.1f}s", flush=True)
 
 

@@ -1,4 +1,4 @@
-"""WASA 2027 v5 "Bulletproof" Evaluation Suite (5 Seeds, 100% Real, Zero-Retrain):
+"""WASA 2027 v5 evaluation from frozen checkpoints:
   Exp 1: Upgraded v5 JPR (Prune + 2-to-1 Merge + Battery-Swap + 2-opt)
          - Clustered Hotspots (N in {50, 100, 200}, 50 instances, 5 seeds)
          - Uniform N=500 (50 instances, 5 seeds)
@@ -13,7 +13,6 @@
 from __future__ import annotations
 
 import json
-import math
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -21,6 +20,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from paired_stats import paired_wilcoxon
 from baselines import polish_two_opt, run_baseline
 from env import EnvConfig, UAVWSNEnv, make_test_suite
 from jpr import physics_guided_prune_swap, run_jpr_pipeline, stratified_parallel_rollouts
@@ -32,70 +32,10 @@ from realistic_env import (
     partition_multi_uav,
 )
 
-ROOT = Path("/workspace/wasa2027-uav-gnn")
+ROOT = Path(__file__).resolve().parent
 CKPT_DIR = ROOT / "results" / "checkpoints_v3"
 OUT_PATH = ROOT / "results" / "wasa_v5_results.json"
 SEEDS = [0, 1, 2, 3, 4]
-
-
-def _norm_sf(z: float) -> float:
-    return 0.5 * math.erfc(z / math.sqrt(2.0))
-
-
-def paired_wilcoxon(a: np.ndarray, b: np.ndarray, lower_is_better: bool = True) -> dict:
-    a_arr = np.asarray(a, dtype=np.float64)
-    b_arr = np.asarray(b, dtype=np.float64)
-    diff = (b_arr - a_arr) if lower_is_better else (a_arr - b_arr)
-    n = len(diff)
-    wins = int(np.sum(diff > 1e-9))
-    ties = int(np.sum(np.abs(diff) <= 1e-9))
-    nz = diff[np.abs(diff) > 1e-9]
-    m = len(nz)
-    if m == 0:
-        p_w = 1.0
-    else:
-        abs_d = np.abs(nz)
-        order = np.argsort(abs_d)
-        sorted_abs = abs_d[order]
-        ranks_sorted = np.empty(m, dtype=np.float64)
-        tie_term = 0.0
-        i = 0
-        while i < m:
-            j = i + 1
-            while j < m and abs(sorted_abs[j] - sorted_abs[i]) <= 1e-12:
-                j += 1
-            avg_r = 0.5 * (i + 1 + j)
-            ranks_sorted[i:j] = avg_r
-            t_len = j - i
-            if t_len > 1:
-                tie_term += t_len * (t_len * t_len - 1.0)
-            i = j
-        ranks = np.empty(m, dtype=np.float64)
-        ranks[order] = ranks_sorted
-        w_pos = float(np.sum(ranks[nz > 0]))
-        mean_w = m * (m + 1.0) / 4.0
-        var_w = (m * (m + 1.0) * (2.0 * m + 1.0) - 0.5 * tie_term) / 24.0
-        if var_w <= 1e-12:
-            p_w = 1.0
-        else:
-            z_w = (abs(w_pos - mean_w) - 0.5) / math.sqrt(var_w)
-            p_w = 2.0 * _norm_sf(max(0.0, z_w))
-
-    mean_a = float(np.mean(a_arr))
-    mean_b = float(np.mean(b_arr))
-    pct_diff = (
-        100.0 * (mean_b - mean_a) / max(abs(mean_b), 1e-9)
-        if lower_is_better
-        else 100.0 * (mean_a - mean_b) / max(abs(mean_b), 1e-9)
-    )
-    return {
-        "n": n,
-        "wins": wins,
-        "ties": ties,
-        "win_rate_pct": 100.0 * wins / max(1, n),
-        "saving_pct": float(pct_diff),
-        "p_wilcoxon": float(p_w),
-    }
 
 
 def _load_model(name: str, seed: int, device: torch.device):
@@ -248,6 +188,7 @@ def _job_jpr_ablation(job: dict) -> dict:
         "layout": job["layout"],
         "seed": job["seed"],
         "stages": {s: _summarize(ms_map[s], t_map[s]) for s in stages},
+        "per_instance": {s: [m["weighted_energy_J"] for m in ms_map[s]] for s in stages},
     }
 
 
@@ -388,7 +329,7 @@ def _job_multiuav_neural(job: dict) -> dict:
 
 def main():
     t0 = time.perf_counter()
-    print("=== WASA 2027 v5 Bulletproof Evaluation Suite (5 seeds, 6 workers) ===", flush=True)
+    print("=== WASA 2027 v5 Evaluation Suite (5 seeds, 6 workers) ===", flush=True)
 
     # Build all jobs
     jobs_fn_args = []

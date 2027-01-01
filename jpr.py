@@ -74,6 +74,12 @@ def stratified_parallel_rollouts(
     rng_seed: int = 0,
 ) -> tuple[list[tuple[list[int], dict]], float]:
     """Generate 1 greedy + (K-1) stratified-temperature rollouts and score with exact physics."""
+    if not isinstance(k, (int, np.integer)) or k < 1 or (
+        k > 1 and (not temps or any(t <= 0 or not np.isfinite(t) for t in temps))
+    ):
+        raise ValueError("need K >= 1 and positive finite sampling temperatures")
+    if cfg.g2g_range != env.cfg.g2g_range:
+        raise ValueError("decoder and evaluator must use the same radio range")
     t0 = time.perf_counter()
     use_scale = getattr(model, "use_scale_feats", True)
     n_nodes = len(inst.pos)
@@ -142,6 +148,8 @@ def stratified_parallel_rollouts(
     candidates: list[tuple[list[int], dict]] = []
     for o in all_orders:
         m = env.evaluate(inst, o)
+        if m["n_alive"] and m["collection_ratio"] != 1:
+            raise ValueError("incomplete rollout coverage: check mask and environment")
         candidates.append((o, m))
     candidates.sort(key=lambda x: x[1]["weighted_energy_J"])
     rollout_ms = (time.perf_counter() - t0) * 1000.0
@@ -164,11 +172,21 @@ def physics_guided_prune_swap(
     Every accepted move strictly reduces exact weighted energy E_tot while preserving 100%
     G2G coverage (collection_ratio non-decreasing).
     """
+    budgets = (max_prune_evals, max_merge_evals, max_swap_evals)
+    if any(not isinstance(b, (int, np.integer)) or b < 0 for b in budgets):
+        raise ValueError("head trial budgets must be nonnegative integers")
+    if len(set(order)) != len(order) or any(
+        not isinstance(i, (int, np.integer)) or not 0 <= i < len(inst.pos) or not inst.alive[i]
+        for i in order
+    ):
+        raise ValueError("head edits require distinct active sensors")
     t0 = time.perf_counter()
     c = env.cfg
     cur_order = list(order)
     cur_m = env.evaluate(inst, cur_order)
     best_e = cur_m["weighted_energy_J"]
+    if cur_m["n_alive"] and cur_m["collection_ratio"] != 1:
+        raise ValueError("head edits require a complete cover")
 
     if len(cur_order) <= 1:
         return cur_order, cur_m, (time.perf_counter() - t0) * 1000.0
@@ -376,12 +394,37 @@ def run_jpr_pipeline(
     max_prune_evals: int = 36,
     max_merge_evals: int = 24,
     max_swap_evals: int = 24,
+    *,
+    legacy_v4: bool = False,
 ) -> dict:
     """Run full stratified-rollout + v5 JPR (Prune + 2-to-1 Merge + Swap + 2-opt) pipeline."""
     candidates, rollout_ms = stratified_parallel_rollouts(
         model, inst, cfg, env, k=k, temps=temps, device=device, rng_seed=rng_seed
     )
-    raw_order, raw_m = candidates[0]
+    return refine_candidate(inst, env, *candidates[0], rollout_ms,
+                            max_prune_evals, max_merge_evals, max_swap_evals,
+                            legacy_v4=legacy_v4)
+
+
+def refine_candidate(
+    inst: Instance,
+    env: UAVWSNEnv,
+    raw_order: list[int],
+    raw_m: dict,
+    rollout_ms: float = 0.0,
+    max_prune_evals: int = 36,
+    max_merge_evals: int = 24,
+    max_swap_evals: int = 24,
+    *,
+    legacy_v4: bool = False,
+) -> dict:
+    """Apply the identical postprocessor to a scored, feasible proposal.
+
+    The v4 benchmark (588b1f3) recorded 2-opt as a separate control. It
+    started Prune/Swap from the unpolished order, then polished once.
+    """
+    if raw_m["n_alive"] and raw_m["collection_ratio"] != 1:
+        raise ValueError("JPR requires a complete initial cover")
 
     # Stage (c) only: S_K + 2-opt
     o_2opt, t_2opt = polish_two_opt(inst, raw_order)
@@ -392,10 +435,10 @@ def run_jpr_pipeline(
     # Stage (b) + (c): S_K + 2-opt + Prune/Merge/Swap + 2-opt (full v5 JPR)
     o_ps, m_ps, t_ps = physics_guided_prune_swap(
         inst,
-        o_2opt,
+        raw_order if legacy_v4 else o_2opt,
         env,
         max_prune_evals=max_prune_evals,
-        max_merge_evals=max_merge_evals,
+        max_merge_evals=0 if legacy_v4 else max_merge_evals,
         max_swap_evals=max_swap_evals,
     )
     o_jpr, t_jpr_2opt = polish_two_opt(inst, o_ps)
@@ -412,5 +455,5 @@ def run_jpr_pipeline(
         "two_opt_ms": rollout_ms + t_2opt,
         "jpr_order": o_jpr,
         "jpr_m": m_jpr,
-        "jpr_ms": rollout_ms + t_2opt + t_ps + t_jpr_2opt,
+        "jpr_ms": rollout_ms + (0.0 if legacy_v4 else t_2opt) + t_ps + t_jpr_2opt,
     }

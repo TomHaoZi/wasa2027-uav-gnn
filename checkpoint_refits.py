@@ -1,0 +1,148 @@
+"""Save or verify completed, fully paired blocks of a running refit evaluation.
+
+No inferential statistics are computed from partial data. A block includes
+all three architectures and all seeds in every condition at one layout index.
+The final analysis reads only wasa_refits.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from env import EnvConfig, UAVWSNEnv, make_instance
+from experiment_cache import atomic_json, fingerprint
+from insertion import InsertionCosts, W
+from run_insertion import verify as check_insertions
+from run_refits import (
+    CACHE,
+    CASES,
+    INSTANCES,
+    METHODS,
+    OUT,
+    ROOT,
+    SEEDS,
+    design,
+    shard,
+    verify_route,
+)
+
+PARTIAL = OUT.with_name("wasa_refits_partial.json")
+
+
+def jobs(i):
+    for case in CASES:
+        for name in METHODS:
+            for seed in SEEDS:
+                yield case, name, seed, i
+
+
+def check_sources(inputs):
+    paths = list(inputs["inputs"])
+    for path in paths:
+        if not (ROOT / path).resolve().is_relative_to(ROOT):
+            raise ValueError("source outside repository")
+    actual = fingerprint(paths, [], SEEDS, inputs["workers"])
+    if actual["inputs"] != inputs["inputs"] or "run_refits.py" not in paths:
+        raise ValueError("source or weight differs from the running study")
+
+
+def snapshot():
+    manifest = CACHE / "inputs.json"
+    inputs = json.loads(manifest.read_text())
+    check_sources(inputs)
+    chunks = []
+    for i in range(INSTANCES):
+        files = [shard(j) for j in jobs(i)]
+        if not all(path.is_file() for path in files):
+            break
+        chunks.append({p.stem: json.loads(p.read_text()) for p in files})
+    if not chunks or json.loads(manifest.read_text()) != inputs:
+        raise ValueError("no complete block or cache changed during export")
+    return {
+        "status": "intermediate observations only",
+        "inputs": inputs,
+        "planned_layouts_per_case": INSTANCES,
+        "complete_layouts_per_case": len(chunks),
+        "complete_evaluations": sum(map(len, chunks)),
+        "blocks": chunks,
+    }
+
+
+def verify(data, final=None):
+    check_sources(data["inputs"])
+    chunks = data["blocks"]
+    if (
+        data["planned_layouts_per_case"] != INSTANCES
+        or not 0 < len(chunks) <= INSTANCES
+        or data["complete_layouts_per_case"] != len(chunks)
+        or data["complete_evaluations"] != sum(map(len, chunks))
+    ):
+        raise ValueError("inconsistent block count")
+    env = UAVWSNEnv(EnvConfig())
+    for i, block in enumerate(chunks):
+        if set(block) != {shard(j).stem for j in jobs(i)}:
+            raise ValueError("unpaired observations")
+        for case in CASES:
+            n, layout, first = CASES[case]
+            inst = make_instance(n, env.cfg, seed=first + i, layout=layout)
+            insert = InsertionCosts(inst, env) if case == "insertion" else None
+            for name in METHODS:
+                for seed in SEEDS:
+                    row = block[shard((case, name, seed, i)).stem]
+                    rng = design(case, seed, i)[3]
+                    if (row["seed"], row["layout_seed"], row["sampling_seed"]) != (
+                        seed,
+                        first + i,
+                        rng,
+                    ):
+                        raise ValueError("incorrect pairing")
+                    start = verify_route(env, inst, row, "raw")
+                    end = verify_route(env, inst, row, "jpr")
+                    if end > start or len(row["jpr_order"]) > len(row["raw_order"]):
+                        raise ValueError("invalid JPR transition")
+                    if insert is not None:
+                        trace = row["insertion"]
+                        if trace["initial_order"] != row["jpr_order"] or trace["initial"][W] != end:
+                            raise ValueError("insertion has the wrong initial tour")
+                        check_insertions(insert, trace)
+                    if final is not None and row != final[case][name][seed][i]:
+                        raise ValueError("published observation differs from final data")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--save", action="store_true", help="export from the local cache")
+    parser.add_argument(
+        "--compare", type=Path, help="compare an earlier snapshot with the full study"
+    )
+    args = parser.parse_args()
+    if args.save and args.compare:
+        parser.error("use --save or --compare separately")
+    if args.save:
+        data = snapshot()
+        if PARTIAL.exists():
+            old = json.loads(PARTIAL.read_text())
+            if (
+                old["inputs"] != data["inputs"]
+                or data["blocks"][: len(old["blocks"])] != old["blocks"]
+            ):
+                raise ValueError("will not replace a different checkpoint or lose observations")
+        verify(data)
+        atomic_json(PARTIAL, data)
+    else:
+        data = json.loads((args.compare or PARTIAL).read_text())
+        final = json.loads(OUT.read_text())["by_case_method_seed_layout"] if args.compare else None
+        verify(data, final)
+    print(
+        "Verified",
+        data["complete_evaluations"],
+        "paired evaluations in",
+        data["complete_layouts_per_case"],
+        "complete layout blocks.",
+    )
+
+
+if __name__ == "__main__":
+    main()

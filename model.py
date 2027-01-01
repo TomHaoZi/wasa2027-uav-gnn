@@ -1,7 +1,7 @@
 """Neural policies for UAV-assisted WSN joint clustering and trajectory optimization (v3).
 
 Upgrades in v3:
-  - 16-dimensional scale-invariant node features incorporating heterogeneous traffic demand
+  - 16-dimensional scale-aware node features incorporating heterogeneous traffic demand
     (B_i / B_max) and normalized residual sensor battery (E_i^res).
   - Native mid-mission online replanning support (init_uav_pos, init_uncovered, init_selected)
     in both AeroGraphPolicy and Seq2SeqPointerPolicy.
@@ -25,7 +25,10 @@ from env import EnvConfig, Instance, UAVWSNEnv
 
 def collate_instances(instances: list[Instance], cfg: EnvConfig, device: torch.device) -> dict:
     """Pack a list of same-N instances into batched tensors."""
-    B = len(instances)
+    if not instances or not len(instances[0].pos):
+        raise ValueError("a non-empty batch of sensor layouts is required")
+    if not np.isfinite(cfg.g2g_range) or cfg.g2g_range <= 0:
+        raise ValueError("positive finite radio range required")
     N = len(instances[0].pos)
     pos = np.stack([inst.pos for inst in instances], axis=0).astype(np.float32)               # (B, N, 2)
     alive = np.stack([inst.alive for inst in instances], axis=0)                              # (B, N) bool
@@ -43,7 +46,11 @@ def collate_instances(instances: list[Instance], cfg: EnvConfig, device: torch.d
     dmat = torch.linalg.norm(diff, dim=-1)  # (B, N, N)
     eye = torch.eye(N, dtype=torch.bool, device=device).unsqueeze(0)
     alive_pair = alive_t[:, :, None] & alive_t[:, None, :]
-    cov_mat = (dmat <= cfg.g2g_range + 1e-6) & alive_pair             # includes self
+    # Match the simulator even for links near the radius. Casting positions
+    # before the threshold test can give a decoder a false coverage edge.
+    coords = np.stack([inst.pos for inst in instances]).astype(np.float64, copy=False)
+    links = np.linalg.norm(coords[:, :, None] - coords[:, None, :], axis=-1) <= cfg.g2g_range + 1e-9
+    cov_mat = torch.from_numpy(links).to(device) & alive_pair  # includes self
     adj_g2g = cov_mat & (~eye)                                        # excludes self
     edge_w = torch.exp(-dmat / cfg.g2g_range) * adj_g2g.float()       # distance-aware G2G weights
 
@@ -168,6 +175,17 @@ def build_dynamic_features(
 # 1. AeroGraph: Air-Ground Heterogeneous GNN Pointer Policy
 # =============================================================================
 
+# M is a weighted mean on ground links or an arithmetic mean in a
+# global pool. The columns are ground, aircraft update and pointer readout.
+# The codes preserve the original "mean" and "sum" configurations.
+POOLING = {
+    "mean": "MMM", "g2g_sum": "SMM",
+    "uav_sum": "MSM", "g2g_uav_sum": "SSM",
+    "pointer_sum": "MMS", "g2g_pointer_sum": "SMS",
+    "context_sum": "MSS", "sum": "SSS",
+}
+
+
 class HeteroAirGroundLayer(nn.Module):
     """One heterogeneous message-passing layer over G2G and A2G edges."""
 
@@ -197,7 +215,7 @@ class HeteroAirGroundLayer(nn.Module):
         out = self.self_lin(h)
         if self.use_g2g:
             msg = torch.bmm(edge_w, self.g2g_lin(h))
-            if self.agg == "mean":
+            if POOLING[self.agg][0] == "M":
                 denom = edge_w.sum(dim=2, keepdim=True).clamp(min=1e-6)
                 msg = msg / denom
             out = out + msg
@@ -206,7 +224,7 @@ class HeteroAirGroundLayer(nn.Module):
         h_new = self.node_norm(h + F.gelu(out))
 
         mask = uncovered.float().unsqueeze(-1)  # (B, N, 1)
-        if self.agg == "mean":
+        if POOLING[self.agg][1] == "M":
             ctx = (h_new * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1.0)
         else:
             ctx = (h_new * mask).sum(dim=1)
@@ -232,6 +250,10 @@ class AeroGraphPolicy(nn.Module):
         super().__init__()
         self.dim = dim
         self.use_g2g = use_g2g
+        # The local G2G denominator and the two global context denominators
+        # can be varied independently. Legacy "sum" changes all three.
+        if agg not in POOLING:
+            raise ValueError(f"unknown aggregation: {agg}")
         self.agg = agg
         self.use_scale_feats = use_scale_feats
         self.clip_logit = clip_logit
@@ -263,7 +285,7 @@ class AeroGraphPolicy(nn.Module):
             h, u = layer(h, u, edge_w, a2g_edge, uncovered)
 
         mask = uncovered.float().unsqueeze(-1)
-        if self.agg == "mean":
+        if POOLING[self.agg][2] == "M":
             ctx = (h * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1.0)
         else:
             ctx = (h * mask).sum(dim=1)

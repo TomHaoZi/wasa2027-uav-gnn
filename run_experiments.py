@@ -13,8 +13,7 @@ v3 Upgrades:
 """
 from __future__ import annotations
 
-import copy
-import csv
+from pathlib import Path
 import json
 import math
 import os
@@ -41,7 +40,7 @@ from train_utils import (
     train_pointer_policy,
 )
 
-RESULTS_DIR = "/workspace/icccn2027-uav-gnn/results"
+RESULTS_DIR = str(Path(__file__).resolve().parent / "results")
 CKPT_DIR = os.path.join(RESULTS_DIR, "checkpoints_v3")
 os.makedirs(CKPT_DIR, exist_ok=True)
 

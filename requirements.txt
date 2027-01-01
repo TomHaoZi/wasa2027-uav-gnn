@@ -1,4 +1,7 @@
-torch>=2.1.0
-numpy>=1.24.0
-scipy>=1.10.0
-matplotlib>=3.7.0
+# Tested with Python 3.12. Install the matching CPU build of torch first on Linux.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+# Match PDF font subsets when redrawing the vector figures.
+fonttools==4.61.1
+torch==2.9.1

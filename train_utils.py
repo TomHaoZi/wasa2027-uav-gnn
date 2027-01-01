@@ -11,14 +11,10 @@ import torch.nn.functional as F
 from baselines import polish_two_opt
 from env import EnvConfig, Instance, UAVWSNEnv, make_instance
 from model import (
-    AeroGraphPolicy,
     FixedMLPDQN,
-    Seq2SeqPointerPolicy,
     collate_instances,
     evaluate_batch_costs,
-    evaluate_mlp_dqn_instance,
     mlp_state_vector,
-    prune_mlp_dqn,
 )
 
 

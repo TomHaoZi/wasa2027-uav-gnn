@@ -1,0 +1,7692 @@
+{
+  "archived_tests_checked": 171,
+  "latex_table_rows": {
+    "control": [
+      "Uniform & 15 & $33.12\\pm0.08$ & $33.32\\pm0.13$ & $[+0.003, +0.39]$ & $0.017$ \\\\",
+      "Clustered & 15 & $22.82\\pm0.04$ & $23.53\\pm0.06$ & $[+0.54, +0.90]$ & $2.3\\times 10^{-11}$ \\\\",
+      "Uniform & 100 & $72.12\\pm0.19$ & $68.64\\pm0.10$ & $[-3.80, -3.14]$ & $2.0\\times 10^{-14}$ \\\\",
+      "Clustered & 100 & $46.31\\pm0.03$ & $50.44\\pm0.25$ & $[+3.58, +4.66]$ & $7.1\\times 10^{-14}$ \\\\",
+      "Uniform & 500 & $181.00\\pm0.21$ & $182.71\\pm2.45$ & $[+0.84, +2.59]$ & $8.3\\times 10^{-4}$ \\\\",
+      "\\midrule",
+      "Before & 500 & $159.54\\pm0.17$ & $184.28\\pm2.70$ & $[+23.87, +25.58]$ & $5.3\\times 10^{-15}$ \\\\",
+      "After & 500 & $141.56\\pm0.12$ & $143.05\\pm0.46$ & $[+1.21, +1.78]$ & $4.9\\times 10^{-12}$ \\\\"
+    ],
+    "fleet": [
+      "200 & 2 & 104.16 & 113.17 & 113.01 & 112.34 & 273.5 & 249.5 & 8.8\\% \\\\",
+      "200 & 3 & 114.11 & 125.09 & 125.73 & 124.28 & 220.1 & 209.3 & 4.9\\% \\\\",
+      "200 & 4 & 127.87 & 139.33 & 139.11 & 139.52 & 202.5 & 193.9 & 4.2\\% \\\\",
+      "300 & 2 & 125.56 & 143.45 & 141.70 & 141.44 & 318.8 & 278.3 & 12.7\\% \\\\",
+      "300 & 3 & 134.00 & 153.40 & 153.47 & 152.27 & 242.5 & 225.5 & 7.0\\% \\\\",
+      "300 & 4 & 146.26 & 166.44 & 166.33 & 166.04 & 217.6 & 205.1 & 5.7\\% \\\\"
+    ],
+    "lifetime": [
+      "K-means & $4.13\\pm0.14$ & $8.59\\pm0.12$ & $12.76\\pm0.07$ & 50.92 & 32.36 \\\\",
+      "Seq2Seq-RL & $3.91\\pm0.34$ & $9.07\\pm0.58$ & $15.26\\pm0.89$ & 63.20 & 43.94 \\\\",
+      "GAT-DRL & $3.72\\pm0.12$ & $8.81\\pm0.28$ & $15.10\\pm0.60$ & 63.74 & 46.85 \\\\",
+      "AeroGraph & $4.02\\pm0.22$ & $9.09\\pm0.63$ & $15.88\\pm0.55$ & 66.00 & 48.25 \\\\",
+      "\\midrule",
+      "K-means, JPR & $4.78\\pm0.10$ & $8.98\\pm0.12$ & $12.54\\pm0.16$ & 46.59 & 26.53 \\\\",
+      "Aero, raw score & $4.17\\pm0.23$ & $8.53\\pm0.44$ & $13.86\\pm0.23$ & 57.93 & 39.06 \\\\",
+      "AeroGraph, JPR & $4.84\\pm0.36$ & $10.23\\pm0.54$ & $16.49\\pm0.64$ & 66.57 & 47.26 \\\\",
+      "\\midrule",
+      "K-means, JPR & $5.94\\pm0.13$ & $9.93\\pm0.22$ & $14.13\\pm0.12$ & 52.60 & 31.50 \\\\",
+      "KM grid, JPR & $8.56\\pm0.14$ & $15.95\\pm0.31$ & $24.09\\pm0.27$ & 81.62 & 63.57 \\\\",
+      "AeroGraph, JPR & $6.82\\pm0.49$ & $12.89\\pm0.37$ & $18.42\\pm0.46$ & 69.47 & 45.59 \\\\"
+    ],
+    "robustness": [
+      "K-means & 36.33 & 48.95 & 71.60 & 71.45 & 86.38 & 83.10 & 75.44 \\\\",
+      "AeroGraph & 39.62 & 55.85 & 84.08 & 66.76 & 85.63 & 79.95 & 69.62 \\\\",
+      "\\midrule",
+      "Seq2Seq-RL, JPR & 36.74 & 51.07 & 77.40 & --- & --- & --- & --- \\\\",
+      "GAT-DRL, JPR & 36.34 & 50.33 & 76.97 & --- & --- & --- & --- \\\\",
+      "K-means, JPR & 34.21 & 46.31 & 68.52 & 65.88 & --- & 76.47 & 68.03 \\\\",
+      "KM grid, JPR & 34.25 & 46.18 & 67.22 & 62.85 & --- & 73.64 & 65.03 \\\\",
+      "AeroGraph, JPR & 36.25 & 50.44 & 76.36 & 62.26 & --- & 73.67 & 63.52 \\\\"
+    ],
+    "scaling": [
+      "Offline ILS & 40.53 & 48.50 & --- & --- & --- & --- \\\\",
+      "Greedy & 49.93 & 64.11 & 95.25 & 156.04 & 212.28 & 318.79 \\\\",
+      "ACO & 46.71 & 59.11 & 85.48 & 133.27 & 175.91 & 256.64 \\\\",
+      "K-means & 47.04 & 57.54 & 78.09 & 113.84 & 140.62 & 187.53 \\\\",
+      "\\midrule",
+      "Seq2Seq-RL, greedy & 46.50 & 55.92 & 76.44 & 112.95 & 144.78 & 202.97 \\\\",
+      "GAT-DRL, greedy & 45.23 & 54.52 & 74.43 & 110.64 & 142.85 & 203.99 \\\\",
+      "AeroGraph, greedy & 45.24 & 54.38 & 74.54 & 108.39 & 139.03 & 195.33 \\\\",
+      "\\midrule",
+      "K-means, JPR & 43.15 & 52.55 & 72.12 & 107.89 & 134.56 & 181.00 \\\\",
+      "KM grid, JPR & 42.62 & 51.42 & 68.43 & 97.54 & 119.90 & 158.96 \\\\",
+      "Seq2Seq-RL, JPR & 42.42 & 50.70 & 68.98 & 101.86 & 130.71 & 182.59 \\\\",
+      "GAT-DRL, JPR & 42.26 & 50.51 & 68.80 & 103.03 & 133.23 & 188.93 \\\\",
+      "AeroGraph, JPR & 42.21 & 50.37 & 68.64 & 101.59 & 130.94 & 182.71 \\\\"
+    ],
+    "sensitivity": [
+      "$w=25$ & 47.65 & 48.42 & $47.58\\pm0.23$ & 38.44 & 9.13 & 19.6 & $1.7\\%$ \\\\",
+      "$w=50$ & 56.77 & 57.04 & $55.78\\pm0.15$ & 41.32 & 14.46 & 23.6 & $2.2\\%$ \\\\",
+      "$w=100$ & 71.88 & 68.62 & $68.54\\pm0.26$ & 45.41 & 23.14 & 27.9 & $0.1\\%$ \\\\",
+      "$w=200$ & 99.67 & 85.66 & $89.76\\pm0.40$ & 48.72 & 41.04 & 30.6 & $-4.8\\%$ \\\\",
+      "$R=180$ & 70.06 & 67.86 & $66.38\\pm0.08$ & 47.49 & 18.90 & 30.7 & $2.2\\%$ \\\\",
+      "$R=260$ & 72.96 & 69.04 & $72.30\\pm0.20$ & 43.21 & 29.09 & 25.1 & $-4.7\\%$ \\\\"
+    ]
+  },
+  "protocol": {
+    "a2g_edge_dim": 3,
+    "attention_heads": 4,
+    "bootstrap_draws": 10000,
+    "clustered_N": [
+      50,
+      100,
+      200
+    ],
+    "concentration": {
+      "decision": 1,
+      "independent_pairs": 50,
+      "layer": 1,
+      "prefix_sizes": [
+        30,
+        50,
+        100,
+        200,
+        300,
+        500
+      ],
+      "receiver_m": {
+        "center": [
+          500.0,
+          500.0
+        ],
+        "corner": [
+          10.0,
+          10.0
+        ]
+      },
+      "uniform_cloud_seed0": 10090000
+    },
+    "confidence": 0.95,
+    "cost_unit_J": 1000,
+    "cpu": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "numpy": "2.3.5",
+      "python": "3.12.14",
+      "threads": 1,
+      "torch": "2.9.1+cpu",
+      "workers": 4
+    },
+    "depot_m": [
+      0,
+      0
+    ],
+    "env": {
+      "a2g_rate_ref": 5000000.0,
+      "a_rotor": 0.503,
+      "area": 1000.0,
+      "d0_drag": 0.6,
+      "data_max_bits": 3000000.0,
+      "data_min_bits": 1000000.0,
+      "e_amp_a2g": 1e-13,
+      "e_amp_g2g": 1e-10,
+      "e_rx_circuit": 5e-08,
+      "e_tx_circuit": 5e-08,
+      "fail_ratio": 0.0,
+      "g2g_range": 220.0,
+      "height": 100.0,
+      "layout": "uniform",
+      "node_energy": 100.0,
+      "p0_blade": 79.86,
+      "p_fly": 138.54774973861583,
+      "p_hover": 168.49,
+      "pi_induced": 88.63,
+      "res_energy_max": 1.0,
+      "res_energy_min": 0.4,
+      "rho_air": 1.225,
+      "s_solidity": 0.05,
+      "speed": 15.0,
+      "u_tip": 120.0,
+      "v0_hover": 4.03,
+      "w_wsn": 100.0
+    },
+    "exact_reference_sensors": 15,
+    "exact_small_N": 15,
+    "factorial_checkpoints": 40,
+    "fleet_N": [
+      200,
+      300
+    ],
+    "fleet_instances": 30,
+    "fleet_sizes": [
+      2,
+      3,
+      4
+    ],
+    "ground_weight_floor": 1e-06,
+    "hotspots": {
+      "center_bounds": [
+        0.12,
+        0.88
+      ],
+      "dirichlet": 1.5,
+      "factor": 0.7,
+      "max_count": 8,
+      "min_count": 3,
+      "sd_fraction": 0.065
+    },
+    "insertion_threshold_J": 1e-06,
+    "instances": 50,
+    "kmeans": {
+      "fixed_term": 4,
+      "root_factor": 1.15
+    },
+    "layers": 2,
+    "lifetime": {
+      "budgets": [
+        20,
+        16
+      ],
+      "dead_fractions": [
+        0.1,
+        0.25
+      ],
+      "death_threshold_J": 1e-06,
+      "node_energy_J": 50,
+      "reported_rounds": [
+        20,
+        30
+      ],
+      "residual_floor": 0.01,
+      "rounds": 40,
+      "topologies": 20
+    },
+    "log_size_reference": 200,
+    "models": {
+      "AeroGraph": {
+        "clip": 10.0,
+        "params": 56576,
+        "seed0_KiB": 234.3388671875,
+        "sensor_dim": 16,
+        "uav_dim": 6,
+        "width": 64
+      },
+      "GAT-DRL": {
+        "clip": 10.0,
+        "params": 56712,
+        "seed0_KiB": 235.9482421875,
+        "sensor_dim": 16,
+        "uav_dim": 6,
+        "width": 64
+      },
+      "Seq2Seq-RL": {
+        "clip": 10.0,
+        "params": 80896,
+        "seed0_KiB": 327.4619140625,
+        "sensor_dim": 16,
+        "uav_dim": 6,
+        "width": 64
+      }
+    },
+    "n_seeds": 5,
+    "new_layouts": {
+      "disjoint": {
+        "clustered": 10170000,
+        "uniform": 10160000
+      },
+      "heldout": {
+        "clustered": 170000,
+        "uniform": 160000
+      }
+    },
+    "paired_contrasts": 454,
+    "paired_family_sizes": {
+      "classical": 20,
+      "components": 33,
+      "concentration": 2,
+      "concentration_disjoint": 2,
+      "control": 11,
+      "control_cpu": 11,
+      "control_stages": 22,
+      "count_grid": 22,
+      "cpu": 18,
+      "disjoint": 6,
+      "exact_bounds": 8,
+      "exact_gaps": 16,
+      "expanded": 11,
+      "factorial": 44,
+      "fleet": 12,
+      "fleet_grid": 12,
+      "fleet_matched": 12,
+      "full_vs_ps": 9,
+      "grid_cpu": 18,
+      "grid_neural": 12,
+      "grid_transfer": 10,
+      "heldout": 6,
+      "insertion": 3,
+      "life_grid": 10,
+      "life_matched": 10,
+      "life_single": 15,
+      "lifetime": 5,
+      "merge_control": 2,
+      "messages": 6,
+      "operators": 10,
+      "population": 2,
+      "population_disjoint": 2,
+      "scaling": 27,
+      "shifts": 10,
+      "single": 27,
+      "slope": 6,
+      "urban": 2
+    },
+    "pooling_codes": {
+      "context_sum": "MSS",
+      "g2g_pointer_sum": "SMS",
+      "g2g_sum": "SMM",
+      "g2g_uav_sum": "SSM",
+      "mean": "MMM",
+      "pointer_sum": "MMS",
+      "sum": "SSS",
+      "uav_sum": "MSM"
+    },
+    "probe": {
+      "decision": 1,
+      "layer": 1
+    },
+    "quadrature": {
+      "maximum_target_change": 2.3209450711343544e-08,
+      "orders": [
+        [
+          10,
+          10,
+          4,
+          4
+        ],
+        [
+          20,
+          20,
+          8,
+          8
+        ]
+      ]
+    },
+    "refit_provenance": {
+      "AeroGraph": [
+        {
+          "best_step": 300,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "12f07f1a526794432587c62f0b46a113c72c461ee1b0f6f91c82fd127cb404c3",
+          "refit_sha256": "792b61db53f27defd4f7f85aa394821f9c18c52782bd19293b5ef4395b57740a",
+          "same_validation_vector": false,
+          "seed": 0,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 350,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "b7db526d42bc2ce720bbe29a508e30bdf45b1d8772a9de0e5469f11636c0942d",
+          "refit_sha256": "e165a40b6afae03935f9c35fc69c5b85a74d369a3495d136fb95d1ef220a3c6c",
+          "same_validation_vector": false,
+          "seed": 1,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 400,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "eeb73bf6fbc286e8f4e7e481c585c92332476bdc4a18b56727b5bffdd587ad31",
+          "refit_sha256": "94c05f5f9552b7d585c5222024104f28f7e0d899b57f0d817f3cf740f4e9c7ee",
+          "same_validation_vector": false,
+          "seed": 2,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 400,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "728293a048a01ef2d132792ac5ac2e69747d5c0a621f017aea66634db30b16fc",
+          "refit_sha256": "b6f98e57a633786417f70ffaa9bde05b5b4f86f4cc9296623a97be6f8887f307",
+          "same_validation_vector": false,
+          "seed": 3,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 450,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "703c933f36d2da7189ee77ad7291769f9a3b4452e6a213c4afc7a1a77b1f26b5",
+          "refit_sha256": "092d541764fb9772a0869fb244887c4fea2f6e054413e2efeb15e8214921cb8e",
+          "same_validation_vector": false,
+          "seed": 4,
+          "validation_cases": 48
+        }
+      ],
+      "GAT-DRL": [
+        {
+          "best_step": 350,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "ef3044ddcd01776b74c6c1ff2ed5758581159c30adb16b6053370d2109378ea8",
+          "refit_sha256": "4e57e3177058cc6d2d723e27357ea97cc996cec40923033c0befd51197fdf35e",
+          "same_validation_vector": false,
+          "seed": 0,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 400,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "cade59106c3b01d213bd8fde43dfa635285fa13e91a7604c4af4ddf38a6eeae2",
+          "refit_sha256": "6c429e9fb3caac904383da8f561f4fba571b6f5cbaa075ce7423776b0dc144da",
+          "same_validation_vector": false,
+          "seed": 1,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 400,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "f6a7619882c9181024069b68115e2334e6add480b463ef10350eb7ce56d49bc8",
+          "refit_sha256": "5a473e6dffaccfe4f2bebdf74ee37c6b181176d1c30bff127c573a7ba76d405c",
+          "same_validation_vector": false,
+          "seed": 2,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 300,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "2b555b78baad959b701fd8c0f257f35753f6ab2c26fe8b74034a67dd8652b23f",
+          "refit_sha256": "48dced92c84bf1bca9acc579746b37d4734283fa945067607f2f17d090aec820",
+          "same_validation_vector": false,
+          "seed": 3,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 300,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "bf707d236a8123c18e1f26597a6e697019d1123bdb5f1de2649649dc2f4dc3f8",
+          "refit_sha256": "2d3ca644992a4206ba02fc3b4703391dc5d22611329056b20a3e808f9163d7c2",
+          "same_validation_vector": false,
+          "seed": 4,
+          "validation_cases": 48
+        }
+      ],
+      "Seq2Seq-RL": [
+        {
+          "best_step": 450,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "1c0d92522303f7ca9bf9c08d24261e7316a267d302db3664689a27fed6d8a078",
+          "refit_sha256": "cfbe80ec0937023bb4e1a5d9b136508ae8ff9fd16acc338effc4a8f65e0c428b",
+          "same_validation_vector": false,
+          "seed": 0,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 400,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "20263a75a5cadba801722a09becda67c9f232ce3149db7957dd04ca782a55424",
+          "refit_sha256": "847ff94280355c1cd369f037654baf330de0d87db3db37c326b757027990355e",
+          "same_validation_vector": false,
+          "seed": 1,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 350,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "57cc25b7cc00f9f396d83cea58c176b98d0ef9deda054db87881eae18b86729f",
+          "refit_sha256": "2469d80d3e5d46367aa459828f9bf09d5cf6215f26f9801b0ae601d86f4e5304",
+          "same_validation_vector": false,
+          "seed": 2,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 300,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "8a5860bdb915a656f4df2fe6655b19b784f6fad51a0cbbc9b50169bcab6deb86",
+          "refit_sha256": "c025e17a08790946bbaa1d0d99dd757d9a06f8ee8dab75b9e059aa15faa27729",
+          "same_validation_vector": false,
+          "seed": 3,
+          "validation_cases": 48
+        },
+        {
+          "best_step": 350,
+          "primary_seeds_with_refit_tensors": [],
+          "primary_sha256": "f5257a385f5f56dcef29f23f482663135b153f66486f8939c67f285de82c0a4e",
+          "refit_sha256": "da972a59107ad0140481a8483844bdef0b1751b350482e5901779bddd784e012",
+          "same_validation_vector": false,
+          "seed": 4,
+          "validation_cases": 48
+        }
+      ]
+    },
+    "refits": {
+      "checkpoints_per_policy": 9,
+      "matches_all_mean": 5,
+      "policies": 15
+    },
+    "rejection_tolerance_J": 1e-06,
+    "restricted_fnd": {
+      "by_seed": [
+        0.0,
+        0.3157894736842105,
+        -0.05263157894736842,
+        0.10526315789473684,
+        -0.7368421052631579
+      ],
+      "ci95": [
+        -0.38947368421052636,
+        0.24210526315789477
+      ],
+      "family_size": 10,
+      "mean": -0.0736842105263158,
+      "median": 0.0,
+      "n": 19,
+      "negative": 9,
+      "p_exact": 0.7289810180664062,
+      "p_holm": 0.7289810180664062,
+      "p_sign": 1.0,
+      "positive": 9,
+      "sign_p_holm": 1.0,
+      "sign_p_holm_all": 1.0,
+      "signed_rank_p_holm_all": 1.0,
+      "ties": 1
+    },
+    "restricted_life_gat": {
+      "by_seed": [
+        2.3157894736842106,
+        0.6842105263157895,
+        1.0,
+        -0.21052631578947367,
+        -0.3157894736842105
+      ],
+      "ci95": [
+        0.21052631578947367,
+        1.1684210526315788
+      ],
+      "family_size": 15,
+      "mean": 0.6947368421052632,
+      "median": 1.2,
+      "n": 19,
+      "negative": 5,
+      "p_exact": 0.0078277587890625,
+      "p_holm": 0.078277587890625,
+      "p_sign": 0.09625244140625,
+      "positive": 13,
+      "sign_p_holm": 0.86627197265625,
+      "sign_p_holm_all": 1.0,
+      "signed_rank_p_holm_all": 0.6497039794921875,
+      "ties": 1
+    },
+    "search": {
+      "acceptance_J": 1e-06,
+      "archived_PS_threads": 2,
+      "budgets": [
+        36,
+        24,
+        24
+      ],
+      "candidate_battery_weight": 250,
+      "charge_priority_floor": 0.1,
+      "cluster_scale_cycle": [
+        1.0,
+        0.5,
+        1.5,
+        2.0
+      ],
+      "full_threads": 1,
+      "merge_control": {
+        "extra_swap": [
+          36,
+          0,
+          48
+        ],
+        "full": [
+          36,
+          24,
+          24
+        ]
+      },
+      "merge_radius_multiple": 1.6,
+      "pair_shortlist": 12,
+      "polish_length_tolerance_m": 1e-09,
+      "polish_max_passes": 20,
+      "pooled_proposals": 80,
+      "prune_priority_weight": 200,
+      "prune_shortlist": 4,
+      "replacement_shortlist": 2,
+      "sector_K": 8,
+      "single_K": 16,
+      "swap_risk_weight": 300,
+      "temperatures": [
+        0.5,
+        0.75,
+        1.0
+      ],
+      "total": 84
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sensitivity": {
+      "instance_seed0": 60000,
+      "ranges_m": [
+        180,
+        220,
+        260
+      ],
+      "weights": [
+        25,
+        50,
+        100,
+        200
+      ]
+    },
+    "sensor_margin_m": 10,
+    "shifts": {
+      "burst_Mbit": [
+        4.5,
+        6.0
+      ],
+      "burst_probability": 0.2,
+      "failure_fraction": 0.2,
+      "ordinary_Mbit": [
+        0.5,
+        1.5
+      ],
+      "wind_ms": 8
+    },
+    "simple_proposals": 1,
+    "snr_clip_dB": [
+      -10,
+      50
+    ],
+    "split_sensitivity": {
+      "affected_contrasts": 124,
+      "alpha": 0.05,
+      "change_counts": {
+        "direction": 2,
+        "p_holm": 1,
+        "sign_p_holm": 2,
+        "sign_p_holm_all": 1,
+        "signed_rank_p_holm_all": 0
+      },
+      "distinct_generator_seeds": 8,
+      "total_contrasts": 454
+    },
+    "standoff_m": [
+      20.0,
+      100.0
+    ],
+    "training": {
+      "batch_size": 32,
+      "clustered_prob": 0.35,
+      "cosine_end_ratio": 0.1,
+      "failure_cap": 0.15,
+      "failure_prob": 0.5,
+      "learning_rates": {
+        "AeroGraph": 0.0015,
+        "GAT-DRL": 0.001,
+        "Seq2Seq-RL": 0.0005
+      },
+      "lr": 0.0015,
+      "n_choices": [
+        30,
+        40,
+        50
+      ],
+      "num_steps": 450,
+      "optimizer": "AdamW",
+      "use_aug": true,
+      "val_every": 50,
+      "weight_decay": 0.0001
+    },
+    "training_validation_per_size": 16,
+    "uniform_N": [
+      30,
+      50,
+      100,
+      200,
+      300,
+      500
+    ],
+    "urban": {
+      "a_urban": 9.61,
+      "b_urban": 0.16,
+      "bandwidth_hz": 1000000.0,
+      "eta_los_db": 1.0,
+      "eta_nlos_db": 20.0,
+      "fc_hz": 2400000000.0,
+      "n_nfz": 3,
+      "nfz_buffer": 2.0,
+      "noise_floor_dbm": -100.0,
+      "r_nfz": 90.0,
+      "sigma_shadow_db": 4.0,
+      "tx_power_dbm": 10.0
+    },
+    "urban_geometry": {
+      "legs": 252500,
+      "max_abs_leg_m": 29.67994383578639,
+      "max_triangle_additive_m": 23.574650027800203,
+      "max_triangle_joint_m": 4.547473508864641e-13,
+      "over_1cm": 19273,
+      "selected_max_abs_m": 0.00033234201146115083
+    },
+    "validation": {
+      "archived": 15,
+      "evaluated": 55,
+      "max_abs_change_J": 0.0,
+      "same_float32_mean": 15
+    }
+  },
+  "quantities": {
+    "AblMMM100": {
+      "tex": "74.86",
+      "value": 74.86432718899572
+    },
+    "AblMMM200": {
+      "tex": "110.18",
+      "value": 110.18471230327353
+    },
+    "AblMMM300": {
+      "tex": "141.37",
+      "value": 141.371254095066
+    },
+    "AblMMM50": {
+      "tex": "54.70",
+      "value": 54.70341275143815
+    },
+    "AblMMS100": {
+      "tex": "137.25",
+      "value": 137.25057945154578
+    },
+    "AblMMS200": {
+      "tex": "195.86",
+      "value": 195.8621947965089
+    },
+    "AblMMS300": {
+      "tex": "246.35",
+      "value": 246.3455126298297
+    },
+    "AblMMS50": {
+      "tex": "97.96",
+      "value": 97.95886321455407
+    },
+    "AblMSM100": {
+      "tex": "74.69",
+      "value": 74.68618817070383
+    },
+    "AblMSM200": {
+      "tex": "108.72",
+      "value": 108.71735569661695
+    },
+    "AblMSM300": {
+      "tex": "139.46",
+      "value": 139.4577441822877
+    },
+    "AblMSM50": {
+      "tex": "54.69",
+      "value": 54.69058969693164
+    },
+    "AblMSS100": {
+      "tex": "125.49",
+      "value": 125.48607208437488
+    },
+    "AblMSS200": {
+      "tex": "182.18",
+      "value": 182.18115592249566
+    },
+    "AblMSS300": {
+      "tex": "231.41",
+      "value": 231.40621175660067
+    },
+    "AblMSS50": {
+      "tex": "89.05",
+      "value": 89.05266459234744
+    },
+    "AblSDMMM100": {
+      "tex": "0.43",
+      "value": 0.43220967403821936
+    },
+    "AblSDMMM200": {
+      "tex": "1.38",
+      "value": 1.3797529115127023
+    },
+    "AblSDMMM300": {
+      "tex": "2.26",
+      "value": 2.2552255314364715
+    },
+    "AblSDMMM50": {
+      "tex": "0.35",
+      "value": 0.3472137689642193
+    },
+    "AblSDMMS100": {
+      "tex": "2.09",
+      "value": 2.090819387722168
+    },
+    "AblSDMMS200": {
+      "tex": "2.62",
+      "value": 2.6212446666552753
+    },
+    "AblSDMMS300": {
+      "tex": "1.32",
+      "value": 1.3155879881098231
+    },
+    "AblSDMMS50": {
+      "tex": "3.41",
+      "value": 3.412536243173628
+    },
+    "AblSDMSM100": {
+      "tex": "0.62",
+      "value": 0.6187849308733218
+    },
+    "AblSDMSM200": {
+      "tex": "1.27",
+      "value": 1.2707150574033628
+    },
+    "AblSDMSM300": {
+      "tex": "1.23",
+      "value": 1.2294380009546897
+    },
+    "AblSDMSM50": {
+      "tex": "0.46",
+      "value": 0.4608743954680515
+    },
+    "AblSDMSS100": {
+      "tex": "21.06",
+      "value": 21.06051527699429
+    },
+    "AblSDMSS200": {
+      "tex": "25.80",
+      "value": 25.79731922550243
+    },
+    "AblSDMSS300": {
+      "tex": "28.37",
+      "value": 28.365073322851458
+    },
+    "AblSDMSS50": {
+      "tex": "15.56",
+      "value": 15.561455559509557
+    },
+    "AblSDSMM100": {
+      "tex": "0.71",
+      "value": 0.7117357922961303
+    },
+    "AblSDSMM200": {
+      "tex": "2.04",
+      "value": 2.03796179486177
+    },
+    "AblSDSMM300": {
+      "tex": "5.94",
+      "value": 5.941308760254852
+    },
+    "AblSDSMM50": {
+      "tex": "0.34",
+      "value": 0.3413435584168036
+    },
+    "AblSDSMS100": {
+      "tex": "17.23",
+      "value": 17.231842865334787
+    },
+    "AblSDSMS200": {
+      "tex": "22.33",
+      "value": 22.32873393782702
+    },
+    "AblSDSMS300": {
+      "tex": "23.96",
+      "value": 23.961319259765833
+    },
+    "AblSDSMS50": {
+      "tex": "9.71",
+      "value": 9.714609972016332
+    },
+    "AblSDSSM100": {
+      "tex": "1.34",
+      "value": 1.3418293166524076
+    },
+    "AblSDSSM200": {
+      "tex": "2.37",
+      "value": 2.36568313921096
+    },
+    "AblSDSSM300": {
+      "tex": "3.84",
+      "value": 3.837962953318315
+    },
+    "AblSDSSM50": {
+      "tex": "0.26",
+      "value": 0.26452937434786894
+    },
+    "AblSDSSS100": {
+      "tex": "9.81",
+      "value": 9.807677663707576
+    },
+    "AblSDSSS200": {
+      "tex": "5.99",
+      "value": 5.992834060900989
+    },
+    "AblSDSSS300": {
+      "tex": "6.40",
+      "value": 6.398862930301553
+    },
+    "AblSDSSS50": {
+      "tex": "9.22",
+      "value": 9.218698311767914
+    },
+    "AblSMM100": {
+      "tex": "75.38",
+      "value": 75.38368814519845
+    },
+    "AblSMM200": {
+      "tex": "112.00",
+      "value": 112.00155220697323
+    },
+    "AblSMM300": {
+      "tex": "145.75",
+      "value": 145.75344339923063
+    },
+    "AblSMM50": {
+      "tex": "54.76",
+      "value": 54.75887041865605
+    },
+    "AblSMS100": {
+      "tex": "127.72",
+      "value": 127.72312366355446
+    },
+    "AblSMS200": {
+      "tex": "184.75",
+      "value": 184.74810457723126
+    },
+    "AblSMS300": {
+      "tex": "236.12",
+      "value": 236.12321796806435
+    },
+    "AblSMS50": {
+      "tex": "91.93",
+      "value": 91.92875262298541
+    },
+    "AblSSM100": {
+      "tex": "76.43",
+      "value": 76.43292521398753
+    },
+    "AblSSM200": {
+      "tex": "115.66",
+      "value": 115.6565427326738
+    },
+    "AblSSM300": {
+      "tex": "152.54",
+      "value": 152.53850581161504
+    },
+    "AblSSM50": {
+      "tex": "54.87",
+      "value": 54.865283624970715
+    },
+    "AblSSS100": {
+      "tex": "132.99",
+      "value": 132.9883370588903
+    },
+    "AblSSS200": {
+      "tex": "193.92",
+      "value": 193.9170206649352
+    },
+    "AblSSS300": {
+      "tex": "244.44",
+      "value": 244.43686550329826
+    },
+    "AblSSS50": {
+      "tex": "94.26",
+      "value": 94.2635189247762
+    },
+    "AeroKiB": {
+      "tex": "234.3",
+      "value": 234.3388671875
+    },
+    "AeroLow": {
+      "tex": "22.95",
+      "value": 22.94764638322769
+    },
+    "AeroParams": {
+      "tex": "56,576",
+      "value": 56576
+    },
+    "AeroRate": {
+      "tex": "1.5",
+      "value": 1.5
+    },
+    "AeroReplan": {
+      "tex": "111.6",
+      "value": 111.574296976
+    },
+    "AeroTND": {
+      "tex": "16.61",
+      "value": 16.61
+    },
+    "AffectedTests": {
+      "tex": "124",
+      "value": 124
+    },
+    "AirAmp": {
+      "tex": "0.1",
+      "value": 0.1
+    },
+    "AllGround": {
+      "tex": "0.028",
+      "value": 0.027668197145924722
+    },
+    "AllMid": {
+      "tex": "0.229",
+      "value": 0.22935412941723854
+    },
+    "AllPointer": {
+      "tex": "8.06\\times 10^{-13}",
+      "value": 8.064660050877137e-13
+    },
+    "AllUAV": {
+      "tex": "0.057",
+      "value": 0.057312607063224164
+    },
+    "AlphaPct": {
+      "tex": "5",
+      "value": 5
+    },
+    "Altitude": {
+      "tex": "100",
+      "value": 100.0
+    },
+    "Area": {
+      "tex": "0.503",
+      "value": 0.503
+    },
+    "Bandwidth": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "Batch": {
+      "tex": "32",
+      "value": 32
+    },
+    "BitsHigh": {
+      "tex": "3",
+      "value": 3.0
+    },
+    "BitsLow": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "BothMargins": {
+      "tex": "20",
+      "value": 20
+    },
+    "BurstChance": {
+      "tex": "0.2",
+      "value": 0.2
+    },
+    "BurstHigh": {
+      "tex": "6",
+      "value": 6.0
+    },
+    "BurstLow": {
+      "tex": "4.5",
+      "value": 4.5
+    },
+    "C0": {
+      "tex": "55.85",
+      "value": 55.85474922921039
+    },
+    "C1": {
+      "tex": "55.38",
+      "value": 55.38481330947879
+    },
+    "C100Aero": {
+      "tex": "50.44",
+      "value": 50.4433042955856
+    },
+    "C100AirSaving": {
+      "tex": "2.76",
+      "value": 2.7614166021587843
+    },
+    "C100Delta": {
+      "tex": "4.13",
+      "value": 4.1292824849621015
+    },
+    "C100ExpandedCost": {
+      "tex": "45.74",
+      "value": 45.7371709726524
+    },
+    "C100ExpandedP": {
+      "tex": "3.55\\times 10^{-14}",
+      "value": 3.552713678800501e-14
+    },
+    "C100ExpandedPenalty": {
+      "tex": "10.29",
+      "value": 10.28951555780995
+    },
+    "C100ExpandedSaving": {
+      "tex": "-10.29",
+      "value": -10.28951555780995
+    },
+    "C100ExpandedSeconds": {
+      "tex": "3.22",
+      "value": 3.2235749395200073
+    },
+    "C100ExpandedTime": {
+      "tex": "5.2",
+      "value": 5.1751956302933255
+    },
+    "C100GridAtLimit": {
+      "tex": "20",
+      "value": 20
+    },
+    "C100GridCost": {
+      "tex": "46.18",
+      "value": 46.17864054185948
+    },
+    "C100GridFlightGap": {
+      "tex": "-2.76",
+      "value": -2.7614166021587843
+    },
+    "C100GridGroundGap": {
+      "tex": "7.03",
+      "value": 7.026080355884919
+    },
+    "C100GridHeads": {
+      "tex": "17.0",
+      "value": 17.044
+    },
+    "C100GridLargest": {
+      "tex": "32",
+      "value": 32
+    },
+    "C100GridP": {
+      "tex": "5.33\\times 10^{-14}",
+      "value": 5.3290705182007514e-14
+    },
+    "C100GridPenalty": {
+      "tex": "9.24",
+      "value": 9.235143572189719
+    },
+    "C100GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C100GridSaving": {
+      "tex": "-9.24",
+      "value": -9.235143572189719
+    },
+    "C100GridSeconds": {
+      "tex": "0.94",
+      "value": 0.939665015872
+    },
+    "C100GridTime": {
+      "tex": "1.5",
+      "value": 1.5085581614567274
+    },
+    "C100KM": {
+      "tex": "46.31",
+      "value": 46.31402181062351
+    },
+    "C100OmitMax": {
+      "tex": "4.21",
+      "value": 4.214589852606978
+    },
+    "C100OmitMin": {
+      "tex": "4.06",
+      "value": 4.058445505283633
+    },
+    "C100P": {
+      "tex": "7.11\\times 10^{-14}",
+      "value": 7.105427357601002e-14
+    },
+    "C100Penalty": {
+      "tex": "8.92",
+      "value": 8.91583655128595
+    },
+    "C100Saving": {
+      "tex": "-8.92",
+      "value": -8.91583655128595
+    },
+    "C100SignP": {
+      "tex": "1.81\\times 10^{-11}",
+      "value": 1.8133050616597757e-11
+    },
+    "C100TimeRatio": {
+      "tex": "1.0",
+      "value": 0.9661470516654856
+    },
+    "C100Wins": {
+      "tex": "2",
+      "value": 2
+    },
+    "C100change": {
+      "tex": "-0.87",
+      "value": -0.8747219371895298
+    },
+    "C100changeP": {
+      "tex": "1.14\\times 10^{-11}",
+      "value": 1.1425527191022411e-11
+    },
+    "C100flightAbs": {
+      "tex": "2.30",
+      "value": 2.298939295691659
+    },
+    "C100flightDelta": {
+      "tex": "-2.30",
+      "value": -2.298939295691659
+    },
+    "C100flightP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "C100groundAbs": {
+      "tex": "6.43",
+      "value": 6.428221780653759
+    },
+    "C100groundDelta": {
+      "tex": "6.43",
+      "value": 6.428221780653759
+    },
+    "C100groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "C100headsAbs": {
+      "tex": "1.11",
+      "value": 1.112
+    },
+    "C100headsDelta": {
+      "tex": "-1.11",
+      "value": -1.112
+    },
+    "C100headsP": {
+      "tex": "6.39\\times 10^{-3}",
+      "value": 0.006386578228710249
+    },
+    "C100proposal": {
+      "tex": "5.00",
+      "value": 5.00400442215163
+    },
+    "C100proposalP": {
+      "tex": "6.04\\times 10^{-14}",
+      "value": 6.039613253960852e-14
+    },
+    "C15Aero": {
+      "tex": "23.53",
+      "value": 23.526026672298073
+    },
+    "C15AirSaving": {
+      "tex": "0.53",
+      "value": 0.5260287045575569
+    },
+    "C15Delta": {
+      "tex": "0.71",
+      "value": 0.7090090859180196
+    },
+    "C15ExpandedCost": {
+      "tex": "22.67",
+      "value": 22.667724569982
+    },
+    "C15ExpandedP": {
+      "tex": "3.55\\times 10^{-14}",
+      "value": 3.552713678800501e-14
+    },
+    "C15ExpandedPenalty": {
+      "tex": "3.79",
+      "value": 3.7864502000023856
+    },
+    "C15ExpandedSaving": {
+      "tex": "-3.79",
+      "value": -3.7864502000023856
+    },
+    "C15ExpandedSeconds": {
+      "tex": "1.06",
+      "value": 1.0556018455999998
+    },
+    "C15ExpandedTime": {
+      "tex": "10.7",
+      "value": 10.721477308473709
+    },
+    "C15GridAtLimit": {
+      "tex": "1",
+      "value": 1
+    },
+    "C15GridCost": {
+      "tex": "23.02",
+      "value": 23.0228007700576
+    },
+    "C15GridFlightGap": {
+      "tex": "-0.53",
+      "value": -0.5260287045575569
+    },
+    "C15GridGroundGap": {
+      "tex": "1.03",
+      "value": 1.0292546067980242
+    },
+    "C15GridHeads": {
+      "tex": "4.8",
+      "value": 4.764
+    },
+    "C15GridLargest": {
+      "tex": "15",
+      "value": 15
+    },
+    "C15GridP": {
+      "tex": "2.98\\times 10^{-6}",
+      "value": 2.9849699529904683e-06
+    },
+    "C15GridPenalty": {
+      "tex": "2.19",
+      "value": 2.1857718670568707
+    },
+    "C15GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15GridSaving": {
+      "tex": "-2.19",
+      "value": -2.1857718670568707
+    },
+    "C15GridSeconds": {
+      "tex": "0.23",
+      "value": 0.22646084534
+    },
+    "C15GridTime": {
+      "tex": "2.3",
+      "value": 2.300104745639699
+    },
+    "C15KM": {
+      "tex": "22.82",
+      "value": 22.817017586380054
+    },
+    "C15OmitMax": {
+      "tex": "0.75",
+      "value": 0.746479421761189
+    },
+    "C15OmitMin": {
+      "tex": "0.69",
+      "value": 0.6939561665948515
+    },
+    "C15P": {
+      "tex": "2.28\\times 10^{-11}",
+      "value": 2.282973809997202e-11
+    },
+    "C15Penalty": {
+      "tex": "3.11",
+      "value": 3.107369678065368
+    },
+    "C15Saving": {
+      "tex": "-3.11",
+      "value": -3.107369678065368
+    },
+    "C15SignP": {
+      "tex": "1.68\\times 10^{-8}",
+      "value": 1.6839408090163488e-08
+    },
+    "C15TimeRatio": {
+      "tex": "0.5",
+      "value": 0.466353642892874
+    },
+    "C15Wins": {
+      "tex": "5",
+      "value": 5
+    },
+    "C15aeroGap": {
+      "tex": "4.93",
+      "value": 4.9302935711642295
+    },
+    "C15aeroHits": {
+      "tex": "2",
+      "value": 2
+    },
+    "C15aerocountGap": {
+      "tex": "3.35",
+      "value": 3.3539765310654217
+    },
+    "C15aeroorderGap": {
+      "tex": "0.00",
+      "value": 0.0027545159444287417
+    },
+    "C15aeroplacementGap": {
+      "tex": "1.57",
+      "value": 1.5735625241543765
+    },
+    "C15aeroproposalboundGap": {
+      "tex": "3.00",
+      "value": 3.0048142746661846
+    },
+    "C15aeroproposalboundPositive": {
+      "tex": "247",
+      "value": 247
+    },
+    "C15aeroproposalboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15aeroreturnedboundGap": {
+      "tex": "3.35",
+      "value": 3.3539765310654217
+    },
+    "C15aeroreturnedboundPositive": {
+      "tex": "247",
+      "value": 247
+    },
+    "C15aeroreturnedboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15aerototalGap": {
+      "tex": "4.93",
+      "value": 4.930293571164227
+    },
+    "C15change": {
+      "tex": "0.38",
+      "value": 0.3848409736764585
+    },
+    "C15changeP": {
+      "tex": "9.12\\times 10^{-4}",
+      "value": 0.0009120704892211506
+    },
+    "C15flightAbs": {
+      "tex": "0.77",
+      "value": 0.7684519822738436
+    },
+    "C15flightDelta": {
+      "tex": "-0.77",
+      "value": -0.7684519822738436
+    },
+    "C15flightP": {
+      "tex": "4.41\\times 10^{-12}",
+      "value": 4.412470389070222e-12
+    },
+    "C15gridcountGap": {
+      "tex": "1.37",
+      "value": 1.3707728106946726
+    },
+    "C15gridcountP": {
+      "tex": "1.38\\times 10^{-5}",
+      "value": 1.382301672236963e-05
+    },
+    "C15gridorderGap": {
+      "tex": "0.01",
+      "value": 0.010050694103893388
+    },
+    "C15gridorderP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "C15gridplacementGap": {
+      "tex": "1.30",
+      "value": 1.3006897619147473
+    },
+    "C15gridplacementP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "C15gridproposalboundGap": {
+      "tex": "0.95",
+      "value": 0.9514341267345567
+    },
+    "C15gridproposalboundP": {
+      "tex": "6.29\\times 10^{-7}",
+      "value": 6.294027912190359e-07
+    },
+    "C15gridproposalboundPositive": {
+      "tex": "179",
+      "value": 179
+    },
+    "C15gridproposalboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15gridreturnedboundGap": {
+      "tex": "1.37",
+      "value": 1.3686907791911753
+    },
+    "C15gridreturnedboundP": {
+      "tex": "5.32\\times 10^{-6}",
+      "value": 5.316544893219088e-06
+    },
+    "C15gridreturnedboundPositive": {
+      "tex": "230",
+      "value": 230
+    },
+    "C15gridreturnedboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15gridtotalGap": {
+      "tex": "2.68",
+      "value": 2.6815132667133135
+    },
+    "C15gridtotalP": {
+      "tex": "1.23\\times 10^{-5}",
+      "value": 1.229775699584934e-05
+    },
+    "C15groundAbs": {
+      "tex": "1.48",
+      "value": 1.4774610681918632
+    },
+    "C15groundDelta": {
+      "tex": "1.48",
+      "value": 1.4774610681918632
+    },
+    "C15groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "C15headsAbs": {
+      "tex": "2.16",
+      "value": 2.164
+    },
+    "C15headsDelta": {
+      "tex": "-2.16",
+      "value": -2.164
+    },
+    "C15headsP": {
+      "tex": "1.07\\times 10^{-13}",
+      "value": 1.0658141036401503e-13
+    },
+    "C15kmeansGap": {
+      "tex": "1.71",
+      "value": 1.7143422213938047
+    },
+    "C15kmeansHits": {
+      "tex": "12",
+      "value": 12
+    },
+    "C15kmeanscountGap": {
+      "tex": "0.41",
+      "value": 0.40613876501939605
+    },
+    "C15kmeanscountP": {
+      "tex": "1.14\\times 10^{-13}",
+      "value": 1.1368683772161603e-13
+    },
+    "C15kmeansorderGap": {
+      "tex": "0.02",
+      "value": 0.0179840305277222
+    },
+    "C15kmeansorderP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "C15kmeansplacementGap": {
+      "tex": "1.29",
+      "value": 1.2902194258466868
+    },
+    "C15kmeansplacementP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "C15kmeansproposalboundGap": {
+      "tex": "0.04",
+      "value": 0.04192631349224025
+    },
+    "C15kmeansproposalboundP": {
+      "tex": "1.42\\times 10^{-14}",
+      "value": 1.4210854715202004e-14
+    },
+    "C15kmeansproposalboundPositive": {
+      "tex": "41",
+      "value": 41
+    },
+    "C15kmeansproposalboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15kmeansreturnedboundGap": {
+      "tex": "0.39",
+      "value": 0.3858681912246637
+    },
+    "C15kmeansreturnedboundP": {
+      "tex": "4.97\\times 10^{-14}",
+      "value": 4.973799150320701e-14
+    },
+    "C15kmeansreturnedboundPositive": {
+      "tex": "178",
+      "value": 178
+    },
+    "C15kmeansreturnedboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15kmeanstotalGap": {
+      "tex": "1.71",
+      "value": 1.7143422213938053
+    },
+    "C15kmeanstotalP": {
+      "tex": "1.33\\times 10^{-10}",
+      "value": 1.326405651980167e-10
+    },
+    "C15proposal": {
+      "tex": "0.32",
+      "value": 0.32416811224156117
+    },
+    "C15proposalP": {
+      "tex": "0.396",
+      "value": 0.3963436981936965
+    },
+    "C2": {
+      "tex": "55.10",
+      "value": 55.104557744110075
+    },
+    "C200Aero": {
+      "tex": "76.36",
+      "value": 76.36306986670739
+    },
+    "C200AirSaving": {
+      "tex": "5.55",
+      "value": 5.553908019933566
+    },
+    "C200Delta": {
+      "tex": "7.84",
+      "value": 7.841478503882444
+    },
+    "C200ExpandedCost": {
+      "tex": "67.90",
+      "value": 67.89685632636028
+    },
+    "C200ExpandedP": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "C200ExpandedPenalty": {
+      "tex": "12.47",
+      "value": 12.469227587876057
+    },
+    "C200ExpandedSaving": {
+      "tex": "-12.47",
+      "value": -12.469227587876057
+    },
+    "C200ExpandedSeconds": {
+      "tex": "5.78",
+      "value": 5.7841004572199965
+    },
+    "C200ExpandedTime": {
+      "tex": "2.6",
+      "value": 2.5648110131930384
+    },
+    "C200GridAtLimit": {
+      "tex": "51",
+      "value": 51
+    },
+    "C200GridCost": {
+      "tex": "67.22",
+      "value": 67.21542289208071
+    },
+    "C200GridFlightGap": {
+      "tex": "-5.55",
+      "value": -5.553908019933566
+    },
+    "C200GridGroundGap": {
+      "tex": "14.70",
+      "value": 14.701554994560233
+    },
+    "C200GridHeads": {
+      "tex": "26.9",
+      "value": 26.928
+    },
+    "C200GridLargest": {
+      "tex": "40",
+      "value": 40
+    },
+    "C200GridP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "C200GridPenalty": {
+      "tex": "13.61",
+      "value": 13.60944643510446
+    },
+    "C200GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C200GridSaving": {
+      "tex": "-13.61",
+      "value": -13.60944643510446
+    },
+    "C200GridSeconds": {
+      "tex": "2.22",
+      "value": 2.219494160324
+    },
+    "C200GridTime": {
+      "tex": "1.0",
+      "value": 0.984177765967199
+    },
+    "C200KM": {
+      "tex": "68.52",
+      "value": 68.5215913628249
+    },
+    "C200OmitMax": {
+      "tex": "7.99",
+      "value": 7.993446998901063
+    },
+    "C200OmitMin": {
+      "tex": "7.64",
+      "value": 7.635086222486083
+    },
+    "C200P": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "C200Penalty": {
+      "tex": "11.44",
+      "value": 11.443806759188405
+    },
+    "C200Saving": {
+      "tex": "-11.44",
+      "value": -11.443806759188405
+    },
+    "C200SignP": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "C200TimeRatio": {
+      "tex": "1.9",
+      "value": 1.9494613732866406
+    },
+    "C200Wins": {
+      "tex": "0",
+      "value": 0
+    },
+    "C200change": {
+      "tex": "-1.51",
+      "value": -1.5132319106646277
+    },
+    "C200changeP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "C200flightAbs": {
+      "tex": "3.25",
+      "value": 3.2476457846690656
+    },
+    "C200flightDelta": {
+      "tex": "-3.25",
+      "value": -3.2476457846690656
+    },
+    "C200flightP": {
+      "tex": "6.39\\times 10^{-14}",
+      "value": 6.394884621840902e-14
+    },
+    "C200groundAbs": {
+      "tex": "11.09",
+      "value": 11.08912428855151
+    },
+    "C200groundDelta": {
+      "tex": "11.09",
+      "value": 11.08912428855151
+    },
+    "C200groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "C200headsAbs": {
+      "tex": "2.32",
+      "value": 2.32
+    },
+    "C200headsDelta": {
+      "tex": "2.32",
+      "value": 2.32
+    },
+    "C200headsP": {
+      "tex": "1.82\\times 10^{-4}",
+      "value": 0.0001824681800712824
+    },
+    "C200proposal": {
+      "tex": "9.35",
+      "value": 9.354710414547073
+    },
+    "C200proposalP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "C3": {
+      "tex": "54.21",
+      "value": 54.21428964619282
+    },
+    "C4": {
+      "tex": "53.08",
+      "value": 53.08395260051254
+    },
+    "C5": {
+      "tex": "50.48",
+      "value": 50.48467974702312
+    },
+    "C50Aero": {
+      "tex": "36.25",
+      "value": 36.24930290952768
+    },
+    "C50AirSaving": {
+      "tex": "1.14",
+      "value": 1.1381523133808624
+    },
+    "C50Delta": {
+      "tex": "2.04",
+      "value": 2.042633866509779
+    },
+    "C50ExpandedCost": {
+      "tex": "33.81",
+      "value": 33.81303449275282
+    },
+    "C50ExpandedP": {
+      "tex": "4.26\\times 10^{-14}",
+      "value": 4.263256414560601e-14
+    },
+    "C50ExpandedPenalty": {
+      "tex": "7.21",
+      "value": 7.205116172868288
+    },
+    "C50ExpandedSaving": {
+      "tex": "-7.21",
+      "value": -7.205116172868288
+    },
+    "C50ExpandedSeconds": {
+      "tex": "2.48",
+      "value": 2.476698494960009
+    },
+    "C50ExpandedTime": {
+      "tex": "6.4",
+      "value": 6.445588124590608
+    },
+    "C50GridAtLimit": {
+      "tex": "15",
+      "value": 15
+    },
+    "C50GridCost": {
+      "tex": "34.25",
+      "value": 34.25447699243768
+    },
+    "C50GridFlightGap": {
+      "tex": "-1.14",
+      "value": -1.1381523133808624
+    },
+    "C50GridGroundGap": {
+      "tex": "3.13",
+      "value": 3.1329782304708615
+    },
+    "C50GridHeads": {
+      "tex": "10.8",
+      "value": 10.824
+    },
+    "C50GridLargest": {
+      "tex": "24",
+      "value": 24
+    },
+    "C50GridP": {
+      "tex": "6.54\\times 10^{-12}",
+      "value": 6.544098596350523e-12
+    },
+    "C50GridPenalty": {
+      "tex": "5.82",
+      "value": 5.823548021271489
+    },
+    "C50GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C50GridSaving": {
+      "tex": "-5.82",
+      "value": -5.823548021271489
+    },
+    "C50GridSeconds": {
+      "tex": "0.57",
+      "value": 0.5717374663960001
+    },
+    "C50GridTime": {
+      "tex": "1.5",
+      "value": 1.4879422066451753
+    },
+    "C50KM": {
+      "tex": "34.21",
+      "value": 34.20666904301791
+    },
+    "C50OmitMax": {
+      "tex": "2.12",
+      "value": 2.115679461859285
+    },
+    "C50OmitMin": {
+      "tex": "1.98",
+      "value": 1.979432493139342
+    },
+    "C50P": {
+      "tex": "7.46\\times 10^{-13}",
+      "value": 7.460698725481052e-13
+    },
+    "C50Penalty": {
+      "tex": "5.97",
+      "value": 5.9714492046594385
+    },
+    "C50Saving": {
+      "tex": "-5.97",
+      "value": -5.9714492046594385
+    },
+    "C50SignP": {
+      "tex": "1.81\\times 10^{-11}",
+      "value": 1.8133050616597757e-11
+    },
+    "C50TimeRatio": {
+      "tex": "0.8",
+      "value": 0.7757244030105592
+    },
+    "C50Wins": {
+      "tex": "2",
+      "value": 2
+    },
+    "C50change": {
+      "tex": "-0.47",
+      "value": -0.47377902615703404
+    },
+    "C50changeP": {
+      "tex": "1.57\\times 10^{-6}",
+      "value": 1.5655094660615987e-06
+    },
+    "C50flightAbs": {
+      "tex": "1.35",
+      "value": 1.3464016335578604
+    },
+    "C50flightDelta": {
+      "tex": "-1.35",
+      "value": -1.3464016335578604
+    },
+    "C50flightP": {
+      "tex": "8.53\\times 10^{-14}",
+      "value": 8.526512829121202e-14
+    },
+    "C50groundAbs": {
+      "tex": "3.39",
+      "value": 3.389035500067639
+    },
+    "C50groundDelta": {
+      "tex": "3.39",
+      "value": 3.389035500067639
+    },
+    "C50groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "C50headsAbs": {
+      "tex": "1.98",
+      "value": 1.9839999999999998
+    },
+    "C50headsDelta": {
+      "tex": "-1.98",
+      "value": -1.9839999999999998
+    },
+    "C50headsP": {
+      "tex": "9.20\\times 10^{-9}",
+      "value": 9.199574435569957e-09
+    },
+    "C50proposal": {
+      "tex": "2.52",
+      "value": 2.5164128926668132
+    },
+    "C50proposalP": {
+      "tex": "3.48\\times 10^{-13}",
+      "value": 3.481659405224491e-13
+    },
+    "CExtraScore": {
+      "tex": "53.27",
+      "value": 53.27343646574788
+    },
+    "CExtraTrials": {
+      "tex": "12.7",
+      "value": 12.728
+    },
+    "CFullScore": {
+      "tex": "53.08",
+      "value": 53.08395260051254
+    },
+    "CFullTrials": {
+      "tex": "33.9",
+      "value": 33.928
+    },
+    "CMerge": {
+      "tex": "0.89",
+      "value": 0.8902680979172582
+    },
+    "CMergeMatched": {
+      "tex": "0.19",
+      "value": 0.18948386523534308
+    },
+    "CMergeMatchedP": {
+      "tex": "0.063",
+      "value": 0.06289891435214656
+    },
+    "CMergeP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "CandidateWeight": {
+      "tex": "250",
+      "value": 250
+    },
+    "CellEps": {
+      "tex": "10^{-6}",
+      "value": 1e-06
+    },
+    "CellFloor": {
+      "tex": "0.01",
+      "value": 0.01
+    },
+    "CellJ": {
+      "tex": "50",
+      "value": 50
+    },
+    "Changed": {
+      "tex": "0",
+      "value": 0
+    },
+    "ChargeHigh": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "ChargeLow": {
+      "tex": "0.4",
+      "value": 0.4
+    },
+    "Clearance": {
+      "tex": "2",
+      "value": 2.0
+    },
+    "Clip": {
+      "tex": "10",
+      "value": 10.0
+    },
+    "ClusDiff100": {
+      "tex": "3.04",
+      "value": 3.0420325419575622
+    },
+    "ClusDiff200": {
+      "tex": "6.66",
+      "value": 6.6586678498100405
+    },
+    "ClusDiff50": {
+      "tex": "-0.22",
+      "value": -0.21594733077092698
+    },
+    "ClusP100": {
+      "tex": "4.13\\times 10^{-4}",
+      "value": 0.00041278545687717383
+    },
+    "ClusP200": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "ClusP50": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "ClusPGAT": {
+      "tex": "0.022",
+      "value": 0.0223006690343599
+    },
+    "ClusPSeq2Seq": {
+      "tex": "4.29\\times 10^{-3}",
+      "value": 0.004285509913257712
+    },
+    "ClusWins100": {
+      "tex": "14",
+      "value": 14
+    },
+    "ClusWins200": {
+      "tex": "1",
+      "value": 1
+    },
+    "ClusWins50": {
+      "tex": "30",
+      "value": 30
+    },
+    "ClusterProbability": {
+      "tex": "0.35",
+      "value": 0.35
+    },
+    "ConfidencePct": {
+      "tex": "95",
+      "value": 95.0
+    },
+    "ControlFNDBase": {
+      "tex": "4.78",
+      "value": 4.78
+    },
+    "ControlFNDDiff": {
+      "tex": "0.06",
+      "value": 0.06
+    },
+    "ControlFNDGain": {
+      "tex": "1.3",
+      "value": 1.2552301255229992
+    },
+    "ControlFNDLower": {
+      "tex": "-0.32",
+      "value": -0.31999999999999995
+    },
+    "ControlFNDP": {
+      "tex": "0.962",
+      "value": 0.9619255065917969
+    },
+    "ControlFNDUpper": {
+      "tex": "0.47",
+      "value": 0.47000000000000003
+    },
+    "ControlFNDWins": {
+      "tex": "10",
+      "value": 10
+    },
+    "ControlTNDBase": {
+      "tex": "12.54",
+      "value": 12.54
+    },
+    "ControlTNDDiff": {
+      "tex": "3.95",
+      "value": 3.95
+    },
+    "ControlTNDGain": {
+      "tex": "31.5",
+      "value": 31.499202551834138
+    },
+    "ControlTNDLower": {
+      "tex": "3.29",
+      "value": 3.2900000000000005
+    },
+    "ControlTNDP": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "ControlTNDUpper": {
+      "tex": "4.65",
+      "value": 4.65
+    },
+    "ControlTNDWins": {
+      "tex": "20",
+      "value": 20
+    },
+    "ControlTenthBase": {
+      "tex": "8.98",
+      "value": 8.98
+    },
+    "ControlTenthDiff": {
+      "tex": "1.25",
+      "value": 1.25
+    },
+    "ControlTenthGain": {
+      "tex": "13.9",
+      "value": 13.919821826280621
+    },
+    "ControlTenthLower": {
+      "tex": "0.84",
+      "value": 0.8400000000000001
+    },
+    "ControlTenthP": {
+      "tex": "1.72\\times 10^{-4}",
+      "value": 0.000171661376953125
+    },
+    "ControlTenthUpper": {
+      "tex": "1.64",
+      "value": 1.6400000000000001
+    },
+    "ControlTenthWins": {
+      "tex": "18",
+      "value": 18
+    },
+    "CostDivisor": {
+      "tex": "1000",
+      "value": 1000
+    },
+    "DeleteWeight": {
+      "tex": "200",
+      "value": 200
+    },
+    "DirectionChanges": {
+      "tex": "2",
+      "value": 2
+    },
+    "DisjointCfixedDiff": {
+      "tex": "4.03",
+      "value": 4.026198443514353
+    },
+    "DisjointCfixedLower": {
+      "tex": "3.58",
+      "value": 3.5755439596359997
+    },
+    "DisjointCfixedP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "DisjointCfixedPenalty": {
+      "tex": "8.63",
+      "value": 8.631575902811072
+    },
+    "DisjointCfixedSaving": {
+      "tex": "-8.63",
+      "value": -8.631575902811072
+    },
+    "DisjointCfixedUpper": {
+      "tex": "4.53",
+      "value": 4.528586088382198
+    },
+    "DisjointCfixedWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "DisjointCgridDiff": {
+      "tex": "4.32",
+      "value": 4.321342617463051
+    },
+    "DisjointCgridLower": {
+      "tex": "3.82",
+      "value": 3.818250310786811
+    },
+    "DisjointCgridP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "DisjointCgridPenalty": {
+      "tex": "9.32",
+      "value": 9.32331436145133
+    },
+    "DisjointCgridSaving": {
+      "tex": "-9.32",
+      "value": -9.32331436145133
+    },
+    "DisjointCgridUpper": {
+      "tex": "4.87",
+      "value": 4.873928678511381
+    },
+    "DisjointCgridWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "DisjointMaxP": {
+      "tex": "0.116",
+      "value": 0.11619549807268115
+    },
+    "DisjointUfixedDiff": {
+      "tex": "-3.54",
+      "value": -3.5362158968966018
+    },
+    "DisjointUfixedLower": {
+      "tex": "-3.99",
+      "value": -3.9872304705946893
+    },
+    "DisjointUfixedP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "DisjointUfixedPenalty": {
+      "tex": "-4.88",
+      "value": -4.875499413191697
+    },
+    "DisjointUfixedSaving": {
+      "tex": "4.88",
+      "value": 4.875499413191697
+    },
+    "DisjointUfixedUpper": {
+      "tex": "-3.08",
+      "value": -3.0839080624577186
+    },
+    "DisjointUfixedWins": {
+      "tex": "50",
+      "value": 50
+    },
+    "DisjointUgridDiff": {
+      "tex": "0.28",
+      "value": 0.28243310489393536
+    },
+    "DisjointUgridLower": {
+      "tex": "-0.07",
+      "value": -0.07035924534171765
+    },
+    "DisjointUgridP": {
+      "tex": "0.116",
+      "value": 0.11619549807268115
+    },
+    "DisjointUgridPenalty": {
+      "tex": "0.41",
+      "value": 0.41104087945884604
+    },
+    "DisjointUgridSaving": {
+      "tex": "-0.41",
+      "value": -0.41104087945884604
+    },
+    "DisjointUgridUpper": {
+      "tex": "0.64",
+      "value": 0.6400419103299774
+    },
+    "DisjointUgridWins": {
+      "tex": "21",
+      "value": 21
+    },
+    "DisjointfixedDiff": {
+      "tex": "7.56",
+      "value": 7.562414340410955
+    },
+    "DisjointfixedLower": {
+      "tex": "6.87",
+      "value": 6.8658682627647005
+    },
+    "DisjointfixedP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "DisjointfixedUpper": {
+      "tex": "8.26",
+      "value": 8.259165779622078
+    },
+    "DisjointgridDiff": {
+      "tex": "4.04",
+      "value": 4.0389095125691155
+    },
+    "DisjointgridLower": {
+      "tex": "3.42",
+      "value": 3.4241433702186503
+    },
+    "DisjointgridP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "DisjointgridUpper": {
+      "tex": "4.69",
+      "value": 4.688096781143431
+    },
+    "DiskRadius": {
+      "tex": "90",
+      "value": 90.0
+    },
+    "Drag": {
+      "tex": "0.6",
+      "value": 0.6
+    },
+    "EarlyLossPct": {
+      "tex": "10",
+      "value": 10.0
+    },
+    "Effectall100": {
+      "tex": "58.12",
+      "value": 58.12400986989458
+    },
+    "Effectall200": {
+      "tex": "83.73",
+      "value": 83.73230836166167
+    },
+    "Effectall300": {
+      "tex": "103.07",
+      "value": 103.06561140823223
+    },
+    "Effectall50": {
+      "tex": "39.56",
+      "value": 39.56010617333804
+    },
+    "Effectinteractionlocalpointer100": {
+      "tex": "-2.15",
+      "value": -2.1456444064811735
+    },
+    "Effectinteractionlocalpointer200": {
+      "tex": "-4.07",
+      "value": -4.067126208297351
+    },
+    "Effectinteractionlocalpointer300": {
+      "tex": "-7.33",
+      "value": -7.327295924279827
+    },
+    "Effectinteractionlocalpointer50": {
+      "tex": "-0.52",
+      "value": -0.5247039271984416
+    },
+    "Effectinteractionlocaluav100": {
+      "tex": "9.13",
+      "value": 9.128548424793827
+    },
+    "Effectinteractionlocaluav200": {
+      "tex": "13.99",
+      "value": 13.986151047037207
+    },
+    "Effectinteractionlocaluav300": {
+      "tex": "15.98",
+      "value": 15.975760366812814
+    },
+    "Effectinteractionlocaluav50": {
+      "tex": "5.68",
+      "value": 5.680100592409306
+    },
+    "Effectinteractionlocaluavpointer100": {
+      "tex": "15.80",
+      "value": 15.802344675425768
+    },
+    "Effectinteractionlocaluavpointer200": {
+      "tex": "17.73",
+      "value": 17.727607829360096
+    },
+    "Effectinteractionlocaluavpointer300": {
+      "tex": "14.55",
+      "value": 14.554376083300248
+    },
+    "Effectinteractionlocaluavpointer50": {
+      "tex": "11.12",
+      "value": 11.121728663176265
+    },
+    "Effectinteractionuavpointer100": {
+      "tex": "-3.69",
+      "value": -3.685196011166109
+    },
+    "Effectinteractionuavpointer200": {
+      "tex": "-3.35",
+      "value": -3.349878352676639
+    },
+    "Effectinteractionuavpointer300": {
+      "tex": "-5.75",
+      "value": -5.748602918800582
+    },
+    "Effectinteractionuavpointer50": {
+      "tex": "-3.33",
+      "value": -3.332511236111986
+    },
+    "Effectlocal100": {
+      "tex": "0.52",
+      "value": 0.5193609562027471
+    },
+    "Effectlocal200": {
+      "tex": "1.82",
+      "value": 1.8168399036996947
+    },
+    "Effectlocal300": {
+      "tex": "4.38",
+      "value": 4.382189304164584
+    },
+    "Effectlocal50": {
+      "tex": "0.06",
+      "value": 0.055457667217899326
+    },
+    "Effectmarginallocal100": {
+      "tex": "0.06",
+      "value": 0.060226796502631574
+    },
+    "Effectmarginallocal200": {
+      "tex": "2.34",
+      "value": 2.3444503657295988
+    },
+    "Effectmarginallocal300": {
+      "tex": "5.07",
+      "value": 5.067827504606014
+    },
+    "Effectmarginallocal50": {
+      "tex": "-0.15",
+      "value": -0.1472761659707345
+    },
+    "Effectmarginalpointer100": {
+      "tex": "55.52",
+      "value": 55.52024588486997
+    },
+    "Effectmarginalpointer200": {
+      "tex": "77.54",
+      "value": 77.53707825540839
+    },
+    "Effectmarginalpointer300": {
+      "tex": "94.80",
+      "value": 94.79771509239843
+    },
+    "Effectmarginalpointer50": {
+      "tex": "38.55",
+      "value": 38.54641071566664
+    },
+    "Effectmarginaluav100": {
+      "tex": "-1.41",
+      "value": -1.4070489803344515
+    },
+    "Effectmarginaluav200": {
+      "tex": "-0.58",
+      "value": -0.5811222168163308
+    },
+    "Effectmarginaluav300": {
+      "tex": "-0.44",
+      "value": -0.43852520959726055
+    },
+    "Effectmarginaluav50": {
+      "tex": "-1.62",
+      "value": -1.619460542151924
+    },
+    "Effectpointer100": {
+      "tex": "62.39",
+      "value": 62.386252262550045
+    },
+    "Effectpointer200": {
+      "tex": "85.68",
+      "value": 85.67748249323542
+    },
+    "Effectpointer300": {
+      "tex": "104.97",
+      "value": 104.97425853476368
+    },
+    "Effectpointer50": {
+      "tex": "43.26",
+      "value": 43.255450463115906
+    },
+    "Effectuav100": {
+      "tex": "-0.18",
+      "value": -0.1781390182918685
+    },
+    "Effectuav200": {
+      "tex": "-1.47",
+      "value": -1.4673566066565906
+    },
+    "Effectuav300": {
+      "tex": "-1.91",
+      "value": -1.9135099127783117
+    },
+    "Effectuav50": {
+      "tex": "-0.01",
+      "value": -0.012823054506517648
+    },
+    "Electronics": {
+      "tex": "50",
+      "value": 50.0
+    },
+    "Errorcenter100": {
+      "tex": "0.119",
+      "value": 0.11909696932311259
+    },
+    "Errorcenter200": {
+      "tex": "0.100",
+      "value": 0.10005427866951493
+    },
+    "Errorcenter30": {
+      "tex": "0.186",
+      "value": 0.18625899152059108
+    },
+    "Errorcenter300": {
+      "tex": "0.087",
+      "value": 0.08708144493328802
+    },
+    "Errorcenter50": {
+      "tex": "0.155",
+      "value": 0.15507490432498622
+    },
+    "Errorcenter500": {
+      "tex": "0.072",
+      "value": 0.0716201070706228
+    },
+    "Errorcorner100": {
+      "tex": "0.189",
+      "value": 0.18854581822434335
+    },
+    "Errorcorner200": {
+      "tex": "0.083",
+      "value": 0.08267064831025601
+    },
+    "Errorcorner30": {
+      "tex": "0.609",
+      "value": 0.6086425514205811
+    },
+    "Errorcorner300": {
+      "tex": "0.065",
+      "value": 0.06467587362719526
+    },
+    "Errorcorner50": {
+      "tex": "0.423",
+      "value": 0.42314735005990395
+    },
+    "Errorcorner500": {
+      "tex": "0.054",
+      "value": 0.053812147327853506
+    },
+    "Expanded": {
+      "tex": "80",
+      "value": 80
+    },
+    "FNDGain": {
+      "tex": "9.7",
+      "value": 9.685230024213087
+    },
+    "FNDP": {
+      "tex": "0.122",
+      "value": 0.1218719482421875
+    },
+    "FNDWins": {
+      "tex": "11",
+      "value": 11
+    },
+    "FactorModels": {
+      "tex": "40",
+      "value": 40
+    },
+    "FailureCap": {
+      "tex": "0.15",
+      "value": 0.15
+    },
+    "FailurePct": {
+      "tex": "20",
+      "value": 20.0
+    },
+    "FamilyCount": {
+      "tex": "37",
+      "value": 37
+    },
+    "FirstValidationCount": {
+      "tex": "16",
+      "value": 16
+    },
+    "FixedCountTerm": {
+      "tex": "4",
+      "value": 4
+    },
+    "FleetGridCost2002P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCost2003P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCost2004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCost3002P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCost3003P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCost3004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCostBest": {
+      "tex": "-7.8",
+      "value": -7.847137609652766
+    },
+    "FleetGridCostMax": {
+      "tex": "13.6",
+      "value": 13.638079442736316
+    },
+    "FleetGridCostMaxP": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridCostMin": {
+      "tex": "7.8",
+      "value": 7.847137609652766
+    },
+    "FleetGridCostMore": {
+      "tex": "6",
+      "value": 6
+    },
+    "FleetGridCostWorst": {
+      "tex": "-13.6",
+      "value": -13.638079442736316
+    },
+    "FleetGridMaxP": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTime2002P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTime2003P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTime2004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTime3002P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTime3003P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTime3004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTimeBest": {
+      "tex": "12.7",
+      "value": 12.69823006820957
+    },
+    "FleetGridTimeMax": {
+      "tex": "-4.2",
+      "value": -4.220831203457543
+    },
+    "FleetGridTimeMaxP": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetGridTimeMin": {
+      "tex": "-12.7",
+      "value": -12.69823006820957
+    },
+    "FleetGridTimeMore": {
+      "tex": "0",
+      "value": 0
+    },
+    "FleetGridTimeWorst": {
+      "tex": "4.2",
+      "value": 4.220831203457543
+    },
+    "FleetLayouts": {
+      "tex": "30",
+      "value": 30
+    },
+    "FleetMatchedCost2002P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCost2003P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCost2004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCost3002P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCost3003P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCost3004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCostBest": {
+      "tex": "-3.0",
+      "value": -3.038457742875744
+    },
+    "FleetMatchedCostMax": {
+      "tex": "10.8",
+      "value": 10.84796599801865
+    },
+    "FleetMatchedCostMaxP": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedCostMin": {
+      "tex": "3.0",
+      "value": 3.038457742875744
+    },
+    "FleetMatchedCostMore": {
+      "tex": "6",
+      "value": 6
+    },
+    "FleetMatchedCostWorst": {
+      "tex": "-10.8",
+      "value": -10.84796599801865
+    },
+    "FleetMatchedMaxP": {
+      "tex": "2.83\\times 10^{-4}",
+      "value": 0.000283263623714447
+    },
+    "FleetMatchedTime2002P": {
+      "tex": "2.83\\times 10^{-4}",
+      "value": 0.000283263623714447
+    },
+    "FleetMatchedTime2003P": {
+      "tex": "1.33\\times 10^{-5}",
+      "value": 1.3265758752822876e-05
+    },
+    "FleetMatchedTime2004P": {
+      "tex": "2.12\\times 10^{-5}",
+      "value": 2.1219253540039062e-05
+    },
+    "FleetMatchedTime3002P": {
+      "tex": "4.10\\times 10^{-7}",
+      "value": 4.0978193283081055e-07
+    },
+    "FleetMatchedTime3003P": {
+      "tex": "9.31\\times 10^{-8}",
+      "value": 9.313225746154785e-08
+    },
+    "FleetMatchedTime3004P": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMatchedTimeBest": {
+      "tex": "3.7",
+      "value": 3.7136157630386135
+    },
+    "FleetMatchedTimeMax": {
+      "tex": "-2.1",
+      "value": -2.062297691415571
+    },
+    "FleetMatchedTimeMaxP": {
+      "tex": "2.83\\times 10^{-4}",
+      "value": 0.000283263623714447
+    },
+    "FleetMatchedTimeMin": {
+      "tex": "-3.7",
+      "value": -3.7136157630386135
+    },
+    "FleetMatchedTimeMore": {
+      "tex": "0",
+      "value": 0
+    },
+    "FleetMatchedTimeWorst": {
+      "tex": "2.1",
+      "value": 2.062297691415571
+    },
+    "FleetMax": {
+      "tex": "7.9",
+      "value": 7.9463650395734
+    },
+    "FleetMaxHolm": {
+      "tex": "2.24\\times 10^{-8}",
+      "value": 2.2351741790771484e-08
+    },
+    "FleetMin": {
+      "tex": "7.2",
+      "value": 7.176846940728588
+    },
+    "FleetMore": {
+      "tex": "5",
+      "value": 5
+    },
+    "FleetPenalty": {
+      "tex": "6.1",
+      "value": 6.053898099862121
+    },
+    "FloorEps": {
+      "tex": "10^{-6}",
+      "value": 1e-06
+    },
+    "FluctPcenter": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "FluctPcorner": {
+      "tex": "7.64\\times 10^{-14}",
+      "value": 7.638334409421077e-14
+    },
+    "Fly": {
+      "tex": "138.55",
+      "value": 138.54774973861583
+    },
+    "FullCH": {
+      "tex": "70.2",
+      "value": 70.2
+    },
+    "FullCost": {
+      "tex": "182.71",
+      "value": 182.70662135921927
+    },
+    "FullSD": {
+      "tex": "2.45",
+      "value": 2.445905656182495
+    },
+    "FullSec": {
+      "tex": "21.47",
+      "value": 21.471198537424
+    },
+    "FullStarts": {
+      "tex": "16",
+      "value": 16
+    },
+    "GATCost": {
+      "tex": "188.93",
+      "value": 188.93461445788608
+    },
+    "GATHolm": {
+      "tex": "1.87\\times 10^{-13}",
+      "value": 1.865174681370263e-13
+    },
+    "GATLower": {
+      "tex": "-7.25",
+      "value": -7.2478992938893425
+    },
+    "GATP": {
+      "tex": "8.88\\times 10^{-15}",
+      "value": 8.881784197001252e-15
+    },
+    "GATRate": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "GATSaving": {
+      "tex": "3.30",
+      "value": 3.296374841919203
+    },
+    "GATSec": {
+      "tex": "104.31",
+      "value": 104.30551959585598
+    },
+    "GATSpeed": {
+      "tex": "4.9",
+      "value": 4.857927209515244
+    },
+    "GATSpeedP": {
+      "tex": "3.20\\times 10^{-14}",
+      "value": 3.197442310920451e-14
+    },
+    "GATUpper": {
+      "tex": "-5.24",
+      "value": -5.238175457797561
+    },
+    "GATWins": {
+      "tex": "49",
+      "value": 49
+    },
+    "GHz": {
+      "tex": "2.4",
+      "value": 2.4000000000000004
+    },
+    "Gap30": {
+      "tex": "4.13",
+      "value": 4.1345294948357925
+    },
+    "Gap50": {
+      "tex": "3.86",
+      "value": 3.8585097847934513
+    },
+    "GlobalChanges": {
+      "tex": "0",
+      "value": 0
+    },
+    "GridFirst": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "GridLarge": {
+      "tex": "1.5",
+      "value": 1.5
+    },
+    "GridLast": {
+      "tex": "2",
+      "value": 2.0
+    },
+    "GridR180Cost": {
+      "tex": "67.86",
+      "value": 67.86323694520149
+    },
+    "GridR180P": {
+      "tex": "9.09\\times 10^{-12}",
+      "value": 9.094947017729282e-12
+    },
+    "GridR180Penalty": {
+      "tex": "-2.18",
+      "value": -2.1792839222101956
+    },
+    "GridR180Saving": {
+      "tex": "2.18",
+      "value": 2.1792839222101956
+    },
+    "GridR180Wins": {
+      "tex": "48",
+      "value": 48
+    },
+    "GridR260Cost": {
+      "tex": "69.04",
+      "value": 69.04154093808056
+    },
+    "GridR260P": {
+      "tex": "3.55\\times 10^{-14}",
+      "value": 3.552713678800501e-14
+    },
+    "GridR260Penalty": {
+      "tex": "4.72",
+      "value": 4.721789550146105
+    },
+    "GridR260Saving": {
+      "tex": "-4.72",
+      "value": -4.721789550146105
+    },
+    "GridR260Wins": {
+      "tex": "1",
+      "value": 1
+    },
+    "GridSmall": {
+      "tex": "0.5",
+      "value": 0.5
+    },
+    "GridburstCost": {
+      "tex": "65.03",
+      "value": 65.02945815415522
+    },
+    "GridburstP": {
+      "tex": "2.47\\times 10^{-7}",
+      "value": 2.472833227074034e-07
+    },
+    "GridburstPenalty": {
+      "tex": "-2.32",
+      "value": -2.320660769293248
+    },
+    "GridburstSaving": {
+      "tex": "2.32",
+      "value": 2.320660769293248
+    },
+    "GridburstWins": {
+      "tex": "42",
+      "value": 42
+    },
+    "GridpreCost": {
+      "tex": "62.85",
+      "value": 62.853128915778306
+    },
+    "GridpreP": {
+      "tex": "2.48\\times 10^{-4}",
+      "value": 0.00024825274049078416
+    },
+    "GridprePenalty": {
+      "tex": "-0.94",
+      "value": -0.9414481127569929
+    },
+    "GridpreSaving": {
+      "tex": "0.94",
+      "value": 0.9414481127569929
+    },
+    "GridpreWins": {
+      "tex": "38",
+      "value": 38
+    },
+    "GridurbanCost": {
+      "tex": "65.79",
+      "value": 65.79055369619056
+    },
+    "GridurbanP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "GridurbanPenalty": {
+      "tex": "0.21",
+      "value": 0.2126480483144677
+    },
+    "GridurbanSaving": {
+      "tex": "-0.21",
+      "value": -0.2126480483144677
+    },
+    "GridurbanWins": {
+      "tex": "24",
+      "value": 24
+    },
+    "Gridw100Cost": {
+      "tex": "68.62",
+      "value": 68.61821524199149
+    },
+    "Gridw100P": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Gridw100Penalty": {
+      "tex": "-0.11",
+      "value": -0.11006689246356727
+    },
+    "Gridw100Saving": {
+      "tex": "0.11",
+      "value": 0.11006689246356727
+    },
+    "Gridw100Wins": {
+      "tex": "28",
+      "value": 28
+    },
+    "Gridw200Cost": {
+      "tex": "85.66",
+      "value": 85.66418837029636
+    },
+    "Gridw200P": {
+      "tex": "3.31\\times 10^{-12}",
+      "value": 3.3093527918026666e-12
+    },
+    "Gridw200Penalty": {
+      "tex": "4.78",
+      "value": 4.77604898702213
+    },
+    "Gridw200Saving": {
+      "tex": "-4.78",
+      "value": -4.77604898702213
+    },
+    "Gridw200Wins": {
+      "tex": "2",
+      "value": 2
+    },
+    "Gridw25Cost": {
+      "tex": "48.42",
+      "value": 48.4155818972558
+    },
+    "Gridw25P": {
+      "tex": "2.17\\times 10^{-7}",
+      "value": 2.1739617039884251e-07
+    },
+    "Gridw25Penalty": {
+      "tex": "-1.74",
+      "value": -1.7353086037527388
+    },
+    "Gridw25Saving": {
+      "tex": "1.74",
+      "value": 1.7353086037527388
+    },
+    "Gridw25Wins": {
+      "tex": "40",
+      "value": 40
+    },
+    "Gridw50Cost": {
+      "tex": "57.04",
+      "value": 57.04423200086898
+    },
+    "Gridw50P": {
+      "tex": "5.07\\times 10^{-9}",
+      "value": 5.066038255563399e-09
+    },
+    "Gridw50Penalty": {
+      "tex": "-2.21",
+      "value": -2.211570543839425
+    },
+    "Gridw50Saving": {
+      "tex": "2.21",
+      "value": 2.211570543839425
+    },
+    "Gridw50Wins": {
+      "tex": "43",
+      "value": 43
+    },
+    "GridwindCost": {
+      "tex": "73.64",
+      "value": 73.64362715080816
+    },
+    "GridwindP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "GridwindPenalty": {
+      "tex": "0.04",
+      "value": 0.03557389235127051
+    },
+    "GridwindSaving": {
+      "tex": "-0.04",
+      "value": -0.03557389235127051
+    },
+    "GridwindWins": {
+      "tex": "29",
+      "value": 29
+    },
+    "GroundAmp": {
+      "tex": "100",
+      "value": 100.0
+    },
+    "HeadsR180": {
+      "tex": "30.7",
+      "value": 30.676
+    },
+    "HeadsR260": {
+      "tex": "25.1",
+      "value": 25.12
+    },
+    "Headsw100": {
+      "tex": "27.9",
+      "value": 27.864
+    },
+    "Headsw200": {
+      "tex": "30.6",
+      "value": 30.596
+    },
+    "Headsw25": {
+      "tex": "19.6",
+      "value": 19.556
+    },
+    "Headsw50": {
+      "tex": "23.6",
+      "value": 23.612
+    },
+    "HeldCfixedDiff": {
+      "tex": "3.40",
+      "value": 3.4037153161911218
+    },
+    "HeldCfixedLower": {
+      "tex": "2.93",
+      "value": 2.9347929068261136
+    },
+    "HeldCfixedP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "HeldCfixedPenalty": {
+      "tex": "7.36",
+      "value": 7.362294332694597
+    },
+    "HeldCfixedSaving": {
+      "tex": "-7.36",
+      "value": -7.362294332694597
+    },
+    "HeldCfixedUpper": {
+      "tex": "3.88",
+      "value": 3.881816525273943
+    },
+    "HeldCfixedWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "HeldCgridDiff": {
+      "tex": "3.61",
+      "value": 3.6139075228797757
+    },
+    "HeldCgridLower": {
+      "tex": "3.11",
+      "value": 3.1071971597870287
+    },
+    "HeldCgridP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "HeldCgridPenalty": {
+      "tex": "7.85",
+      "value": 7.852645664884839
+    },
+    "HeldCgridSaving": {
+      "tex": "-7.85",
+      "value": -7.852645664884839
+    },
+    "HeldCgridUpper": {
+      "tex": "4.14",
+      "value": 4.140636880380917
+    },
+    "HeldCgridWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "HeldMaxP": {
+      "tex": "0.362",
+      "value": 0.3622430237473182
+    },
+    "HeldUfixedDiff": {
+      "tex": "-3.45",
+      "value": -3.454443533583313
+    },
+    "HeldUfixedLower": {
+      "tex": "-3.89",
+      "value": -3.892368556433708
+    },
+    "HeldUfixedP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "HeldUfixedPenalty": {
+      "tex": "-4.73",
+      "value": -4.729367538385498
+    },
+    "HeldUfixedSaving": {
+      "tex": "4.73",
+      "value": 4.729367538385498
+    },
+    "HeldUfixedUpper": {
+      "tex": "-3.03",
+      "value": -3.0301455118249296
+    },
+    "HeldUfixedWins": {
+      "tex": "50",
+      "value": 50
+    },
+    "HeldUgridDiff": {
+      "tex": "0.25",
+      "value": 0.24846501957812717
+    },
+    "HeldUgridLower": {
+      "tex": "-0.16",
+      "value": -0.15650818782689052
+    },
+    "HeldUgridP": {
+      "tex": "0.362",
+      "value": 0.3622430237473182
+    },
+    "HeldUgridPenalty": {
+      "tex": "0.36",
+      "value": 0.3583311847340731
+    },
+    "HeldUgridSaving": {
+      "tex": "-0.36",
+      "value": -0.3583311847340731
+    },
+    "HeldUgridUpper": {
+      "tex": "0.67",
+      "value": 0.6719384842323
+    },
+    "HeldUgridWins": {
+      "tex": "23",
+      "value": 23
+    },
+    "HeldfixedDiff": {
+      "tex": "6.86",
+      "value": 6.858158849774435
+    },
+    "HeldfixedLower": {
+      "tex": "6.20",
+      "value": 6.199659165212242
+    },
+    "HeldfixedP": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "HeldfixedUpper": {
+      "tex": "7.51",
+      "value": 7.51164340842666
+    },
+    "HeldgridDiff": {
+      "tex": "3.37",
+      "value": 3.365442503301649
+    },
+    "HeldgridLower": {
+      "tex": "2.68",
+      "value": 2.6780503190180265
+    },
+    "HeldgridP": {
+      "tex": "1.53\\times 10^{-11}",
+      "value": 1.531219595563016e-11
+    },
+    "HeldgridUpper": {
+      "tex": "4.07",
+      "value": 4.0744930929633085
+    },
+    "Holmall100": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmall200": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmall300": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmall50": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionlocalpointer100": {
+      "tex": "3.16\\times 10^{-4}",
+      "value": 0.00031565946702372116
+    },
+    "Holminteractionlocalpointer200": {
+      "tex": "8.63\\times 10^{-9}",
+      "value": 8.62612381524741e-09
+    },
+    "Holminteractionlocalpointer300": {
+      "tex": "8.11\\times 10^{-10}",
+      "value": 8.113882898896918e-10
+    },
+    "Holminteractionlocalpointer50": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Holminteractionlocaluav100": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionlocaluav200": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionlocaluav300": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionlocaluav50": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionlocaluavpointer100": {
+      "tex": "9.24\\times 10^{-14}",
+      "value": 9.237055564881302e-14
+    },
+    "Holminteractionlocaluavpointer200": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionlocaluavpointer300": {
+      "tex": "1.91\\times 10^{-11}",
+      "value": 1.9056756173085887e-11
+    },
+    "Holminteractionlocaluavpointer50": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holminteractionuavpointer100": {
+      "tex": "2.61\\times 10^{-11}",
+      "value": 2.6147972675971687e-11
+    },
+    "Holminteractionuavpointer200": {
+      "tex": "1.91\\times 10^{-8}",
+      "value": 1.9078271407124703e-08
+    },
+    "Holminteractionuavpointer300": {
+      "tex": "1.84\\times 10^{-8}",
+      "value": 1.8369000542861613e-08
+    },
+    "Holminteractionuavpointer50": {
+      "tex": "1.08\\times 10^{-10}",
+      "value": 1.0805578654071724e-10
+    },
+    "Holmlocal100": {
+      "tex": "0.686",
+      "value": 0.6863473103095856
+    },
+    "Holmlocal200": {
+      "tex": "3.02\\times 10^{-3}",
+      "value": 0.0030183487795554242
+    },
+    "Holmlocal300": {
+      "tex": "5.07\\times 10^{-7}",
+      "value": 5.072577309306325e-07
+    },
+    "Holmlocal50": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Holmmarginallocal100": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Holmmarginallocal200": {
+      "tex": "6.09\\times 10^{-8}",
+      "value": 6.086248838244046e-08
+    },
+    "Holmmarginallocal300": {
+      "tex": "1.33\\times 10^{-13}",
+      "value": 1.3322676295501878e-13
+    },
+    "Holmmarginallocal50": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Holmmarginalpointer100": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmmarginalpointer200": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmmarginalpointer300": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmmarginalpointer50": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmmarginaluav100": {
+      "tex": "1.07\\times 10^{-9}",
+      "value": 1.065950883116784e-09
+    },
+    "Holmmarginaluav200": {
+      "tex": "0.242",
+      "value": 0.24163720569805847
+    },
+    "Holmmarginaluav300": {
+      "tex": "0.798",
+      "value": 0.7975795941492514
+    },
+    "Holmmarginaluav50": {
+      "tex": "8.11\\times 10^{-10}",
+      "value": 8.113882898896918e-10
+    },
+    "Holmpointer100": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmpointer200": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmpointer300": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmpointer50": {
+      "tex": "7.82\\times 10^{-14}",
+      "value": 7.815970093361102e-14
+    },
+    "Holmuav100": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Holmuav200": {
+      "tex": "6.06\\times 10^{-3}",
+      "value": 0.006061910362456402
+    },
+    "Holmuav300": {
+      "tex": "0.015",
+      "value": 0.01539555129280501
+    },
+    "Holmuav50": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "Hover": {
+      "tex": "168.49",
+      "value": 168.49
+    },
+    "HoverSpeed": {
+      "tex": "4.03",
+      "value": 4.03
+    },
+    "InsertClosure": {
+      "tex": "93.96",
+      "value": 93.95525877477438
+    },
+    "InsertEps": {
+      "tex": "10^{-6}",
+      "value": 1e-06
+    },
+    "InsertaeroAdded": {
+      "tex": "115.9",
+      "value": 115.868
+    },
+    "InsertaeroRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "InsertaeroSaved": {
+      "tex": "22.37",
+      "value": 22.372875645231172
+    },
+    "InsertaerofinalCost": {
+      "tex": "143.05",
+      "value": 143.05463431435294
+    },
+    "InsertaerofinalHeads": {
+      "tex": "185.8",
+      "value": 185.824
+    },
+    "InsertaeroinitialCost": {
+      "tex": "184.28",
+      "value": 184.2843406907224
+    },
+    "InsertaeroinitialHeads": {
+      "tex": "70.0",
+      "value": 69.956
+    },
+    "InsertchangeAbs": {
+      "tex": "23.25",
+      "value": 23.250588537854394
+    },
+    "InsertchangeDiff": {
+      "tex": "-23.25",
+      "value": -23.250588537854394
+    },
+    "InsertchangeLower": {
+      "tex": "-24.05",
+      "value": -24.051782185024553
+    },
+    "InsertchangeP": {
+      "tex": "5.33\\times 10^{-15}",
+      "value": 5.329070518200751e-15
+    },
+    "InsertchangeUpper": {
+      "tex": "-22.43",
+      "value": -22.433149268386522
+    },
+    "InsertchangeWins": {
+      "tex": "50",
+      "value": 50
+    },
+    "InsertfinalAbs": {
+      "tex": "1.50",
+      "value": 1.495858697834387
+    },
+    "InsertfinalDiff": {
+      "tex": "1.50",
+      "value": 1.495858697834387
+    },
+    "InsertfinalLower": {
+      "tex": "1.21",
+      "value": 1.210766545031382
+    },
+    "InsertfinalP": {
+      "tex": "4.91\\times 10^{-12}",
+      "value": 4.9116266609416925e-12
+    },
+    "InsertfinalUpper": {
+      "tex": "1.78",
+      "value": 1.7809616704202285
+    },
+    "InsertfinalWins": {
+      "tex": "3",
+      "value": 3
+    },
+    "InsertgridAdded": {
+      "tex": "126.3",
+      "value": 126.288
+    },
+    "InsertgridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "InsertgridSaved": {
+      "tex": "11.27",
+      "value": 11.269496825581815
+    },
+    "InsertgridfinalCost": {
+      "tex": "141.56",
+      "value": 141.55877561651852
+    },
+    "InsertgridfinalHeads": {
+      "tex": "184.7",
+      "value": 184.696
+    },
+    "InsertgridinitialCost": {
+      "tex": "159.54",
+      "value": 159.53789345503364
+    },
+    "InsertgridinitialHeads": {
+      "tex": "58.4",
+      "value": 58.408
+    },
+    "InsertinitialAbs": {
+      "tex": "24.75",
+      "value": 24.74644723568878
+    },
+    "InsertinitialDiff": {
+      "tex": "24.75",
+      "value": 24.74644723568878
+    },
+    "InsertinitialLower": {
+      "tex": "23.87",
+      "value": 23.87020946354811
+    },
+    "InsertinitialP": {
+      "tex": "5.33\\times 10^{-15}",
+      "value": 5.329070518200751e-15
+    },
+    "InsertinitialUpper": {
+      "tex": "25.58",
+      "value": 25.576950975524937
+    },
+    "InsertinitialWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "JointEnergy": {
+      "tex": "65.93",
+      "value": 65.93045602460079
+    },
+    "JointKM": {
+      "tex": "75.51",
+      "value": 75.51119614993138
+    },
+    "JointKMFull": {
+      "tex": "69.37",
+      "value": 69.37199413802152
+    },
+    "JointP": {
+      "tex": "3.55\\times 10^{-15}",
+      "value": 3.552713678800501e-15
+    },
+    "JointPFull": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "JointSave": {
+      "tex": "12.69",
+      "value": 12.68784049759658
+    },
+    "JointSaveFull": {
+      "tex": "4.96",
+      "value": 4.960990607497139
+    },
+    "JointWins": {
+      "tex": "49",
+      "value": 49
+    },
+    "KMCost": {
+      "tex": "187.53",
+      "value": 187.5258648174301
+    },
+    "KMHolm": {
+      "tex": "6.18\\times 10^{-11}",
+      "value": 6.178169087434071e-11
+    },
+    "KMLow": {
+      "tex": "20.53",
+      "value": 20.52858961346937
+    },
+    "KMLower": {
+      "tex": "-5.70",
+      "value": -5.6957547800859505
+    },
+    "KMP": {
+      "tex": "3.09\\times 10^{-12}",
+      "value": 3.0890845437170356e-12
+    },
+    "KMReplan": {
+      "tex": "15.0",
+      "value": 15.008217468000002
+    },
+    "KMSaving": {
+      "tex": "2.57",
+      "value": 2.5699086698801166
+    },
+    "KMSec": {
+      "tex": "0.29",
+      "value": 0.285552320528
+    },
+    "KMTND": {
+      "tex": "12.76",
+      "value": 12.76
+    },
+    "KMUpper": {
+      "tex": "-3.93",
+      "value": -3.9341160396363404
+    },
+    "KMWins": {
+      "tex": "46",
+      "value": 46
+    },
+    "LegacyCost": {
+      "tex": "183.31",
+      "value": 183.31337790831176
+    },
+    "LegacyP": {
+      "tex": "1.03\\times 10^{-9}",
+      "value": 1.0297327435182524e-09
+    },
+    "LifeEarly": {
+      "tex": "20",
+      "value": 20
+    },
+    "LifeGATOriginalP": {
+      "tex": "0.040",
+      "value": 0.0399017333984375
+    },
+    "LifeGATRestrictedP": {
+      "tex": "0.078",
+      "value": 0.078277587890625
+    },
+    "LifeLate": {
+      "tex": "30",
+      "value": 30
+    },
+    "LifeLayouts": {
+      "tex": "20",
+      "value": 20
+    },
+    "LoSA": {
+      "tex": "9.61",
+      "value": 9.61
+    },
+    "LoSB": {
+      "tex": "0.16",
+      "value": 0.16
+    },
+    "LoSLoss": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "LogReference": {
+      "tex": "200",
+      "value": 200
+    },
+    "MainLayouts": {
+      "tex": "50",
+      "value": 50
+    },
+    "Margin": {
+      "tex": "10",
+      "value": 10
+    },
+    "MatchedFND": {
+      "tex": "4.84",
+      "value": 4.84
+    },
+    "MatchedTND": {
+      "tex": "16.49",
+      "value": 16.49
+    },
+    "MatchedTenth": {
+      "tex": "10.23",
+      "value": 10.23
+    },
+    "MaxErrorP": {
+      "tex": "3.55\\times 10^{-15}",
+      "value": 3.552713678800501e-15
+    },
+    "MaxFluctP": {
+      "tex": "7.64\\times 10^{-14}",
+      "value": 7.638334409421077e-14
+    },
+    "MaxLegM": {
+      "tex": "29.68",
+      "value": 29.67994383578639
+    },
+    "MaxRouteMM": {
+      "tex": "0.332",
+      "value": 0.33234201146115083
+    },
+    "MaxTiemean100": {
+      "tex": "0.0",
+      "value": 0.0
+    },
+    "MaxTiemean200": {
+      "tex": "0.0",
+      "value": 0.0
+    },
+    "MaxTiemean30": {
+      "tex": "0.0",
+      "value": 0.0
+    },
+    "MaxTiemean300": {
+      "tex": "0.0",
+      "value": 0.0
+    },
+    "MaxTiemean50": {
+      "tex": "0.0",
+      "value": 0.0
+    },
+    "MaxTiemean500": {
+      "tex": "0.0",
+      "value": 0.0
+    },
+    "MaxTiesum100": {
+      "tex": "99.6",
+      "value": 99.6
+    },
+    "MaxTiesum200": {
+      "tex": "100.0",
+      "value": 100.0
+    },
+    "MaxTiesum30": {
+      "tex": "41.6",
+      "value": 41.6
+    },
+    "MaxTiesum300": {
+      "tex": "100.0",
+      "value": 100.0
+    },
+    "MaxTiesum50": {
+      "tex": "72.8",
+      "value": 72.8
+    },
+    "MaxTiesum500": {
+      "tex": "100.0",
+      "value": 100.0
+    },
+    "MaxTrainingN": {
+      "tex": "50",
+      "value": 50
+    },
+    "MergeCap": {
+      "tex": "24",
+      "value": 24
+    },
+    "MergeRadius": {
+      "tex": "1.6",
+      "value": 1.6
+    },
+    "MessagePairs": {
+      "tex": "50",
+      "value": 50
+    },
+    "MidRemaining": {
+      "tex": "37.7",
+      "value": 37.68
+    },
+    "NLoSLoss": {
+      "tex": "20",
+      "value": 20.0
+    },
+    "NoiseAbs": {
+      "tex": "100",
+      "value": 100.0
+    },
+    "NormalHigh": {
+      "tex": "1.5",
+      "value": 1.5
+    },
+    "NormalLow": {
+      "tex": "0.5",
+      "value": 0.5
+    },
+    "PBlade": {
+      "tex": "79.86",
+      "value": 79.86
+    },
+    "PInduced": {
+      "tex": "88.63",
+      "value": 88.63
+    },
+    "PairCount": {
+      "tex": "454",
+      "value": 454
+    },
+    "Percentall100": {
+      "tex": "77.64",
+      "value": 77.6391267407773
+    },
+    "Percentall200": {
+      "tex": "75.99",
+      "value": 75.99267322239406
+    },
+    "Percentall300": {
+      "tex": "72.90",
+      "value": 72.90422092381318
+    },
+    "Percentall50": {
+      "tex": "72.32",
+      "value": 72.31743721930403
+    },
+    "Percentinteractionlocalpointer100": {
+      "tex": "-2.87",
+      "value": -2.866043798222448
+    },
+    "Percentinteractionlocalpointer200": {
+      "tex": "-3.69",
+      "value": -3.6911892069953876
+    },
+    "Percentinteractionlocalpointer300": {
+      "tex": "-5.18",
+      "value": -5.183016852458945
+    },
+    "Percentinteractionlocalpointer50": {
+      "tex": "-0.96",
+      "value": -0.9591795114915334
+    },
+    "Percentinteractionlocaluav100": {
+      "tex": "12.19",
+      "value": 12.19345550484775
+    },
+    "Percentinteractionlocaluav200": {
+      "tex": "12.69",
+      "value": 12.693368031439409
+    },
+    "Percentinteractionlocaluav300": {
+      "tex": "11.30",
+      "value": 11.300572007425082
+    },
+    "Percentinteractionlocaluav50": {
+      "tex": "10.38",
+      "value": 10.383448320159834
+    },
+    "Percentinteractionlocaluavpointer100": {
+      "tex": "21.11",
+      "value": 21.107976614192495
+    },
+    "Percentinteractionlocaluavpointer200": {
+      "tex": "16.09",
+      "value": 16.088990440494545
+    },
+    "Percentinteractionlocaluavpointer300": {
+      "tex": "10.30",
+      "value": 10.295145343701249
+    },
+    "Percentinteractionlocaluavpointer50": {
+      "tex": "20.33",
+      "value": 20.330959448017026
+    },
+    "Percentinteractionuavpointer100": {
+      "tex": "-4.92",
+      "value": -4.922499339188337
+    },
+    "Percentinteractionuavpointer200": {
+      "tex": "-3.04",
+      "value": -3.0402387796379586
+    },
+    "Percentinteractionuavpointer300": {
+      "tex": "-4.07",
+      "value": -4.06631670320679
+    },
+    "Percentinteractionuavpointer50": {
+      "tex": "-6.09",
+      "value": -6.091962216789435
+    },
+    "Percentlocal100": {
+      "tex": "0.69",
+      "value": 0.6937362235175313
+    },
+    "Percentlocal200": {
+      "tex": "1.65",
+      "value": 1.6489037959267945
+    },
+    "Percentlocal300": {
+      "tex": "3.10",
+      "value": 3.099773947833661
+    },
+    "Percentlocal50": {
+      "tex": "0.10",
+      "value": 0.10137880696747086
+    },
+    "Percentmarginallocal100": {
+      "tex": "0.08",
+      "value": 0.08044792328205722
+    },
+    "Percentmarginallocal200": {
+      "tex": "2.13",
+      "value": 2.1277455980251685
+    },
+    "Percentmarginallocal300": {
+      "tex": "3.58",
+      "value": 3.5847651893914168
+    },
+    "Percentmarginallocal50": {
+      "tex": "-0.27",
+      "value": -0.2692266507026339
+    },
+    "Percentmarginalpointer100": {
+      "tex": "74.16",
+      "value": 74.16114986876003
+    },
+    "Percentmarginalpointer200": {
+      "tex": "70.37",
+      "value": 70.37008731483053
+    },
+    "Percentmarginalpointer300": {
+      "tex": "67.06",
+      "value": 67.05586344211893
+    },
+    "Percentmarginalpointer50": {
+      "tex": "70.46",
+      "value": 70.46436186863542
+    },
+    "Percentmarginaluav100": {
+      "tex": "-1.88",
+      "value": -1.8794652048128915
+    },
+    "Percentmarginaluav200": {
+      "tex": "-0.53",
+      "value": -0.527407300585261
+    },
+    "Percentmarginaluav300": {
+      "tex": "-0.31",
+      "value": -0.31019404362245484
+    },
+    "Percentmarginaluav50": {
+      "tex": "-2.96",
+      "value": -2.9604378606330153
+    },
+    "Percentpointer100": {
+      "tex": "83.33",
+      "value": 83.33241559101353
+    },
+    "Percentpointer200": {
+      "tex": "77.76",
+      "value": 77.75804891827083
+    },
+    "Percentpointer300": {
+      "tex": "74.25",
+      "value": 74.2543165558771
+    },
+    "Percentpointer50": {
+      "tex": "79.07",
+      "value": 79.07267259478016
+    },
+    "Percentuav100": {
+      "tex": "-0.24",
+      "value": -0.23794913409447316
+    },
+    "Percentuav200": {
+      "tex": "-1.33",
+      "value": -1.3317243163623491
+    },
+    "Percentuav300": {
+      "tex": "-1.35",
+      "value": -1.3535353598062867
+    },
+    "Percentuav50": {
+      "tex": "-0.02",
+      "value": -0.023441050313959672
+    },
+    "PrimaryModels": {
+      "tex": "15",
+      "value": 15
+    },
+    "PruneCap": {
+      "tex": "36",
+      "value": 36
+    },
+    "QuadDiff": {
+      "tex": "2.32\\times 10^{-8}",
+      "value": 2.3209450711343544e-08
+    },
+    "QuarterLossPct": {
+      "tex": "25",
+      "value": 25.0
+    },
+    "RMScenter100": {
+      "tex": "0.055",
+      "value": 0.054666582268104266
+    },
+    "RMScenter200": {
+      "tex": "0.040",
+      "value": 0.04036854121915845
+    },
+    "RMScenter30": {
+      "tex": "0.115",
+      "value": 0.11485400962596336
+    },
+    "RMScenter300": {
+      "tex": "0.035",
+      "value": 0.03457665276018016
+    },
+    "RMScenter50": {
+      "tex": "0.085",
+      "value": 0.08541542406292525
+    },
+    "RMScenter500": {
+      "tex": "0.026",
+      "value": 0.0260273506490614
+    },
+    "RMScorner100": {
+      "tex": "0.175",
+      "value": 0.17538034484641216
+    },
+    "RMScorner200": {
+      "tex": "0.069",
+      "value": 0.06901052929776029
+    },
+    "RMScorner30": {
+      "tex": "0.491",
+      "value": 0.4910244383511817
+    },
+    "RMScorner300": {
+      "tex": "0.054",
+      "value": 0.054363849691099704
+    },
+    "RMScorner50": {
+      "tex": "0.379",
+      "value": 0.3794180789351333
+    },
+    "RMScorner500": {
+      "tex": "0.045",
+      "value": 0.04500145419132953
+    },
+    "Radius": {
+      "tex": "220",
+      "value": 220.0
+    },
+    "RangeMax": {
+      "tex": "260",
+      "value": 260
+    },
+    "RangeMin": {
+      "tex": "180",
+      "value": 180
+    },
+    "RankChanges": {
+      "tex": "1",
+      "value": 1
+    },
+    "Rate": {
+      "tex": "5",
+      "value": 5.0
+    },
+    "Ratiomean30": {
+      "tex": "0.31",
+      "value": 0.3096964076757431
+    },
+    "Ratiomean500": {
+      "tex": "0.33",
+      "value": 0.3260516502857208
+    },
+    "Ratiosum30": {
+      "tex": "0.62",
+      "value": 0.6228567770719529
+    },
+    "Ratiosum500": {
+      "tex": "11.38",
+      "value": 11.380702964782715
+    },
+    "RawCH": {
+      "tex": "85.6",
+      "value": 85.604
+    },
+    "RawFNDBase": {
+      "tex": "4.17",
+      "value": 4.17
+    },
+    "RawFNDDiff": {
+      "tex": "0.67",
+      "value": 0.6699999999999999
+    },
+    "RawFNDGain": {
+      "tex": "16.1",
+      "value": 16.06714628297361
+    },
+    "RawFNDLower": {
+      "tex": "0.46",
+      "value": 0.45999999999999996
+    },
+    "RawFNDP": {
+      "tex": "1.22\\times 10^{-4}",
+      "value": 0.0001220703125
+    },
+    "RawFNDUpper": {
+      "tex": "0.89",
+      "value": 0.89
+    },
+    "RawFNDWins": {
+      "tex": "16",
+      "value": 16
+    },
+    "RawTNDBase": {
+      "tex": "13.86",
+      "value": 13.86
+    },
+    "RawTNDDiff": {
+      "tex": "2.63",
+      "value": 2.63
+    },
+    "RawTNDGain": {
+      "tex": "19.0",
+      "value": 18.975468975468978
+    },
+    "RawTNDLower": {
+      "tex": "2.27",
+      "value": 2.2700000000000005
+    },
+    "RawTNDP": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "RawTNDUpper": {
+      "tex": "3.02",
+      "value": 3.02
+    },
+    "RawTNDWins": {
+      "tex": "20",
+      "value": 20
+    },
+    "RawTenthBase": {
+      "tex": "8.53",
+      "value": 8.53
+    },
+    "RawTenthDiff": {
+      "tex": "1.70",
+      "value": 1.7
+    },
+    "RawTenthGain": {
+      "tex": "19.9",
+      "value": 19.929660023446672
+    },
+    "RawTenthLower": {
+      "tex": "1.45",
+      "value": 1.45
+    },
+    "RawTenthP": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "RawTenthUpper": {
+      "tex": "1.95",
+      "value": 1.9499999999999997
+    },
+    "RawTenthWins": {
+      "tex": "20",
+      "value": 20
+    },
+    "RefitMatches": {
+      "tex": "5",
+      "value": 5
+    },
+    "RefitModels": {
+      "tex": "15",
+      "value": 15
+    },
+    "Resamples": {
+      "tex": "10,000",
+      "value": 10000
+    },
+    "RestrictedFND": {
+      "tex": "-0.07",
+      "value": -0.0736842105263158
+    },
+    "RestrictedFNDP": {
+      "tex": "0.729",
+      "value": 0.7289810180664062
+    },
+    "Rho": {
+      "tex": "1.225",
+      "value": 1.225
+    },
+    "RootFactor": {
+      "tex": "1.15",
+      "value": 1.15
+    },
+    "Rounds": {
+      "tex": "40",
+      "value": 40
+    },
+    "Routes": {
+      "tex": "250",
+      "value": 250
+    },
+    "SDHotspot": {
+      "tex": "65",
+      "value": 65.0
+    },
+    "SeedList": {
+      "tex": "0,1,2,3,4",
+      "value": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Seedsall100": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsall200": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsall300": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsall50": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsinteractionlocalpointer100": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsinteractionlocalpointer200": {
+      "tex": "2",
+      "value": 2
+    },
+    "Seedsinteractionlocalpointer300": {
+      "tex": "1",
+      "value": 1
+    },
+    "Seedsinteractionlocalpointer50": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsinteractionlocaluav100": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsinteractionlocaluav200": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsinteractionlocaluav300": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsinteractionlocaluav50": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsinteractionlocaluavpointer100": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsinteractionlocaluavpointer200": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsinteractionlocaluavpointer300": {
+      "tex": "2",
+      "value": 2
+    },
+    "Seedsinteractionlocaluavpointer50": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsinteractionuavpointer100": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsinteractionuavpointer200": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsinteractionuavpointer300": {
+      "tex": "1",
+      "value": 1
+    },
+    "Seedsinteractionuavpointer50": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedslocal100": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedslocal200": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedslocal300": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedslocal50": {
+      "tex": "2",
+      "value": 2
+    },
+    "Seedsmarginallocal100": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsmarginallocal200": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsmarginallocal300": {
+      "tex": "4",
+      "value": 4
+    },
+    "Seedsmarginallocal50": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsmarginalpointer100": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsmarginalpointer200": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsmarginalpointer300": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsmarginalpointer50": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsmarginaluav100": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsmarginaluav200": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsmarginaluav300": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedsmarginaluav50": {
+      "tex": "3",
+      "value": 3
+    },
+    "Seedspointer100": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedspointer200": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedspointer300": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedspointer50": {
+      "tex": "5",
+      "value": 5
+    },
+    "Seedsuav100": {
+      "tex": "1",
+      "value": 1
+    },
+    "Seedsuav200": {
+      "tex": "0",
+      "value": 0
+    },
+    "Seedsuav300": {
+      "tex": "1",
+      "value": 1
+    },
+    "Seedsuav50": {
+      "tex": "3",
+      "value": 3
+    },
+    "SensMax": {
+      "tex": "9.9",
+      "value": 9.948162357362477
+    },
+    "SensMin": {
+      "tex": "0.2",
+      "value": 0.16659196194461767
+    },
+    "SeqCost": {
+      "tex": "182.59",
+      "value": 182.59021859066806
+    },
+    "SeqHolm": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "SeqLower": {
+      "tex": "-0.79",
+      "value": -0.7889063035242032
+    },
+    "SeqP": {
+      "tex": "0.856",
+      "value": 0.8557483168795788
+    },
+    "SeqRate": {
+      "tex": "0.5",
+      "value": 0.5
+    },
+    "SeqSaving": {
+      "tex": "-0.06",
+      "value": -0.063750823811759
+    },
+    "SeqSec": {
+      "tex": "84.39",
+      "value": 84.38888619096801
+    },
+    "SeqSpeed": {
+      "tex": "3.9",
+      "value": 3.9303295549095383
+    },
+    "SeqSpeedP": {
+      "tex": "3.20\\times 10^{-14}",
+      "value": 3.197442310920451e-14
+    },
+    "SeqUpper": {
+      "tex": "1.05",
+      "value": 1.0454186752963626
+    },
+    "SeqWins": {
+      "tex": "24",
+      "value": 24
+    },
+    "Shadow": {
+      "tex": "4",
+      "value": 4.0
+    },
+    "SharedSeeds": {
+      "tex": "8",
+      "value": 8
+    },
+    "ShiftPR180": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftPR260": {
+      "tex": "0.031",
+      "value": 0.03062409502768304
+    },
+    "ShiftPburst": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftPmid": {
+      "tex": "7.32\\times 10^{-3}",
+      "value": 0.007319812640975698
+    },
+    "ShiftPpre": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftPw100": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftPw200": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftPw25": {
+      "tex": "0.466",
+      "value": 0.46647302992520423
+    },
+    "ShiftPw50": {
+      "tex": "9.22\\times 10^{-7}",
+      "value": 9.223029167060304e-07
+    },
+    "ShiftPwind": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftR180": {
+      "tex": "5.24",
+      "value": 5.244551627824812
+    },
+    "ShiftR260": {
+      "tex": "0.91",
+      "value": 0.9054881690644834
+    },
+    "ShiftSignR180": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftSignR260": {
+      "tex": "0.238",
+      "value": 0.23784090511887257
+    },
+    "ShiftSignburst": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftSignmid": {
+      "tex": "2.81\\times 10^{-3}",
+      "value": 0.002808668732555475
+    },
+    "ShiftSignpre": {
+      "tex": "4.53\\times 10^{-13}",
+      "value": 4.5297099404706387e-13
+    },
+    "ShiftSignw100": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftSignw200": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftSignw25": {
+      "tex": "0.322",
+      "value": 0.3222363203575469
+    },
+    "ShiftSignw50": {
+      "tex": "2.25\\times 10^{-5}",
+      "value": 2.245640037301655e-05
+    },
+    "ShiftSignwind": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "ShiftWinsR180": {
+      "tex": "50",
+      "value": 50
+    },
+    "ShiftWinsR260": {
+      "tex": "31",
+      "value": 31
+    },
+    "ShiftWinsburst": {
+      "tex": "50",
+      "value": 50
+    },
+    "ShiftWinsmid": {
+      "tex": "37",
+      "value": 37
+    },
+    "ShiftWinspre": {
+      "tex": "49",
+      "value": 49
+    },
+    "ShiftWinsw100": {
+      "tex": "50",
+      "value": 50
+    },
+    "ShiftWinsw200": {
+      "tex": "50",
+      "value": 50
+    },
+    "ShiftWinsw25": {
+      "tex": "29",
+      "value": 29
+    },
+    "ShiftWinsw50": {
+      "tex": "41",
+      "value": 41
+    },
+    "ShiftWinswind": {
+      "tex": "50",
+      "value": 50
+    },
+    "Shiftburst": {
+      "tex": "6.63",
+      "value": 6.6332477223055015
+    },
+    "Shiftmid": {
+      "tex": "0.87",
+      "value": 0.8661235454535676
+    },
+    "Shiftpre": {
+      "tex": "5.49",
+      "value": 5.48946372884066
+    },
+    "Shiftw100": {
+      "tex": "4.64",
+      "value": 4.644350145326515
+    },
+    "Shiftw200": {
+      "tex": "9.95",
+      "value": 9.948162357362477
+    },
+    "Shiftw25": {
+      "tex": "0.17",
+      "value": 0.16659196194461767
+    },
+    "Shiftw50": {
+      "tex": "1.73",
+      "value": 1.731759883214834
+    },
+    "Shiftwind": {
+      "tex": "3.66",
+      "value": 3.6610593080091847
+    },
+    "Side": {
+      "tex": "1000",
+      "value": 1000.0
+    },
+    "Sixteenfixedaliver20Abs": {
+      "tex": "16.87",
+      "value": 16.869999999999997
+    },
+    "Sixteenfixedaliver20Diff": {
+      "tex": "16.87",
+      "value": 16.869999999999997
+    },
+    "Sixteenfixedaliver20Lower": {
+      "tex": "14.28",
+      "value": 14.280000000000001
+    },
+    "Sixteenfixedaliver20P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteenfixedaliver20Upper": {
+      "tex": "19.49",
+      "value": 19.490000000000002
+    },
+    "Sixteenfixedaliver20Wins": {
+      "tex": "20",
+      "value": 20
+    },
+    "Sixteenfixedaliver30Abs": {
+      "tex": "14.09",
+      "value": 14.089999999999998
+    },
+    "Sixteenfixedaliver30Diff": {
+      "tex": "14.09",
+      "value": 14.089999999999998
+    },
+    "Sixteenfixedaliver30Lower": {
+      "tex": "11.71",
+      "value": 11.71
+    },
+    "Sixteenfixedaliver30P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteenfixedaliver30Upper": {
+      "tex": "16.55",
+      "value": 16.55
+    },
+    "Sixteenfixedaliver30Wins": {
+      "tex": "20",
+      "value": 20
+    },
+    "SixteenfixedfndAbs": {
+      "tex": "0.88",
+      "value": 0.8800000000000001
+    },
+    "SixteenfixedfndDiff": {
+      "tex": "0.88",
+      "value": 0.8800000000000001
+    },
+    "SixteenfixedfndLower": {
+      "tex": "0.35",
+      "value": 0.35
+    },
+    "SixteenfixedfndP": {
+      "tex": "6.09\\times 10^{-3}",
+      "value": 0.0060882568359375
+    },
+    "SixteenfixedfndUpper": {
+      "tex": "1.40",
+      "value": 1.4
+    },
+    "SixteenfixedfndWins": {
+      "tex": "14",
+      "value": 14
+    },
+    "Sixteenfixedtnd10Abs": {
+      "tex": "2.96",
+      "value": 2.96
+    },
+    "Sixteenfixedtnd10Diff": {
+      "tex": "2.96",
+      "value": 2.96
+    },
+    "Sixteenfixedtnd10Lower": {
+      "tex": "2.59",
+      "value": 2.59
+    },
+    "Sixteenfixedtnd10P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteenfixedtnd10Upper": {
+      "tex": "3.37",
+      "value": 3.3699999999999997
+    },
+    "Sixteenfixedtnd10Wins": {
+      "tex": "20",
+      "value": 20
+    },
+    "Sixteenfixedtnd25Abs": {
+      "tex": "4.29",
+      "value": 4.29
+    },
+    "Sixteenfixedtnd25Diff": {
+      "tex": "4.29",
+      "value": 4.29
+    },
+    "Sixteenfixedtnd25Lower": {
+      "tex": "3.61",
+      "value": 3.6100000000000003
+    },
+    "Sixteenfixedtnd25P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteenfixedtnd25Upper": {
+      "tex": "5.03",
+      "value": 5.029999999999999
+    },
+    "Sixteenfixedtnd25Wins": {
+      "tex": "20",
+      "value": 20
+    },
+    "Sixteengridaliver20Abs": {
+      "tex": "12.15",
+      "value": 12.149999999999999
+    },
+    "Sixteengridaliver20Diff": {
+      "tex": "-12.15",
+      "value": -12.149999999999999
+    },
+    "Sixteengridaliver20Lower": {
+      "tex": "-14.12",
+      "value": -14.120000000000001
+    },
+    "Sixteengridaliver20P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteengridaliver20Upper": {
+      "tex": "-9.95",
+      "value": -9.95
+    },
+    "Sixteengridaliver20Wins": {
+      "tex": "0",
+      "value": 0
+    },
+    "Sixteengridaliver30Abs": {
+      "tex": "17.98",
+      "value": 17.98
+    },
+    "Sixteengridaliver30Diff": {
+      "tex": "-17.98",
+      "value": -17.98
+    },
+    "Sixteengridaliver30Lower": {
+      "tex": "-20.32",
+      "value": -20.319999999999997
+    },
+    "Sixteengridaliver30P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteengridaliver30Upper": {
+      "tex": "-15.67",
+      "value": -15.669999999999998
+    },
+    "Sixteengridaliver30Wins": {
+      "tex": "0",
+      "value": 0
+    },
+    "SixteengridfndAbs": {
+      "tex": "1.74",
+      "value": 1.7400000000000002
+    },
+    "SixteengridfndDiff": {
+      "tex": "-1.74",
+      "value": -1.7400000000000002
+    },
+    "SixteengridfndLower": {
+      "tex": "-2.66",
+      "value": -2.6599999999999997
+    },
+    "SixteengridfndP": {
+      "tex": "6.09\\times 10^{-3}",
+      "value": 0.0060882568359375
+    },
+    "SixteengridfndUpper": {
+      "tex": "-0.78",
+      "value": -0.78
+    },
+    "SixteengridfndWins": {
+      "tex": "5",
+      "value": 5
+    },
+    "Sixteengridtnd10Abs": {
+      "tex": "3.06",
+      "value": 3.06
+    },
+    "Sixteengridtnd10Diff": {
+      "tex": "-3.06",
+      "value": -3.06
+    },
+    "Sixteengridtnd10Lower": {
+      "tex": "-3.72",
+      "value": -3.7199999999999998
+    },
+    "Sixteengridtnd10P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteengridtnd10Upper": {
+      "tex": "-2.42",
+      "value": -2.42
+    },
+    "Sixteengridtnd10Wins": {
+      "tex": "0",
+      "value": 0
+    },
+    "Sixteengridtnd25Abs": {
+      "tex": "5.67",
+      "value": 5.67
+    },
+    "Sixteengridtnd25Diff": {
+      "tex": "-5.67",
+      "value": -5.67
+    },
+    "Sixteengridtnd25Lower": {
+      "tex": "-6.85",
+      "value": -6.850249999999999
+    },
+    "Sixteengridtnd25P": {
+      "tex": "1.91\\times 10^{-5}",
+      "value": 1.9073486328125e-05
+    },
+    "Sixteengridtnd25Upper": {
+      "tex": "-4.46",
+      "value": -4.459750000000002
+    },
+    "Sixteengridtnd25Wins": {
+      "tex": "0",
+      "value": 0
+    },
+    "Size100": {
+      "tex": "100",
+      "value": 100
+    },
+    "Size15": {
+      "tex": "15",
+      "value": 15
+    },
+    "Size200": {
+      "tex": "200",
+      "value": 200
+    },
+    "Size30": {
+      "tex": "30",
+      "value": 30
+    },
+    "Size300": {
+      "tex": "300",
+      "value": 300
+    },
+    "Size50": {
+      "tex": "50",
+      "value": 50
+    },
+    "Size500": {
+      "tex": "500",
+      "value": 500
+    },
+    "SlopeP100": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "SlopeP200": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "SlopeP30": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "SlopeP300": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "SlopeP50": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "SlopeP500": {
+      "tex": "1.07\\times 10^{-14}",
+      "value": 1.0658141036401503e-14
+    },
+    "Slopemean100": {
+      "tex": "0.334",
+      "value": 0.3340418906211853
+    },
+    "Slopemean200": {
+      "tex": "0.333",
+      "value": 0.33311838817596434
+    },
+    "Slopemean30": {
+      "tex": "0.344",
+      "value": 0.34428518515825274
+    },
+    "Slopemean300": {
+      "tex": "0.333",
+      "value": 0.3330184783935547
+    },
+    "Slopemean50": {
+      "tex": "0.337",
+      "value": 0.33728218311071395
+    },
+    "Slopemean500": {
+      "tex": "0.332",
+      "value": 0.3320333648920059
+    },
+    "Slopesum100": {
+      "tex": "0.007",
+      "value": 0.0067874781123626405
+    },
+    "Slopesum200": {
+      "tex": "0.003",
+      "value": 0.003388649728366237
+    },
+    "Slopesum30": {
+      "tex": "0.022",
+      "value": 0.02176042046822794
+    },
+    "Slopesum300": {
+      "tex": "0.002",
+      "value": 0.002272489159999046
+    },
+    "Slopesum50": {
+      "tex": "0.013",
+      "value": 0.012984300014705429
+    },
+    "Slopesum500": {
+      "tex": "0.001",
+      "value": 0.0012831144261417843
+    },
+    "Solidity": {
+      "tex": "0.05",
+      "value": 0.05
+    },
+    "Speed": {
+      "tex": "15",
+      "value": 15.0
+    },
+    "Speed30": {
+      "tex": "68.7",
+      "value": 68.69060641144912
+    },
+    "Speed50": {
+      "tex": "66.8",
+      "value": 66.82698243640392
+    },
+    "StandoffHigh": {
+      "tex": "100",
+      "value": 100.0
+    },
+    "StandoffLow": {
+      "tex": "20",
+      "value": 20.0
+    },
+    "Steps": {
+      "tex": "450",
+      "value": 450
+    },
+    "SwapCap": {
+      "tex": "24",
+      "value": 24
+    },
+    "SwapWeight": {
+      "tex": "300",
+      "value": 300
+    },
+    "SweepCap": {
+      "tex": "20",
+      "value": 20
+    },
+    "TNDGain": {
+      "tex": "30.2",
+      "value": 30.17241379310345
+    },
+    "TNDP": {
+      "tex": "9.54\\times 10^{-6}",
+      "value": 9.5367431640625e-06
+    },
+    "TNDWins": {
+      "tex": "20",
+      "value": 20
+    },
+    "TempFirst": {
+      "tex": "0.5",
+      "value": 0.5
+    },
+    "TempSecond": {
+      "tex": "0.75",
+      "value": 0.75
+    },
+    "TempThird": {
+      "tex": "1",
+      "value": 1.0
+    },
+    "TenthGain": {
+      "tex": "15.8",
+      "value": 15.832363213038402
+    },
+    "TenthP": {
+      "tex": "2.52\\times 10^{-4}",
+      "value": 0.00025177001953125
+    },
+    "TenthWins": {
+      "tex": "18",
+      "value": 18
+    },
+    "Testsclassical": {
+      "tex": "20",
+      "value": 20
+    },
+    "Testscomponents": {
+      "tex": "33",
+      "value": 33
+    },
+    "Testsconcentration": {
+      "tex": "2",
+      "value": 2
+    },
+    "Testsconcentrationdisjoint": {
+      "tex": "2",
+      "value": 2
+    },
+    "Testscontrol": {
+      "tex": "11",
+      "value": 11
+    },
+    "Testscontrolcpu": {
+      "tex": "11",
+      "value": 11
+    },
+    "Testscontrolstages": {
+      "tex": "22",
+      "value": 22
+    },
+    "Testscountgrid": {
+      "tex": "22",
+      "value": 22
+    },
+    "Testscpu": {
+      "tex": "18",
+      "value": 18
+    },
+    "Testsdisjoint": {
+      "tex": "6",
+      "value": 6
+    },
+    "Testsexactbounds": {
+      "tex": "8",
+      "value": 8
+    },
+    "Testsexactgaps": {
+      "tex": "16",
+      "value": 16
+    },
+    "Testsexpanded": {
+      "tex": "11",
+      "value": 11
+    },
+    "Testsfactorial": {
+      "tex": "44",
+      "value": 44
+    },
+    "Testsfleet": {
+      "tex": "12",
+      "value": 12
+    },
+    "Testsfleetgrid": {
+      "tex": "12",
+      "value": 12
+    },
+    "Testsfleetmatched": {
+      "tex": "12",
+      "value": 12
+    },
+    "Testsfullvsps": {
+      "tex": "9",
+      "value": 9
+    },
+    "Testsgridcpu": {
+      "tex": "18",
+      "value": 18
+    },
+    "Testsgridneural": {
+      "tex": "12",
+      "value": 12
+    },
+    "Testsgridtransfer": {
+      "tex": "10",
+      "value": 10
+    },
+    "Testsheldout": {
+      "tex": "6",
+      "value": 6
+    },
+    "Testsinsertion": {
+      "tex": "3",
+      "value": 3
+    },
+    "Testslifegrid": {
+      "tex": "10",
+      "value": 10
+    },
+    "Testslifematched": {
+      "tex": "10",
+      "value": 10
+    },
+    "Testslifesingle": {
+      "tex": "15",
+      "value": 15
+    },
+    "Testslifetime": {
+      "tex": "5",
+      "value": 5
+    },
+    "Testsmergecontrol": {
+      "tex": "2",
+      "value": 2
+    },
+    "Testsmessages": {
+      "tex": "6",
+      "value": 6
+    },
+    "Testsoperators": {
+      "tex": "10",
+      "value": 10
+    },
+    "Testspopulation": {
+      "tex": "2",
+      "value": 2
+    },
+    "Testspopulationdisjoint": {
+      "tex": "2",
+      "value": 2
+    },
+    "Testsscaling": {
+      "tex": "27",
+      "value": 27
+    },
+    "Testsshifts": {
+      "tex": "10",
+      "value": 10
+    },
+    "Testssingle": {
+      "tex": "27",
+      "value": 27
+    },
+    "Testsslope": {
+      "tex": "6",
+      "value": 6
+    },
+    "Testsurban": {
+      "tex": "2",
+      "value": 2
+    },
+    "Tip": {
+      "tex": "120",
+      "value": 120.0
+    },
+    "TrainingSizes": {
+      "tex": "30,40,50",
+      "value": [
+        30,
+        40,
+        50
+      ]
+    },
+    "TrialCap": {
+      "tex": "84",
+      "value": 84
+    },
+    "TrialEps": {
+      "tex": "10^{-6}",
+      "value": 1e-06
+    },
+    "TriangleM": {
+      "tex": "23.57",
+      "value": 23.574650027800203
+    },
+    "Tx": {
+      "tex": "10",
+      "value": 10.0
+    },
+    "U0": {
+      "tex": "74.54",
+      "value": 74.53748879016143
+    },
+    "U1": {
+      "tex": "73.88",
+      "value": 73.8814165634389
+    },
+    "U100Aero": {
+      "tex": "68.64",
+      "value": 68.64076970458511
+    },
+    "U100AirSaving": {
+      "tex": "2.38",
+      "value": 2.376629009774879
+    },
+    "U100Delta": {
+      "tex": "-3.48",
+      "value": -3.4753955828574083
+    },
+    "U100ExpandedCost": {
+      "tex": "70.73",
+      "value": 70.73245851545543
+    },
+    "U100ExpandedP": {
+      "tex": "3.95\\times 10^{-12}",
+      "value": 3.9541703245049575e-12
+    },
+    "U100ExpandedPenalty": {
+      "tex": "-2.96",
+      "value": -2.9571838089203157
+    },
+    "U100ExpandedSaving": {
+      "tex": "2.96",
+      "value": 2.9571838089203157
+    },
+    "U100ExpandedSeconds": {
+      "tex": "4.66",
+      "value": 4.656067131700003
+    },
+    "U100ExpandedTime": {
+      "tex": "2.8",
+      "value": 2.8412253557357814
+    },
+    "U100GridAtLimit": {
+      "tex": "129",
+      "value": 129
+    },
+    "U100GridCost": {
+      "tex": "68.43",
+      "value": 68.42509560762348
+    },
+    "U100GridFlightGap": {
+      "tex": "-2.38",
+      "value": -2.376629009774879
+    },
+    "U100GridGroundGap": {
+      "tex": "2.59",
+      "value": 2.592303106736517
+    },
+    "U100GridHeads": {
+      "tex": "25.0",
+      "value": 24.988
+    },
+    "U100GridLargest": {
+      "tex": "32",
+      "value": 32
+    },
+    "U100GridP": {
+      "tex": "0.700",
+      "value": 0.699950461440352
+    },
+    "U100GridPenalty": {
+      "tex": "0.32",
+      "value": 0.31519736296519146
+    },
+    "U100GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U100GridSaving": {
+      "tex": "-0.32",
+      "value": -0.31519736296519146
+    },
+    "U100GridSeconds": {
+      "tex": "0.98",
+      "value": 0.9802770700039999
+    },
+    "U100GridTime": {
+      "tex": "0.6",
+      "value": 0.5981846885280686
+    },
+    "U100KM": {
+      "tex": "72.12",
+      "value": 72.1161652874425
+    },
+    "U100OmitMax": {
+      "tex": "-3.41",
+      "value": -3.411021015932296
+    },
+    "U100OmitMin": {
+      "tex": "-3.51",
+      "value": -3.5094213143991957
+    },
+    "U100P": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "U100Penalty": {
+      "tex": "-4.82",
+      "value": -4.819163039250752
+    },
+    "U100Saving": {
+      "tex": "4.82",
+      "value": 4.819163039250752
+    },
+    "U100SignP": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "U100TimeRatio": {
+      "tex": "1.8",
+      "value": 1.7598040894243563
+    },
+    "U100Wins": {
+      "tex": "50",
+      "value": 50
+    },
+    "U100change": {
+      "tex": "-0.98",
+      "value": -0.9765385277223161
+    },
+    "U100changeP": {
+      "tex": "1.62\\times 10^{-9}",
+      "value": 1.616786704516926e-09
+    },
+    "U100flightAbs": {
+      "tex": "2.70",
+      "value": 2.7002094662136185
+    },
+    "U100flightDelta": {
+      "tex": "2.70",
+      "value": 2.7002094662136185
+    },
+    "U100flightP": {
+      "tex": "1.74\\times 10^{-13}",
+      "value": 1.7408297026122455e-13
+    },
+    "U100groundAbs": {
+      "tex": "6.18",
+      "value": 6.1756050490710255
+    },
+    "U100groundDelta": {
+      "tex": "-6.18",
+      "value": -6.1756050490710255
+    },
+    "U100groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U100headsAbs": {
+      "tex": "11.66",
+      "value": 11.66
+    },
+    "U100headsDelta": {
+      "tex": "11.66",
+      "value": 11.66
+    },
+    "U100headsP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U100proposal": {
+      "tex": "-2.50",
+      "value": -2.4988570551350917
+    },
+    "U100proposalP": {
+      "tex": "8.57\\times 10^{-12}",
+      "value": 8.567369036427408e-12
+    },
+    "U15Aero": {
+      "tex": "33.32",
+      "value": 33.31867342759957
+    },
+    "U15AirSaving": {
+      "tex": "0.30",
+      "value": 0.2975065541638796
+    },
+    "U15Delta": {
+      "tex": "0.20",
+      "value": 0.20245326489433302
+    },
+    "U15ExpandedCost": {
+      "tex": "32.82",
+      "value": 32.81543492836859
+    },
+    "U15ExpandedP": {
+      "tex": "1.63\\times 10^{-5}",
+      "value": 1.6330707431677638e-05
+    },
+    "U15ExpandedPenalty": {
+      "tex": "1.53",
+      "value": 1.5335420674127336
+    },
+    "U15ExpandedSaving": {
+      "tex": "-1.53",
+      "value": -1.5335420674127336
+    },
+    "U15ExpandedSeconds": {
+      "tex": "0.75",
+      "value": 0.7549892594799997
+    },
+    "U15ExpandedTime": {
+      "tex": "6.3",
+      "value": 6.329317401359317
+    },
+    "U15GridAtLimit": {
+      "tex": "33",
+      "value": 33
+    },
+    "U15GridCost": {
+      "tex": "33.00",
+      "value": 32.99592117527425
+    },
+    "U15GridFlightGap": {
+      "tex": "-0.30",
+      "value": -0.2975065541638796
+    },
+    "U15GridGroundGap": {
+      "tex": "0.62",
+      "value": 0.6202588064892111
+    },
+    "U15GridHeads": {
+      "tex": "8.9",
+      "value": 8.856
+    },
+    "U15GridLargest": {
+      "tex": "15",
+      "value": 15
+    },
+    "U15GridP": {
+      "tex": "0.017",
+      "value": 0.017189287548458054
+    },
+    "U15GridPenalty": {
+      "tex": "0.98",
+      "value": 0.9781580293238997
+    },
+    "U15GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15GridSaving": {
+      "tex": "-0.98",
+      "value": -0.9781580293238997
+    },
+    "U15GridSeconds": {
+      "tex": "0.28",
+      "value": 0.281451885512
+    },
+    "U15GridTime": {
+      "tex": "2.4",
+      "value": 2.359501534953534
+    },
+    "U15KM": {
+      "tex": "33.12",
+      "value": 33.11622016270524
+    },
+    "U15OmitMax": {
+      "tex": "0.25",
+      "value": 0.25220101116005333
+    },
+    "U15OmitMin": {
+      "tex": "0.14",
+      "value": 0.14289685747576425
+    },
+    "U15P": {
+      "tex": "0.017",
+      "value": 0.017451264689249513
+    },
+    "U15Penalty": {
+      "tex": "0.61",
+      "value": 0.6113417047587255
+    },
+    "U15Saving": {
+      "tex": "-0.61",
+      "value": -0.6113417047587255
+    },
+    "U15SignP": {
+      "tex": "0.021",
+      "value": 0.021294114141387155
+    },
+    "U15TimeRatio": {
+      "tex": "0.8",
+      "value": 0.7899746027788356
+    },
+    "U15Wins": {
+      "tex": "16",
+      "value": 16
+    },
+    "U15aeroGap": {
+      "tex": "3.10",
+      "value": 3.099908269509658
+    },
+    "U15aeroHits": {
+      "tex": "10",
+      "value": 10
+    },
+    "U15aerocountGap": {
+      "tex": "2.00",
+      "value": 1.9958449772193216
+    },
+    "U15aeroorderGap": {
+      "tex": "0.09",
+      "value": 0.09460635659511646
+    },
+    "U15aeroplacementGap": {
+      "tex": "1.01",
+      "value": 1.0094569356952179
+    },
+    "U15aeroproposalboundGap": {
+      "tex": "1.46",
+      "value": 1.4550607062617409
+    },
+    "U15aeroproposalboundPositive": {
+      "tex": "213",
+      "value": 213
+    },
+    "U15aeroproposalboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15aeroreturnedboundGap": {
+      "tex": "2.00",
+      "value": 1.9958449772193216
+    },
+    "U15aeroreturnedboundPositive": {
+      "tex": "235",
+      "value": 235
+    },
+    "U15aeroreturnedboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15aerototalGap": {
+      "tex": "3.10",
+      "value": 3.0999082695096556
+    },
+    "U15change": {
+      "tex": "-0.37",
+      "value": -0.3670649187991067
+    },
+    "U15changeP": {
+      "tex": "0.065",
+      "value": 0.06465974334392222
+    },
+    "U15flightAbs": {
+      "tex": "0.11",
+      "value": 0.1087143275149291
+    },
+    "U15flightDelta": {
+      "tex": "-0.11",
+      "value": -0.1087143275149291
+    },
+    "U15flightP": {
+      "tex": "0.379",
+      "value": 0.3792472495957817
+    },
+    "U15gridcountGap": {
+      "tex": "1.21",
+      "value": 1.208026934744511
+    },
+    "U15gridcountP": {
+      "tex": "0.026",
+      "value": 0.02620580815005269
+    },
+    "U15gridorderGap": {
+      "tex": "0.18",
+      "value": 0.18186685370418226
+    },
+    "U15gridorderP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15gridplacementGap": {
+      "tex": "0.72",
+      "value": 0.7151594025312777
+    },
+    "U15gridplacementP": {
+      "tex": "0.526",
+      "value": 0.5255672848243194
+    },
+    "U15gridproposalboundGap": {
+      "tex": "0.85",
+      "value": 0.8458719582006402
+    },
+    "U15gridproposalboundP": {
+      "tex": "7.52\\times 10^{-3}",
+      "value": 0.007516394868730458
+    },
+    "U15gridproposalboundPositive": {
+      "tex": "112",
+      "value": 112
+    },
+    "U15gridproposalboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15gridreturnedboundGap": {
+      "tex": "1.18",
+      "value": 1.1816618003932582
+    },
+    "U15gridreturnedboundP": {
+      "tex": "5.39\\times 10^{-3}",
+      "value": 0.005391456518268001
+    },
+    "U15gridreturnedboundPositive": {
+      "tex": "173",
+      "value": 173
+    },
+    "U15gridreturnedboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15gridtotalGap": {
+      "tex": "2.11",
+      "value": 2.1050531909799712
+    },
+    "U15gridtotalP": {
+      "tex": "0.039",
+      "value": 0.03913887713366293
+    },
+    "U15groundAbs": {
+      "tex": "0.31",
+      "value": 0.3111675924092624
+    },
+    "U15groundDelta": {
+      "tex": "0.31",
+      "value": 0.3111675924092624
+    },
+    "U15groundP": {
+      "tex": "0.065",
+      "value": 0.06536805256139289
+    },
+    "U15headsAbs": {
+      "tex": "0.26",
+      "value": 0.26
+    },
+    "U15headsDelta": {
+      "tex": "-0.26",
+      "value": -0.26
+    },
+    "U15headsP": {
+      "tex": "0.065",
+      "value": 0.06536805256139289
+    },
+    "U15kmeansGap": {
+      "tex": "2.45",
+      "value": 2.4477239692325945
+    },
+    "U15kmeansHits": {
+      "tex": "17",
+      "value": 17
+    },
+    "U15kmeanscountGap": {
+      "tex": "1.34",
+      "value": 1.3432093310305828
+    },
+    "U15kmeanscountP": {
+      "tex": "0.048",
+      "value": 0.048198435071000745
+    },
+    "U15kmeansorderGap": {
+      "tex": "0.17",
+      "value": 0.16672775256152053
+    },
+    "U15kmeansorderP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15kmeansplacementGap": {
+      "tex": "0.94",
+      "value": 0.9377868856404884
+    },
+    "U15kmeansplacementP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15kmeansproposalboundGap": {
+      "tex": "0.58",
+      "value": 0.5848331052026089
+    },
+    "U15kmeansproposalboundP": {
+      "tex": "5.32\\times 10^{-6}",
+      "value": 5.316544893219088e-06
+    },
+    "U15kmeansproposalboundPositive": {
+      "tex": "162",
+      "value": 162
+    },
+    "U15kmeansproposalboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15kmeansreturnedboundGap": {
+      "tex": "1.34",
+      "value": 1.34190584881907
+    },
+    "U15kmeansreturnedboundP": {
+      "tex": "7.52\\times 10^{-3}",
+      "value": 0.007516394868730458
+    },
+    "U15kmeansreturnedboundPositive": {
+      "tex": "228",
+      "value": 228
+    },
+    "U15kmeansreturnedboundRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15kmeanstotalGap": {
+      "tex": "2.45",
+      "value": 2.447723969232592
+    },
+    "U15kmeanstotalP": {
+      "tex": "0.148",
+      "value": 0.1484163541892798
+    },
+    "U15proposal": {
+      "tex": "0.57",
+      "value": 0.5695181836934393
+    },
+    "U15proposalP": {
+      "tex": "0.022",
+      "value": 0.02197952791598823
+    },
+    "U2": {
+      "tex": "73.04",
+      "value": 73.03791823202323
+    },
+    "U200Aero": {
+      "tex": "101.59",
+      "value": 101.58787143447462
+    },
+    "U200AirSaving": {
+      "tex": "5.64",
+      "value": 5.641920219511317
+    },
+    "U200Delta": {
+      "tex": "-6.30",
+      "value": -6.29951699690149
+    },
+    "U200ExpandedCost": {
+      "tex": "106.21",
+      "value": 106.20845374181492
+    },
+    "U200ExpandedP": {
+      "tex": "4.26\\times 10^{-14}",
+      "value": 4.263256414560601e-14
+    },
+    "U200ExpandedPenalty": {
+      "tex": "-4.35",
+      "value": -4.350484490220134
+    },
+    "U200ExpandedSaving": {
+      "tex": "4.35",
+      "value": 4.350484490220134
+    },
+    "U200ExpandedSeconds": {
+      "tex": "7.15",
+      "value": 7.154910338679977
+    },
+    "U200ExpandedTime": {
+      "tex": "1.5",
+      "value": 1.492224049873985
+    },
+    "U200GridAtLimit": {
+      "tex": "224",
+      "value": 224
+    },
+    "U200GridCost": {
+      "tex": "97.54",
+      "value": 97.54148354407941
+    },
+    "U200GridFlightGap": {
+      "tex": "-5.64",
+      "value": -5.641920219511317
+    },
+    "U200GridGroundGap": {
+      "tex": "9.69",
+      "value": 9.68830810990654
+    },
+    "U200GridHeads": {
+      "tex": "36.6",
+      "value": 36.564
+    },
+    "U200GridLargest": {
+      "tex": "40",
+      "value": 40
+    },
+    "U200GridP": {
+      "tex": "5.33\\times 10^{-14}",
+      "value": 5.3290705182007514e-14
+    },
+    "U200GridPenalty": {
+      "tex": "4.15",
+      "value": 4.148376407015224
+    },
+    "U200GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U200GridSaving": {
+      "tex": "-4.15",
+      "value": -4.148376407015224
+    },
+    "U200GridSeconds": {
+      "tex": "2.27",
+      "value": 2.2714580220600005
+    },
+    "U200GridTime": {
+      "tex": "0.5",
+      "value": 0.4737339992191244
+    },
+    "U200KM": {
+      "tex": "107.89",
+      "value": 107.88738843137612
+    },
+    "U200OmitMax": {
+      "tex": "-6.10",
+      "value": -6.102584297885767
+    },
+    "U200OmitMin": {
+      "tex": "-6.55",
+      "value": -6.5548471217912105
+    },
+    "U200P": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "U200Penalty": {
+      "tex": "-5.84",
+      "value": -5.838974405158022
+    },
+    "U200Saving": {
+      "tex": "5.84",
+      "value": 5.838974405158022
+    },
+    "U200SignP": {
+      "tex": "1.95\\times 10^{-14}",
+      "value": 1.9539925233402755e-14
+    },
+    "U200TimeRatio": {
+      "tex": "3.4",
+      "value": 3.3507032676642896
+    },
+    "U200Wins": {
+      "tex": "50",
+      "value": 50
+    },
+    "U200change": {
+      "tex": "-2.09",
+      "value": -2.088799057075105
+    },
+    "U200changeP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "U200flightAbs": {
+      "tex": "4.08",
+      "value": 4.07581377275094
+    },
+    "U200flightDelta": {
+      "tex": "4.08",
+      "value": 4.07581377275094
+    },
+    "U200flightP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U200groundAbs": {
+      "tex": "10.38",
+      "value": 10.375330769652429
+    },
+    "U200groundDelta": {
+      "tex": "-10.38",
+      "value": -10.375330769652429
+    },
+    "U200groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U200headsAbs": {
+      "tex": "22.63",
+      "value": 22.631999999999998
+    },
+    "U200headsDelta": {
+      "tex": "22.63",
+      "value": 22.631999999999998
+    },
+    "U200headsP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U200proposal": {
+      "tex": "-4.21",
+      "value": -4.2107179398263845
+    },
+    "U200proposalP": {
+      "tex": "6.04\\times 10^{-14}",
+      "value": 6.039613253960852e-14
+    },
+    "U3": {
+      "tex": "72.30",
+      "value": 72.29926677227857
+    },
+    "U300Aero": {
+      "tex": "130.94",
+      "value": 130.93614330056326
+    },
+    "U300AirSaving": {
+      "tex": "8.34",
+      "value": 8.336997557785653
+    },
+    "U300Delta": {
+      "tex": "-3.62",
+      "value": -3.621454089689247
+    },
+    "U300ExpandedCost": {
+      "tex": "132.76",
+      "value": 132.7639496067838
+    },
+    "U300ExpandedP": {
+      "tex": "1.87\\times 10^{-5}",
+      "value": 1.8745477319725978e-05
+    },
+    "U300ExpandedPenalty": {
+      "tex": "-1.38",
+      "value": -1.3767339037698811
+    },
+    "U300ExpandedSaving": {
+      "tex": "1.38",
+      "value": 1.3767339037698811
+    },
+    "U300ExpandedSeconds": {
+      "tex": "8.97",
+      "value": 8.969764226199963
+    },
+    "U300ExpandedTime": {
+      "tex": "1.1",
+      "value": 1.1307432599613512
+    },
+    "U300GridAtLimit": {
+      "tex": "238",
+      "value": 238
+    },
+    "U300GridCost": {
+      "tex": "119.90",
+      "value": 119.89687499977619
+    },
+    "U300GridFlightGap": {
+      "tex": "-8.34",
+      "value": -8.336997557785653
+    },
+    "U300GridGroundGap": {
+      "tex": "19.38",
+      "value": 19.376265858572715
+    },
+    "U300GridHeads": {
+      "tex": "45.2",
+      "value": 45.248
+    },
+    "U300GridLargest": {
+      "tex": "48",
+      "value": 48
+    },
+    "U300GridP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "U300GridPenalty": {
+      "tex": "9.21",
+      "value": 9.207302776496622
+    },
+    "U300GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U300GridSaving": {
+      "tex": "-9.21",
+      "value": -9.207302776496622
+    },
+    "U300GridSeconds": {
+      "tex": "3.29",
+      "value": 3.290056786068
+    },
+    "U300GridTime": {
+      "tex": "0.4",
+      "value": 0.41474998025812787
+    },
+    "U300KM": {
+      "tex": "134.56",
+      "value": 134.55759739025254
+    },
+    "U300OmitMax": {
+      "tex": "-3.30",
+      "value": -3.2952306538512093
+    },
+    "U300OmitMin": {
+      "tex": "-3.98",
+      "value": -3.9774533229148354
+    },
+    "U300P": {
+      "tex": "1.32\\times 10^{-11}",
+      "value": 1.3171685964152857e-11
+    },
+    "U300Penalty": {
+      "tex": "-2.69",
+      "value": -2.6913783836271246
+    },
+    "U300Saving": {
+      "tex": "2.69",
+      "value": 2.6913783836271246
+    },
+    "U300SignP": {
+      "tex": "2.22\\times 10^{-10}",
+      "value": 2.2249935227591777e-10
+    },
+    "U300TimeRatio": {
+      "tex": "4.4",
+      "value": 4.421870266262652
+    },
+    "U300Wins": {
+      "tex": "47",
+      "value": 47
+    },
+    "U300change": {
+      "tex": "-2.96",
+      "value": -2.957587509271234
+    },
+    "U300changeP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "U300flightAbs": {
+      "tex": "3.87",
+      "value": 3.8739426979596656
+    },
+    "U300flightDelta": {
+      "tex": "3.87",
+      "value": 3.8739426979596656
+    },
+    "U300flightP": {
+      "tex": "6.39\\times 10^{-14}",
+      "value": 6.394884621840902e-14
+    },
+    "U300groundAbs": {
+      "tex": "7.50",
+      "value": 7.495396787648913
+    },
+    "U300groundDelta": {
+      "tex": "-7.50",
+      "value": -7.495396787648913
+    },
+    "U300groundP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U300headsAbs": {
+      "tex": "29.17",
+      "value": 29.171999999999997
+    },
+    "U300headsDelta": {
+      "tex": "29.17",
+      "value": 29.171999999999997
+    },
+    "U300headsP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U300proposal": {
+      "tex": "-0.66",
+      "value": -0.6638665804180126
+    },
+    "U300proposalP": {
+      "tex": "0.406",
+      "value": 0.40649535488302746
+    },
+    "U30Aero": {
+      "tex": "42.21",
+      "value": 42.20712328116958
+    },
+    "U30AirSaving": {
+      "tex": "0.13",
+      "value": 0.1321753308755724
+    },
+    "U30Delta": {
+      "tex": "-0.94",
+      "value": -0.944933723822406
+    },
+    "U30ExpandedCost": {
+      "tex": "42.42",
+      "value": 42.41827890572157
+    },
+    "U30ExpandedP": {
+      "tex": "0.141",
+      "value": 0.1406841997467243
+    },
+    "U30ExpandedPenalty": {
+      "tex": "-0.50",
+      "value": -0.4977939463816889
+    },
+    "U30ExpandedSaving": {
+      "tex": "0.50",
+      "value": 0.4977939463816889
+    },
+    "U30ExpandedSeconds": {
+      "tex": "1.55",
+      "value": 1.5492266582600005
+    },
+    "U30ExpandedTime": {
+      "tex": "5.0",
+      "value": 4.985481308346706
+    },
+    "U30GridAtLimit": {
+      "tex": "54",
+      "value": 54
+    },
+    "U30GridCost": {
+      "tex": "42.62",
+      "value": 42.62480293435454
+    },
+    "U30GridFlightGap": {
+      "tex": "-0.13",
+      "value": -0.1321753308755724
+    },
+    "U30GridGroundGap": {
+      "tex": "-0.29",
+      "value": -0.2855043223093844
+    },
+    "U30GridHeads": {
+      "tex": "12.3",
+      "value": 12.32
+    },
+    "U30GridLargest": {
+      "tex": "20",
+      "value": 20
+    },
+    "U30GridP": {
+      "tex": "9.24\\times 10^{-3}",
+      "value": 0.009237330775683006
+    },
+    "U30GridPenalty": {
+      "tex": "-0.98",
+      "value": -0.9798981448154005
+    },
+    "U30GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U30GridSaving": {
+      "tex": "0.98",
+      "value": 0.9798981448154005
+    },
+    "U30GridSeconds": {
+      "tex": "0.42",
+      "value": 0.422186012104
+    },
+    "U30GridTime": {
+      "tex": "1.4",
+      "value": 1.3586136416952155
+    },
+    "U30KM": {
+      "tex": "43.15",
+      "value": 43.15205700499199
+    },
+    "U30OmitMax": {
+      "tex": "-0.93",
+      "value": -0.9269091035741988
+    },
+    "U30OmitMin": {
+      "tex": "-0.98",
+      "value": -0.9758799019259343
+    },
+    "U30P": {
+      "tex": "5.22\\times 10^{-7}",
+      "value": 5.218364886871996e-07
+    },
+    "U30Penalty": {
+      "tex": "-2.19",
+      "value": -2.18977677869004
+    },
+    "U30Saving": {
+      "tex": "2.19",
+      "value": 2.18977677869004
+    },
+    "U30SignP": {
+      "tex": "9.73\\times 10^{-8}",
+      "value": 9.73122169511953e-08
+    },
+    "U30TimeRatio": {
+      "tex": "1.0",
+      "value": 1.002912194581692
+    },
+    "U30Wins": {
+      "tex": "44",
+      "value": 44
+    },
+    "U30change": {
+      "tex": "0.10",
+      "value": 0.0984966435400157
+    },
+    "U30changeP": {
+      "tex": "0.619",
+      "value": 0.6185935400423848
+    },
+    "U30flightAbs": {
+      "tex": "0.47",
+      "value": 0.4710729753425578
+    },
+    "U30flightDelta": {
+      "tex": "0.47",
+      "value": 0.4710729753425578
+    },
+    "U30flightP": {
+      "tex": "6.39\\times 10^{-3}",
+      "value": 0.006386578228710249
+    },
+    "U30groundAbs": {
+      "tex": "1.42",
+      "value": 1.4160066991649638
+    },
+    "U30groundDelta": {
+      "tex": "-1.42",
+      "value": -1.4160066991649638
+    },
+    "U30groundP": {
+      "tex": "4.37\\times 10^{-8}",
+      "value": 4.37143761189418e-08
+    },
+    "U30headsAbs": {
+      "tex": "2.18",
+      "value": 2.184
+    },
+    "U30headsDelta": {
+      "tex": "2.18",
+      "value": 2.184
+    },
+    "U30headsP": {
+      "tex": "3.12\\times 10^{-11}",
+      "value": 3.12248005229776e-11
+    },
+    "U30proposal": {
+      "tex": "-1.04",
+      "value": -1.0434303673624215
+    },
+    "U30proposalP": {
+      "tex": "3.37\\times 10^{-4}",
+      "value": 0.00033710059673808246
+    },
+    "U4": {
+      "tex": "70.90",
+      "value": 70.89986513518349
+    },
+    "U5": {
+      "tex": "68.72",
+      "value": 68.72375152627052
+    },
+    "U500Aero": {
+      "tex": "182.71",
+      "value": 182.70662135921927
+    },
+    "U500AirSaving": {
+      "tex": "12.04",
+      "value": 12.037553081150996
+    },
+    "U500Delta": {
+      "tex": "1.70",
+      "value": 1.7034746852339484
+    },
+    "U500ExpandedCost": {
+      "tex": "179.42",
+      "value": 179.4223157513913
+    },
+    "U500ExpandedP": {
+      "tex": "9.66\\times 10^{-9}",
+      "value": 9.663185807085029e-09
+    },
+    "U500ExpandedPenalty": {
+      "tex": "1.83",
+      "value": 1.8304889188804765
+    },
+    "U500ExpandedSaving": {
+      "tex": "-1.83",
+      "value": -1.8304889188804765
+    },
+    "U500ExpandedSeconds": {
+      "tex": "16.67",
+      "value": 16.670872673679956
+    },
+    "U500ExpandedTime": {
+      "tex": "0.8",
+      "value": 0.754028651529248
+    },
+    "U500GridAtLimit": {
+      "tex": "250",
+      "value": 250
+    },
+    "U500GridCost": {
+      "tex": "158.96",
+      "value": 158.95995912701906
+    },
+    "U500GridFlightGap": {
+      "tex": "-12.04",
+      "value": -12.037553081150996
+    },
+    "U500GridGroundGap": {
+      "tex": "35.78",
+      "value": 35.784215313351176
+    },
+    "U500GridHeads": {
+      "tex": "58.3",
+      "value": 58.344
+    },
+    "U500GridLargest": {
+      "tex": "60",
+      "value": 60
+    },
+    "U500GridP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "U500GridPenalty": {
+      "tex": "14.94",
+      "value": 14.938769714469476
+    },
+    "U500GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U500GridSaving": {
+      "tex": "-14.94",
+      "value": -14.938769714469476
+    },
+    "U500GridSeconds": {
+      "tex": "5.83",
+      "value": 5.8282998228639995
+    },
+    "U500GridTime": {
+      "tex": "0.3",
+      "value": 0.26361577718007984
+    },
+    "U500KM": {
+      "tex": "181.00",
+      "value": 181.00314667398533
+    },
+    "U500OmitMax": {
+      "tex": "2.31",
+      "value": 2.3067584892519513
+    },
+    "U500OmitMin": {
+      "tex": "0.82",
+      "value": 0.8226741573051058
+    },
+    "U500P": {
+      "tex": "8.31\\times 10^{-4}",
+      "value": 0.0008306472506625084
+    },
+    "U500Penalty": {
+      "tex": "0.94",
+      "value": 0.9411298734503113
+    },
+    "U500Saving": {
+      "tex": "-0.94",
+      "value": -0.9411298734503113
+    },
+    "U500SignP": {
+      "tex": "5.20\\times 10^{-3}",
+      "value": 0.005204342913444293
+    },
+    "U500TimeRatio": {
+      "tex": "6.6",
+      "value": 6.6310477590731915
+    },
+    "U500Wins": {
+      "tex": "14",
+      "value": 14
+    },
+    "U500change": {
+      "tex": "-4.72",
+      "value": -4.723951000057147
+    },
+    "U500changeP": {
+      "tex": "3.91\\times 10^{-14}",
+      "value": 3.907985046680551e-14
+    },
+    "U500flightAbs": {
+      "tex": "3.21",
+      "value": 3.2058787161098827
+    },
+    "U500flightDelta": {
+      "tex": "3.21",
+      "value": 3.2058787161098827
+    },
+    "U500flightP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U500groundAbs": {
+      "tex": "1.50",
+      "value": 1.502404030875936
+    },
+    "U500groundDelta": {
+      "tex": "-1.50",
+      "value": -1.502404030875936
+    },
+    "U500groundP": {
+      "tex": "0.050",
+      "value": 0.05027276601463626
+    },
+    "U500headsAbs": {
+      "tex": "40.20",
+      "value": 40.2
+    },
+    "U500headsDelta": {
+      "tex": "40.20",
+      "value": 40.2
+    },
+    "U500headsP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U500proposal": {
+      "tex": "6.43",
+      "value": 6.4274256852910945
+    },
+    "U500proposalP": {
+      "tex": "1.33\\times 10^{-13}",
+      "value": 1.3322676295501878e-13
+    },
+    "U50Aero": {
+      "tex": "50.37",
+      "value": 50.366970836821515
+    },
+    "U50AirSaving": {
+      "tex": "0.59",
+      "value": 0.591090566969564
+    },
+    "U50Delta": {
+      "tex": "-2.18",
+      "value": -2.1839831742328863
+    },
+    "U50ExpandedCost": {
+      "tex": "51.61",
+      "value": 51.608503801401746
+    },
+    "U50ExpandedP": {
+      "tex": "9.66\\times 10^{-9}",
+      "value": 9.663185807085029e-09
+    },
+    "U50ExpandedPenalty": {
+      "tex": "-2.41",
+      "value": -2.405675175854499
+    },
+    "U50ExpandedSaving": {
+      "tex": "2.41",
+      "value": 2.405675175854499
+    },
+    "U50ExpandedSeconds": {
+      "tex": "2.45",
+      "value": 2.4501524348599975
+    },
+    "U50ExpandedTime": {
+      "tex": "4.1",
+      "value": 4.112556059669648
+    },
+    "U50GridAtLimit": {
+      "tex": "75",
+      "value": 75
+    },
+    "U50GridCost": {
+      "tex": "51.42",
+      "value": 51.4211829520364
+    },
+    "U50GridFlightGap": {
+      "tex": "-0.59",
+      "value": -0.591090566969564
+    },
+    "U50GridGroundGap": {
+      "tex": "-0.46",
+      "value": -0.46312154824533136
+    },
+    "U50GridHeads": {
+      "tex": "16.0",
+      "value": 16.012
+    },
+    "U50GridLargest": {
+      "tex": "24",
+      "value": 24
+    },
+    "U50GridP": {
+      "tex": "7.02\\times 10^{-7}",
+      "value": 7.01885749521125e-07
+    },
+    "U50GridPenalty": {
+      "tex": "-2.05",
+      "value": -2.050151425334235
+    },
+    "U50GridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U50GridSaving": {
+      "tex": "2.05",
+      "value": 2.050151425334235
+    },
+    "U50GridSeconds": {
+      "tex": "0.81",
+      "value": 0.807413078544
+    },
+    "U50GridTime": {
+      "tex": "1.4",
+      "value": 1.3552346791077876
+    },
+    "U50KM": {
+      "tex": "52.55",
+      "value": 52.550954011054394
+    },
+    "U50OmitMax": {
+      "tex": "-2.12",
+      "value": -2.1242393122083616
+    },
+    "U50OmitMin": {
+      "tex": "-2.24",
+      "value": -2.2369995719291174
+    },
+    "U50P": {
+      "tex": "3.11\\times 10^{-13}",
+      "value": 3.1086244689504383e-13
+    },
+    "U50Penalty": {
+      "tex": "-4.16",
+      "value": -4.15593439801961
+    },
+    "U50Saving": {
+      "tex": "4.16",
+      "value": 4.15593439801961
+    },
+    "U50SignP": {
+      "tex": "2.22\\times 10^{-10}",
+      "value": 2.2249935227591777e-10
+    },
+    "U50TimeRatio": {
+      "tex": "1.2",
+      "value": 1.2157888980610365
+    },
+    "U50Wins": {
+      "tex": "47",
+      "value": 47
+    },
+    "U50change": {
+      "tex": "-0.15",
+      "value": -0.15023878810009703
+    },
+    "U50changeP": {
+      "tex": "0.406",
+      "value": 0.40649535488302746
+    },
+    "U50flightAbs": {
+      "tex": "1.29",
+      "value": 1.2891814911207555
+    },
+    "U50flightDelta": {
+      "tex": "1.29",
+      "value": 1.2891814911207555
+    },
+    "U50flightP": {
+      "tex": "5.08\\times 10^{-6}",
+      "value": 5.083827915086658e-06
+    },
+    "U50groundAbs": {
+      "tex": "3.47",
+      "value": 3.473164665353642
+    },
+    "U50groundDelta": {
+      "tex": "-3.47",
+      "value": -3.473164665353642
+    },
+    "U50groundP": {
+      "tex": "9.93\\times 10^{-13}",
+      "value": 9.9298347322474e-13
+    },
+    "U50headsAbs": {
+      "tex": "5.44",
+      "value": 5.436
+    },
+    "U50headsDelta": {
+      "tex": "5.44",
+      "value": 5.436
+    },
+    "U50headsP": {
+      "tex": "5.86\\times 10^{-14}",
+      "value": 5.861977570020827e-14
+    },
+    "U50proposal": {
+      "tex": "-2.03",
+      "value": -2.0337443861327893
+    },
+    "U50proposalP": {
+      "tex": "6.97\\times 10^{-10}",
+      "value": 6.971649924025769e-10
+    },
+    "UExtraScore": {
+      "tex": "71.08",
+      "value": 71.08431855591606
+    },
+    "UExtraTrials": {
+      "tex": "18.7",
+      "value": 18.728
+    },
+    "UFullScore": {
+      "tex": "70.90",
+      "value": 70.89986513518349
+    },
+    "UFullTrials": {
+      "tex": "41.4",
+      "value": 41.408
+    },
+    "UMerge": {
+      "tex": "0.74",
+      "value": 0.7386514597446657
+    },
+    "UMergeMatched": {
+      "tex": "0.18",
+      "value": 0.1844534207325944
+    },
+    "UMergeMatchedP": {
+      "tex": "0.051",
+      "value": 0.05123707357977736
+    },
+    "UMergeP": {
+      "tex": "1.78\\times 10^{-14}",
+      "value": 1.7763568394002505e-14
+    },
+    "UrbanLegs": {
+      "tex": "252,500",
+      "value": 252500
+    },
+    "UrbanLegsChanged": {
+      "tex": "19,273",
+      "value": 19273
+    },
+    "ValPeriod": {
+      "tex": "50",
+      "value": 50
+    },
+    "Weight": {
+      "tex": "100",
+      "value": 100.0
+    },
+    "WeightFloor": {
+      "tex": "0.1",
+      "value": 0.1
+    },
+    "WeightMax": {
+      "tex": "200",
+      "value": 200
+    },
+    "WeightMin": {
+      "tex": "25",
+      "value": 25
+    },
+    "Width": {
+      "tex": "64",
+      "value": 64
+    },
+    "Wind": {
+      "tex": "8",
+      "value": 8
+    }
+  },
+  "source_lines": {
+    "AeroParams": [
+      153
+    ],
+    "AeroRate": [
+      149
+    ],
+    "AeroReplan": [
+      357
+    ],
+    "AirAmp": [
+      62
+    ],
+    "AlphaPct": [
+      402
+    ],
+    "Altitude": [
+      58
+    ],
+    "Area": [
+      67
+    ],
+    "Bandwidth": [
+      370
+    ],
+    "Batch": [
+      149
+    ],
+    "BitsHigh": [
+      56,
+      86
+    ],
+    "BitsLow": [
+      56
+    ],
+    "BothMargins": [
+      115
+    ],
+    "BurstChance": [
+      359
+    ],
+    "BurstHigh": [
+      359
+    ],
+    "BurstLow": [
+      359
+    ],
+    "C100Penalty": [
+      41
+    ],
+    "C100flightAbs": [
+      229
+    ],
+    "C100groundAbs": [
+      229
+    ],
+    "C15aeroGap": [
+      227
+    ],
+    "C15aeroproposalboundGap": [
+      227
+    ],
+    "C15aeroproposalboundPositive": [
+      227
+    ],
+    "C15aeroproposalboundRuns": [
+      227
+    ],
+    "C15kmeansGap": [
+      227
+    ],
+    "C15kmeansproposalboundGap": [
+      227
+    ],
+    "C15kmeansproposalboundP": [
+      227
+    ],
+    "C200P": [
+      355
+    ],
+    "C200Penalty": [
+      355
+    ],
+    "CExtraTrials": [
+      242
+    ],
+    "CFullTrials": [
+      242
+    ],
+    "CMerge": [
+      241
+    ],
+    "CMergeMatched": [
+      242
+    ],
+    "CMergeMatchedP": [
+      242
+    ],
+    "CMergeP": [
+      241
+    ],
+    "CandidateWeight": [
+      129
+    ],
+    "CellEps": [
+      252
+    ],
+    "CellFloor": [
+      252
+    ],
+    "CellJ": [
+      252
+    ],
+    "ChargeHigh": [
+      56
+    ],
+    "ChargeLow": [
+      56
+    ],
+    "Clearance": [
+      370
+    ],
+    "Clip": [
+      125
+    ],
+    "ClusterProbability": [
+      149
+    ],
+    "ConfidencePct": [
+      190,
+      205,
+      233,
+      282
+    ],
+    "ControlFNDDiff": [
+      282
+    ],
+    "ControlFNDP": [
+      282
+    ],
+    "ControlTNDDiff": [
+      282
+    ],
+    "ControlTNDLower": [
+      282
+    ],
+    "ControlTNDP": [
+      282
+    ],
+    "ControlTNDUpper": [
+      282
+    ],
+    "CostDivisor": [
+      73
+    ],
+    "DeleteWeight": [
+      129
+    ],
+    "DisjointCgridDiff": [
+      233
+    ],
+    "DisjointUgridDiff": [
+      233
+    ],
+    "DisjointUgridLower": [
+      233
+    ],
+    "DisjointUgridP": [
+      233
+    ],
+    "DisjointUgridUpper": [
+      233
+    ],
+    "DisjointgridDiff": [
+      233
+    ],
+    "DisjointgridP": [
+      233
+    ],
+    "DiskRadius": [
+      370
+    ],
+    "Drag": [
+      67
+    ],
+    "EarlyLossPct": [
+      262
+    ],
+    "Electronics": [
+      62
+    ],
+    "Errorcenter50": [
+      295
+    ],
+    "Errorcenter500": [
+      295
+    ],
+    "Errorcorner50": [
+      295
+    ],
+    "Errorcorner500": [
+      295
+    ],
+    "Expanded": [
+      231
+    ],
+    "FactorModels": [
+      300
+    ],
+    "FailureCap": [
+      149
+    ],
+    "FailurePct": [
+      357
+    ],
+    "FirstValidationCount": [
+      149
+    ],
+    "FixedCountTerm": [
+      201
+    ],
+    "FleetGridCostMax": [
+      399
+    ],
+    "FleetGridCostMin": [
+      399
+    ],
+    "FleetGridMaxP": [
+      399
+    ],
+    "FleetGridTimeBest": [
+      399
+    ],
+    "FleetGridTimeWorst": [
+      399
+    ],
+    "FleetLayouts": [
+      376
+    ],
+    "FleetMatchedTimeBest": [
+      399
+    ],
+    "FleetMatchedTimeWorst": [
+      399
+    ],
+    "FloorEps": [
+      90,
+      98,
+      121
+    ],
+    "Fly": [
+      67
+    ],
+    "FullCH": [
+      195
+    ],
+    "FullSec": [
+      197
+    ],
+    "FullStarts": [
+      41,
+      159,
+      190,
+      195,
+      201,
+      205,
+      231,
+      247,
+      256,
+      284,
+      305,
+      331,
+      365
+    ],
+    "GATHolm": [
+      195
+    ],
+    "GATRate": [
+      149
+    ],
+    "GATSpeed": [
+      197
+    ],
+    "GATWins": [
+      195
+    ],
+    "GHz": [
+      370
+    ],
+    "Gap30": [
+      195
+    ],
+    "Gap50": [
+      195
+    ],
+    "GridFirst": [
+      201
+    ],
+    "GridLarge": [
+      201
+    ],
+    "GridLast": [
+      201
+    ],
+    "GridSmall": [
+      201
+    ],
+    "GridburstP": [
+      359
+    ],
+    "GridburstSaving": [
+      359
+    ],
+    "GridurbanCost": [
+      372
+    ],
+    "GridurbanP": [
+      372
+    ],
+    "GridurbanWins": [
+      372
+    ],
+    "Gridw200P": [
+      326
+    ],
+    "Gridw200Penalty": [
+      326
+    ],
+    "Gridw25P": [
+      326
+    ],
+    "Gridw25Saving": [
+      326
+    ],
+    "GridwindP": [
+      357
+    ],
+    "GroundAmp": [
+      62
+    ],
+    "Headsw200": [
+      326
+    ],
+    "Headsw25": [
+      326
+    ],
+    "Holmlocal200": [
+      301
+    ],
+    "Holmpointer200": [
+      301
+    ],
+    "Holmuav200": [
+      301
+    ],
+    "Hover": [
+      67
+    ],
+    "HoverSpeed": [
+      67
+    ],
+    "InsertClosure": [
+      41
+    ],
+    "InsertEps": [
+      238
+    ],
+    "InsertaeroinitialHeads": [
+      238
+    ],
+    "InsertchangeP": [
+      238
+    ],
+    "InsertfinalDiff": [
+      238
+    ],
+    "InsertgridinitialHeads": [
+      238
+    ],
+    "InsertinitialDiff": [
+      238
+    ],
+    "JointEnergy": [
+      372
+    ],
+    "JointKMFull": [
+      372
+    ],
+    "JointPFull": [
+      372
+    ],
+    "JointWins": [
+      372
+    ],
+    "KMReplan": [
+      357
+    ],
+    "LifeEarly": [
+      256,
+      262
+    ],
+    "LifeGATOriginalP": [
+      402
+    ],
+    "LifeGATRestrictedP": [
+      402
+    ],
+    "LifeLate": [
+      256,
+      262
+    ],
+    "LifeLayouts": [
+      252
+    ],
+    "LoSA": [
+      370
+    ],
+    "LoSB": [
+      370
+    ],
+    "LoSLoss": [
+      370
+    ],
+    "LogReference": [
+      86
+    ],
+    "MainLayouts": [
+      155,
+      195,
+      233,
+      235,
+      238,
+      326,
+      372
+    ],
+    "Margin": [
+      115
+    ],
+    "MaxErrorP": [
+      295
+    ],
+    "MaxLegM": [
+      372
+    ],
+    "MaxRouteMM": [
+      372
+    ],
+    "MaxTiesum500": [
+      298
+    ],
+    "MaxTrainingN": [
+      41
+    ],
+    "MergeCap": [
+      142,
+      242
+    ],
+    "MergeRadius": [
+      129
+    ],
+    "MessagePairs": [
+      295
+    ],
+    "NLoSLoss": [
+      370
+    ],
+    "NoiseAbs": [
+      370
+    ],
+    "NormalHigh": [
+      359
+    ],
+    "NormalLow": [
+      359
+    ],
+    "PBlade": [
+      67
+    ],
+    "PInduced": [
+      67
+    ],
+    "PairCount": [
+      402
+    ],
+    "Percentlocal200": [
+      301
+    ],
+    "Percentpointer200": [
+      41,
+      301
+    ],
+    "Percentuav200": [
+      301
+    ],
+    "PrimaryModels": [
+      151
+    ],
+    "PruneCap": [
+      142
+    ],
+    "QuadDiff": [
+      295
+    ],
+    "QuarterLossPct": [
+      262,
+      282,
+      284,
+      402
+    ],
+    "Radius": [
+      56
+    ],
+    "RangeMax": [
+      326
+    ],
+    "RangeMin": [
+      326
+    ],
+    "RankChanges": [
+      402
+    ],
+    "Rate": [
+      73
+    ],
+    "Ratiomean30": [
+      298
+    ],
+    "Ratiomean500": [
+      298
+    ],
+    "Ratiosum30": [
+      298
+    ],
+    "Ratiosum500": [
+      298
+    ],
+    "RawCH": [
+      195
+    ],
+    "RawTNDDiff": [
+      282
+    ],
+    "RawTNDP": [
+      282
+    ],
+    "Resamples": [
+      155
+    ],
+    "RestrictedFND": [
+      282
+    ],
+    "Rho": [
+      67
+    ],
+    "RootFactor": [
+      201
+    ],
+    "Rounds": [
+      252
+    ],
+    "Routes": [
+      372
+    ],
+    "SDHotspot": [
+      149
+    ],
+    "SeedList": [
+      155
+    ],
+    "SeqHolm": [
+      195
+    ],
+    "SeqRate": [
+      149
+    ],
+    "SeqSpeed": [
+      197
+    ],
+    "Shadow": [
+      370
+    ],
+    "SharedSeeds": [
+      402
+    ],
+    "ShiftPmid": [
+      357
+    ],
+    "Shiftmid": [
+      357
+    ],
+    "Side": [
+      56
+    ],
+    "Sixteenfixedtnd25Diff": [
+      284
+    ],
+    "Sixteengridtnd25Abs": [
+      284
+    ],
+    "Sixteengridtnd25P": [
+      284
+    ],
+    "Size100": [
+      41,
+      165,
+      229,
+      241,
+      247,
+      252,
+      305,
+      331,
+      339,
+      365
+    ],
+    "Size15": [
+      227
+    ],
+    "Size200": [
+      41,
+      165,
+      301,
+      339,
+      355
+    ],
+    "Size30": [
+      165,
+      195,
+      298
+    ],
+    "Size300": [
+      165
+    ],
+    "Size50": [
+      165,
+      195,
+      295,
+      339
+    ],
+    "Size500": [
+      41,
+      165,
+      195,
+      235,
+      238,
+      295,
+      298
+    ],
+    "SlopeP500": [
+      298
+    ],
+    "Slopemean500": [
+      298
+    ],
+    "Slopesum500": [
+      298
+    ],
+    "Solidity": [
+      67
+    ],
+    "Speed": [
+      62
+    ],
+    "StandoffHigh": [
+      370
+    ],
+    "StandoffLow": [
+      370
+    ],
+    "Steps": [
+      149
+    ],
+    "SwapCap": [
+      142
+    ],
+    "SwapWeight": [
+      129
+    ],
+    "SweepCap": [
+      142
+    ],
+    "TempFirst": [
+      127
+    ],
+    "TempSecond": [
+      127
+    ],
+    "TempThird": [
+      127
+    ],
+    "Testscontrol": [
+      205
+    ],
+    "Testscountgrid": [
+      231
+    ],
+    "Testsdisjoint": [
+      233
+    ],
+    "Testsexactbounds": [
+      227
+    ],
+    "Testsfactorial": [
+      301
+    ],
+    "Testsfleetgrid": [
+      399
+    ],
+    "Testsgridtransfer": [
+      326
+    ],
+    "Testsinsertion": [
+      205
+    ],
+    "Testslifegrid": [
+      284
+    ],
+    "Testslifematched": [
+      282
+    ],
+    "Testsoperators": [
+      241
+    ],
+    "Testsscaling": [
+      195
+    ],
+    "Tip": [
+      67
+    ],
+    "TrainingSizes": [
+      149
+    ],
+    "TrialCap": [
+      142
+    ],
+    "TrialEps": [
+      129
+    ],
+    "Tx": [
+      370
+    ],
+    "U100Delta": [
+      229
+    ],
+    "U100ExpandedSaving": [
+      231
+    ],
+    "U100GridP": [
+      231
+    ],
+    "U100Saving": [
+      41
+    ],
+    "U100flightAbs": [
+      229
+    ],
+    "U100groundAbs": [
+      229
+    ],
+    "U100proposal": [
+      229
+    ],
+    "U15aeroGap": [
+      227
+    ],
+    "U15kmeansGap": [
+      227
+    ],
+    "U500AirSaving": [
+      235
+    ],
+    "U500GridAtLimit": [
+      235
+    ],
+    "U500GridGroundGap": [
+      235
+    ],
+    "U500GridLargest": [
+      235
+    ],
+    "U500GridP": [
+      235
+    ],
+    "U500GridPenalty": [
+      41
+    ],
+    "U500GridSeconds": [
+      197
+    ],
+    "U500Wins": [
+      235
+    ],
+    "UExtraTrials": [
+      242
+    ],
+    "UFullTrials": [
+      242
+    ],
+    "UMerge": [
+      241
+    ],
+    "UMergeMatched": [
+      242
+    ],
+    "UMergeMatchedP": [
+      242
+    ],
+    "UMergeP": [
+      241
+    ],
+    "UrbanLegs": [
+      372
+    ],
+    "ValPeriod": [
+      149
+    ],
+    "Weight": [
+      73
+    ],
+    "WeightFloor": [
+      129
+    ],
+    "WeightMax": [
+      326
+    ],
+    "WeightMin": [
+      326
+    ],
+    "Width": [
+      88
+    ],
+    "Wind": [
+      357
+    ]
+  },
+  "source_sha256": {
+    "checkpoints_paired/context_sum_seed0.pt": "5eeeb3c5a2faf396ba1d3d26403e1945f059ac49f0a4f5442a135b8e9f4e7115",
+    "checkpoints_paired/context_sum_seed1.pt": "d6db93fd7eaa6f619a90d246e0aec43a2bade37999ef1a7c707d71068d46965f",
+    "checkpoints_paired/context_sum_seed2.pt": "2390004f5ca36c8ca93df166f225c23b1b7b253b708e39c3760bcb466fc43ec7",
+    "checkpoints_paired/context_sum_seed3.pt": "d16de3ce28287298d0f8491319346bf06ae5667dae9b89c6926cd9707939b48a",
+    "checkpoints_paired/context_sum_seed4.pt": "03cc4146d6d6d5061a812ee5319e82faf7f1c4dda12d0c8df311d6e891d43735",
+    "checkpoints_paired/g2g_pointer_sum_seed0.pt": "8f66bd791fab9b42a851d8f4ab8d71de238d4f79d8de27984f420dfed5bfbf22",
+    "checkpoints_paired/g2g_pointer_sum_seed1.pt": "c906f10fd4cdc585e9e6688c576987824fc6c3c8612fd85f0265bd672df47d32",
+    "checkpoints_paired/g2g_pointer_sum_seed2.pt": "4e866601f069e14a2e9f0f6d07c4e973d11489df1c9c61cf4a2838b572f9beb1",
+    "checkpoints_paired/g2g_pointer_sum_seed3.pt": "860d2cc0192f619f4f43763e7aed4f277230015aaa152b67fe88b1e1143caf9c",
+    "checkpoints_paired/g2g_pointer_sum_seed4.pt": "d655e7a5ff49aa62d30d89eaac519bcd334e95df83fcf0533bb7febd9f7bfc85",
+    "checkpoints_paired/g2g_sum_seed0.pt": "0d9cc167becbcdd8ab1ab8d82d56f257106265a8bdf0d6b7f42e1057b398999f",
+    "checkpoints_paired/g2g_sum_seed1.pt": "52f99b018592561541c81945ac044a7bfd168ca37db8c9203c94b458cf85cc4a",
+    "checkpoints_paired/g2g_sum_seed2.pt": "784a0afffb51437b29973145b44ba6f3ebc8dfd0f3dabaa7d8228637f22732d4",
+    "checkpoints_paired/g2g_sum_seed3.pt": "95be5ab38a8870ed2fab335ccfabffbfcab24c592b8ee09c16cb3f8b62da3488",
+    "checkpoints_paired/g2g_sum_seed4.pt": "f61cca01babd636d26812498308b4a201d8e96a4a7e359d5a27da7af873b04ba",
+    "checkpoints_paired/g2g_uav_sum_seed0.pt": "74ab2ec0832bef932cb868bfe994995ffe7b2b3e698a36e1f9b4324ee51202d6",
+    "checkpoints_paired/g2g_uav_sum_seed1.pt": "f45dd10395e0d892d95b4a914f7652720865a446a01f55dcb788d87adf2d8a2d",
+    "checkpoints_paired/g2g_uav_sum_seed2.pt": "95cfa1934cb805f236478693c444297edcb4bf1be5b1e724edc43de9e1a44f46",
+    "checkpoints_paired/g2g_uav_sum_seed3.pt": "82780e6d7c5eeb7fcd81e632b970911c550e1e18f14ee9ed9dc0343d554dfd13",
+    "checkpoints_paired/g2g_uav_sum_seed4.pt": "a4842a6e0ae809a144344c7d2c8b1420e0fb180ee46753e104c9720fbf50538b",
+    "checkpoints_paired/mean_seed0.pt": "ac931683d3536c58dffadeb2375406050178aa3ba395c64c14c40bcd3edfd8a5",
+    "checkpoints_paired/mean_seed1.pt": "887c8f745625ef520601f802b9a8b9a338494a0fe34e9b96f7852b4ab7452932",
+    "checkpoints_paired/mean_seed2.pt": "cfc461e45e9508b90b43fd653478e8b74318e62490eefb67197a01517d36fcef",
+    "checkpoints_paired/mean_seed3.pt": "deefc83da3ad03248a0059b82a0578dee0cd72ff631c13d91796937dedb6ab49",
+    "checkpoints_paired/mean_seed4.pt": "d7903484072b043ebcdcd401dfcc26e2ec75aade08ef026b26465c05cf05e87c",
+    "checkpoints_paired/pointer_sum_seed0.pt": "e5c72491e456bc103fe3861f70805b8a517280e0017c824fa96d9e5cda77eca1",
+    "checkpoints_paired/pointer_sum_seed1.pt": "008c0eb0e0d3c73db5cabb7dce42192de79fc017a0657bf0ae92328c2df4c3e3",
+    "checkpoints_paired/pointer_sum_seed2.pt": "3a110653ec17cff071460d9cdc3da9db68e41748e57d35a10bf4d7ec66f01435",
+    "checkpoints_paired/pointer_sum_seed3.pt": "ad3226143f3fd17b1abc14bc0b996af1c72e1cc6aca436fb6273cb7ae1ffcb51",
+    "checkpoints_paired/pointer_sum_seed4.pt": "deabc65ce3cc7cacaa6e34be6396a1f2ddcf007634b96927499dcc7d082ccfb1",
+    "checkpoints_paired/sum_seed0.pt": "661254714d9f641b074124e1e2562e6abbf6560bc3d8d46eb64a21f3b5701399",
+    "checkpoints_paired/sum_seed1.pt": "303bcbd090035e3bec0412d8223cd456fddfeca4afb845d12d2b9d6d441784e3",
+    "checkpoints_paired/sum_seed2.pt": "d4b9923d7911b60122d0d21ac27e7c4b8f41072f04fbe8b1727404b912af5285",
+    "checkpoints_paired/sum_seed3.pt": "06210f34788694277282c29c529261c0d0a6851864de4d7875b83fab8323ddc8",
+    "checkpoints_paired/sum_seed4.pt": "d43ad50f0b76a6106311ada69137694994ef4a120d3f02a4771471c02a335f15",
+    "checkpoints_paired/uav_sum_seed0.pt": "710ec751da07bc1baac1bee7293d283661d5d4d4e06c6965ad323d525ba3d01c",
+    "checkpoints_paired/uav_sum_seed1.pt": "3c564ef96322795e9ca416c24154eb9b8901fda9dc5f9b6fd0bded088e1511c0",
+    "checkpoints_paired/uav_sum_seed2.pt": "4db544e0c35379b4f50a0b85539d647dc6387d45ff74cf05687cd743a5be156b",
+    "checkpoints_paired/uav_sum_seed3.pt": "11379b87494ac86d4143db9e491876817ab26227826f290db391cae515c4f4dc",
+    "checkpoints_paired/uav_sum_seed4.pt": "ea3fced35510a4b674eb90a2fb75e81d7ec3f48d72ac69933ab4825921b01c64",
+    "checkpoints_refit/GAT-DRL_seed0.pt": "0c29b6fe74dea45017244edf8bb4536addc7bdd06aadc254647a99ef60cd47e4",
+    "checkpoints_refit/GAT-DRL_seed1.pt": "2b1417052709d1d8106b17b7655440de4dee8f476d359772965206beb2d1bfd8",
+    "checkpoints_refit/GAT-DRL_seed2.pt": "53583e4cae01997a2f0697d49e73988ebed41a776c6dd8ebb376c306c53761c0",
+    "checkpoints_refit/GAT-DRL_seed3.pt": "e15318e858e417f4f9283f2d5c29f115f07380a9c89ece13f53b7bc2d48269f3",
+    "checkpoints_refit/GAT-DRL_seed4.pt": "a0797fe67ed223e3ba60fca9925de98783c44858a829065ec64f6a33398a86db",
+    "checkpoints_refit/Seq2Seq-RL_seed0.pt": "420498fd53da83cfea41aa5dba6d001e7f204d054e6d1280bc1cc8987a7db0e3",
+    "checkpoints_refit/Seq2Seq-RL_seed1.pt": "15737610387f0b499f22eb584701bd1e5039d0a97cc627ffefea8e02aa476b8a",
+    "checkpoints_refit/Seq2Seq-RL_seed2.pt": "66aba1dc49469bde2a7fd81688f0478b3249fb6ffdcc6920ed84b9cac85ab5fb",
+    "checkpoints_refit/Seq2Seq-RL_seed3.pt": "938725858a9fc78e46195513b330681321e7dd524fb0d5d158325ee533097752",
+    "checkpoints_refit/Seq2Seq-RL_seed4.pt": "28d6397a64e1f587d2417e63430c95458a43044c15d8fb90ca70ccf04b03326b",
+    "checkpoints_v3/AeroGraph_seed0.pt": "2900ecfe8568010d1f08282c4ef59706e9b702d683c87ade83f43b7cc3a62146",
+    "checkpoints_v3/AeroGraph_seed1.pt": "a6b8ff5dd25c9a9d3d3095b5119eb70b38bf613e3ce003ff041390ac08f3b043",
+    "checkpoints_v3/AeroGraph_seed2.pt": "b431a2cff7f6dc92d4058d608ce5f50bd9d3a7628221f7534b20e97e7b046066",
+    "checkpoints_v3/AeroGraph_seed3.pt": "c7fbbd78da56f8f13faa270aae4973f9b3175d25268c747314d5288443dccbda",
+    "checkpoints_v3/AeroGraph_seed4.pt": "66517f3e7485246510ec05f7d95dcef908a2178d50ff7241f44bd5395aae1fab",
+    "checkpoints_v3/GAT-DRL_seed0.pt": "cd1edaaba633b34590a2294aa46af4ebe777247f3f1f087e8ea4e2bc5afd2f9f",
+    "checkpoints_v3/GAT-DRL_seed1.pt": "819c0909b0a477883aabda09b72dc90d3e8371f9f34ea3f2ef2f3e814ff28e04",
+    "checkpoints_v3/GAT-DRL_seed2.pt": "3363a17fc128c8e7dd2f0b199919b0fa55c48be8695b0d8f479040f76e0cf5ca",
+    "checkpoints_v3/GAT-DRL_seed3.pt": "66339940f6a6b436d11bef6a28f18acfc4d55bb041b825b63f76a0e77b72f2b6",
+    "checkpoints_v3/GAT-DRL_seed4.pt": "106b52967905431c769b2fc6e83ba3481883cef69d70c828a5e4b380cd927bc1",
+    "checkpoints_v3/Seq2Seq-RL_seed0.pt": "ceba8b05d8b5469bcb64c85b748f4f1bb9bc1ffd7ea4837380e6360494932254",
+    "checkpoints_v3/Seq2Seq-RL_seed1.pt": "87c2d545cce5f395e3a02fd9cbaa056e3df9732d50fcafbd5f9dab1f1f6ee021",
+    "checkpoints_v3/Seq2Seq-RL_seed2.pt": "742ae030ef1b220fc9dfc9a37e9f9fe3abbbc546e3bd6b3b13912c103fe530bf",
+    "checkpoints_v3/Seq2Seq-RL_seed3.pt": "8a4073de33132a7d01e86be36661bb61cdae1732d1de5658d92f6a4f6480a6d7",
+    "checkpoints_v3/Seq2Seq-RL_seed4.pt": "922b796e0d5b3f0ab6c5174092adff3802d8dcf0c0e0cc7e938bdcc2ee6bc7dc",
+    "summary.json": "9fc68dbc84149a8f58308323e7d369fbf3e59d877967e2fd7f7edbedd82909d4",
+    "train_v4_log.json": "8da8ebc7128a45b3eb1b913508edd304dec58affa7fda36265323db1ce8ceed4",
+    "wasa_ablation.json": "2a62a5bc6bf51f03ae554950b4e667b74b366e39a2c3c284b21d526bb2641715",
+    "wasa_classical.json": "558f167372957573f68de25d55544ed33cc377f9967fffe9dc29d40fe48d0bd6",
+    "wasa_concentration.json": "7f8163926de15e56ca6d913b66132e5315976fe6c4b0d513a2978cb789f63ce5",
+    "wasa_concentration_disjoint.json": "98f47eb4fc858bb0a8a342c1d030d4eaffed79eb25f2fc155f9a9ffe6439c56c",
+    "wasa_context_ablation.json": "54b51225cf324c1f52731f4b937639c5a851526f07b9983432eac2811ab3bc61",
+    "wasa_count_control.json": "3606d9b65e7f255036745abc8327a413da419c0f84f687f2dfc1406783e1735e",
+    "wasa_disjoint.json": "3f1712dc940b48909357a16302eb7da3b1ae9b4a56a7288ce6766e8a6e195fe7",
+    "wasa_exact_gaps.json": "516b2c9f1cb19d4bae9cd6175f1644b5b82c612aa2a72b29e0740efee5951bc6",
+    "wasa_fleet_control.json": "c3fb4c8f16f9a55c7e1f625587d58c49f2985879666a8279faa945fe7d6c39ac",
+    "wasa_grid_transfer.json": "1b739ecaff11fdb9f7baa0cd4827721291ff17d0aa83aee48eaf53408663c593",
+    "wasa_heldout.json": "23f59e36a0bcd2d8b3049f0468a02485c6ed0a9103d8557c7804268072f41343",
+    "wasa_insertion.json": "23df487b33d0a938b9656ca640649eac6d6878df78c31cb1deee891efeddd3f4",
+    "wasa_lifetime_control.json": "4f56082e919757b66d6bcf9bf4f5443e691e532f2b0f8055b24824f220d8df16",
+    "wasa_merge_control.json": "ce7e3d764aed7400a59137e8da120c924ba29a9e1c3c7a0f67fe4294157335ae",
+    "wasa_message_probe.json": "3496a9b0905e55b3b8cdc9262fd50ec71b586d27004b112d75dd4983d9aa9021",
+    "wasa_pointer_ablation.json": "188681f1dd1f1d1d6fe4f7802f1f7dd63061e03a1cb0e64b06cc3f0c4ce1bac9",
+    "wasa_population.json": "cf6217aa9a4dea9a71fbd9f120b01dfd950cb252ee4148e6f3c670982b3e836d",
+    "wasa_population_disjoint.json": "c9d025d436af4655fdbeceed1267060b174ad5b3f80fcb0dbfe51543753c6483",
+    "wasa_refit_training.json": "c2a942b6cc19746f39d6958d23379ee685697af83227160ef77912e0e1d56ea8",
+    "wasa_replication.json": "5ddfe6ab06ec26c9acdcc416f5d18010e61760e85b99602ecfa91e98a125f46e",
+    "wasa_search_control.json": "e7642350747259d7ce1ae4053ec356347c7f69adb38fd4817a4fa9c10aac7bb6",
+    "wasa_shifts.json": "882e1a7a39fddbcfd44ca2c8ba5fc64f4e73f6b8e0c0d81af5362dde890e034a",
+    "wasa_splits.json": "a15e11eab7f7b3420f82d61211bc7497f555bc1d798fdb853b643017f363b909",
+    "wasa_survival_grid.json": "8c21d8c31fdf6be8283d2f2886e08a76029012e653599115d4ec69c29f005f9d",
+    "wasa_uav_ablation.json": "b09d233f45a7e40a229707cbebb5c0273334f555b1058aba6d618fbf8758a970",
+    "wasa_urban_geometry.json": "904a35b9c86b6b998c5b340c4ac5ed15c19c75438f0f59586e3b6af40e938df7",
+    "wasa_urban_validation.json": "a00c03e92b435eedd1e00d20d22b746a2e42cb7a82a7b5e66b3bad9ce07ee4e7",
+    "wasa_v4_part1.json": "85a767a684785e70aa49ec535ed4ec5fd3bf7bef4dbf25b41cd1cb3979eb2a7b",
+    "wasa_v4_part2.json": "e9820dce424fb2a6c1d9902333ba27cea791deb9bb3dd761173db6f76471515e",
+    "wasa_v4_results.json": "2e33da0e54a150245556eda3cfc7430f4e65c41099cb7c8d2935fc9206eb0f3f",
+    "wasa_v5_claim_audit.json": "7f207e486f9a8f7c3de0875aae0a1257debb1bac265a32672cc28f734da50a7a",
+    "wasa_v5_results.json": "8e9de9a737374e599db2232647f7dcf430ef0e0a594429d580dcca03231ca179",
+    "wasa_v5_table_audit.json": "b319e1cbd147b57a60a85aecae7cacb206e7016c1bec5259f2b202504f331b24",
+    "wasa_validation.json": "4fef676d9202460afbc83026da14982b218c1bae4c75c96a03d56ec2136aa78e"
+  },
+  "sources": {
+    "classical": "wasa_classical.scaling + wasa_classical.lifetime + wasa_fleet_control + joint urban rescoring",
+    "control": "wasa_search_control.scenes + wasa_statistics.tests.control + wasa_insertion",
+    "exact_gaps": "wasa_exact_gaps.by_layout_then_seed + wasa_statistics.tests.exact_gaps and exact_bounds",
+    "figures": "wasa_figure_data.fig1 through fig5",
+    "first_replication": "wasa_heldout.summary + wasa_statistics.tests.heldout",
+    "fleet": "wasa_statistics.fleet + wasa_fleet_control + wasa_grid_transfer.fleet",
+    "fluctuations": "wasa_concentration_disjoint.summary + wasa_concentration_disjoint.variance_500_minus_50",
+    "independent_layouts": "wasa_disjoint.summary + wasa_statistics.tests.disjoint",
+    "insertion": "wasa_insertion.summary + wasa_statistics.tests.insertion",
+    "lifetime": "wasa_statistics.lifetime + wasa_lifetime_control.summary + wasa_survival_grid.summary",
+    "merge": "wasa_merge_control + wasa_statistics.tests.merge_control",
+    "normalization": "wasa_statistics.pooling + wasa_statistics.tests.factorial",
+    "population": "wasa_population_disjoint.summary + wasa_population_disjoint.tests + wasa_population_disjoint.maximum_target_change",
+    "probes": "wasa_message_probe.summary",
+    "refits": "wasa_refit_training",
+    "robustness": "wasa_statistics.scaling.clustered + wasa_shifts.summary + wasa_search_control.scenes + wasa_statistics.search_controls + wasa_grid_transfer.summary",
+    "scaling": "wasa_statistics.scaling.uniform + wasa_search_control.scenes + wasa_statistics.search_controls",
+    "sensitivity": "wasa_shifts.summary + wasa_grid_transfer.summary",
+    "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
+    "urban": "wasa_urban_validation + wasa_urban_geometry + wasa_statistics.tests.urban + wasa_grid_transfer"
+  }
+}

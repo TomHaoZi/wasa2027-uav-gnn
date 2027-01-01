@@ -1,6 +1,7 @@
 """Generate all 6 AgentFigureGallery-compliant IEEEtran vector figures for ICCCN 2027 (AeroGraph)."""
 from __future__ import annotations
 
+from pathlib import Path
 import json
 import os
 import numpy as np
@@ -11,10 +12,10 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle, FancyArrowPatch
 from matplotlib.lines import Line2D
 
-RESULTS_JSON = "/workspace/icccn2027-uav-gnn/results/summary.json"
-FIG_DIR = "/workspace/icccn2027-uav-gnn/figures"
-PAPER_FIG_DIR = "/workspace/icccn2027-uav-gnn/paper/figures"
-CHECK_DIR = "/workspace/icccn2027-uav-gnn/check_afg"
+RESULTS_JSON = str(Path(__file__).resolve().parent / "results/summary.json")
+FIG_DIR = str(Path(__file__).resolve().parent / "figures")
+PAPER_FIG_DIR = str(Path(__file__).resolve().parent / "archive/figures")
+CHECK_DIR = str(Path(__file__).resolve().parent / "check_afg")
 for _d in (FIG_DIR, PAPER_FIG_DIR, CHECK_DIR):
     os.makedirs(_d, exist_ok=True)
 

@@ -16,17 +16,20 @@ import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+from functools import partial
 
 import numpy as np
 import torch
 
 from baselines import polish_two_opt, run_baseline
 from env import EnvConfig, Instance, UAVWSNEnv, make_instance, make_test_suite, rotary_wing_power
-from jpr import physics_guided_prune_swap, run_jpr_pipeline
+from jpr import run_jpr_pipeline as _pipeline
 from model import AeroGraphPolicy, FixedMLPDQN, GATDRLPolicy, Seq2SeqPointerPolicy, collate_instances
 from run_wasa_v4_part1 import _agg_seeds, _load_model, _summarize_metrics, paired_wilcoxon
 
-ROOT = Path("/workspace/wasa2027-uav-gnn")
+# Restore the algorithm used for the archived v4 results.
+run_jpr_pipeline = partial(_pipeline, legacy_v4=True)
+ROOT = Path(__file__).resolve().parent
 CKPT_DIR = ROOT / "results" / "checkpoints_v3"
 PART1_PATH = ROOT / "results" / "wasa_v4_part1.json"
 PART2_PATH = ROOT / "results" / "wasa_v4_part2.json"
@@ -120,7 +123,7 @@ def evaluate_with_wind(env: UAVWSNEnv, inst: Instance, order: list[int], wind_ve
 # =============================================================================
 
 def _sim_lifetime_one(method: str, base_inst: Instance, cfg: EnvConfig, env: UAVWSNEnv,
-                      model, device: torch.device, n_rounds: int = 40, topo_idx: int = 0) -> dict:
+                      model, device: torch.device, n_rounds: int = 40, topo_idx: int = 0, *, planner=None) -> dict:
     n = len(base_inst.pos)
     energy = base_inst.res_energy.copy() * cfg.node_energy  # E_0 = 50 J
     alive = np.ones(n, dtype=bool)
@@ -146,7 +149,9 @@ def _sim_lifetime_one(method: str, base_inst: Instance, cfg: EnvConfig, env: UAV
             energy=energy.copy(),
             depot=base_inst.depot,
         )
-        if method == "Greedy+2opt":
+        if planner is not None:
+            order = planner(cur_inst, r)
+        elif method == "Greedy+2opt":
             order = run_baseline("greedy_tsp", cur_inst, env, seed=topo_idx * 100 + r)["order"]
         elif method == "K-means-Repair+2opt":
             order = run_baseline("kmeans_repair_tsp", cur_inst, env, seed=topo_idx * 100 + r)["order"]
@@ -173,6 +178,8 @@ def _sim_lifetime_one(method: str, base_inst: Instance, cfg: EnvConfig, env: UAV
                         low_bat_ch += 1
 
         per_node_e, m_r = compute_per_node_energy(env, cur_inst, order)
+        if m_r["collection_ratio"] != 1 or not np.isclose(per_node_e.sum(), m_r["raw_wsn_energy_J"]):
+            raise AssertionError("incomplete collection or inconsistent node energy")
         if r <= 20:
             max_drains.append(float(m_r["max_drain_ratio"]))
 

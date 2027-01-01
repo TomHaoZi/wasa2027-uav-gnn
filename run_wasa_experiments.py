@@ -28,7 +28,7 @@ from model import AeroGraphPolicy, Seq2SeqPointerPolicy, build_dynamic_features,
 from run_experiments import paired_stats
 
 SEEDS = [0, 1, 2]
-ROOT = Path("/workspace/wasa2027-uav-gnn")
+ROOT = Path(__file__).resolve().parent
 CKPT_DIR = ROOT / "results" / "checkpoints_v3"
 OUT_PATH = ROOT / "results" / "wasa_extra.json"
 

@@ -3,7 +3,7 @@
 Physical model:
   - N ground sensor nodes deployed in an L x L square area (uniform or Gaussian-mixture clustered).
   - Each sensor has heterogeneous traffic demand B_i ~ U[1.0, 3.0] Mbits and normalized
-    residual battery E_i^res ~ U[0.4, 1.0] (out of E_0 = 5.0 J full capacity).
+    residual battery E_i^res ~ U[0.4, 1.0] (out of E_0 = 100 J by default, 50 J in lifetime trials).
   - A fraction fail_ratio of nodes may be inactive (failed), either pre-mission or mid-mission.
   - Selected cluster heads (CHs) collect data from alive cluster members within g2g_range
     over ground-to-ground (G2G) links, then upload aggregated data to a hovering UAV over

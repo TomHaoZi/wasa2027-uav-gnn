@@ -1,96 +1,155 @@
-# AeroGraph (WASA 2027)
+# AeroGraph
 
-**AeroGraph: Scale-Invariant Air-Ground Heterogeneous Graph Policies with Joint Test-Time Refinement for UAV-Assisted WSNs**
+**AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks**
 
-Official experimental code, 5-seed trained checkpoints, verified JSON results, publication-grade plotting scripts, and 12-page Springer LNCS LaTeX source for our WASA 2027 submission.
+Hao Zhong and Bo Xiao, Software Engineering Institute, East China Normal University. Research manuscript prepared in Springer LNCS format for WASA 2027.
 
-## Highlights
+[Read the paper](paper/main.pdf) · [Overleaf project](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip) · [Audit notes](docs/audit.md) · [Experiment protocol](docs/protocol.md) · [Refitting study](docs/refits.md) · [All paired tests](docs/paired_results.md) · [Split sensitivity](docs/split_sensitivity.md) · [Reference records](docs/references.md) · [First-message proof](docs/message_bound.md) · [Refinement rules](docs/refinement.md)
 
-- **Compact Air-Ground Heterogeneous GNN (`56.6K` params, `234.3 KB`)**: Uses normalized distance-weighted G2G mean aggregation, dynamic 3-D A2G edges, and 16-D scale-/battery-aware features to maintain $O(1)$ bounded messages and a density-invariant limit under uniform spatial scaling.
-- **Physics-Guided Joint CH-Set & Tour Test-Time Refinement (`S_K+JPR`)**: Combines (1) stratified-temperature parallel rollouts ($\tau \in \{0.5, 0.75, 1.0\}$), (2) coverage-preserving redundant-CH pruning and battery-aware local CH swaps under exact rotary-wing + WSN physics ($P_{\mathrm{hover}} = 168.49\text{ W}$, $P_{\mathrm{fly}} = 138.55\text{ W}$), and (3) exact 2-opt tour polish.
-- **Verified 5-Seed Performance (50 held-out instances per scale)**:
+> **Interim manuscript.** This revision contains the completed primary studies and their 454 paired contrasts. Training has finished for all 15 policies in the additional initialization study. Their 2,250 deployment evaluations are in progress. No partial study outcomes enter the manuscript or the paired report.
 
-| Method | $N=30$ | $N=50$ | $N=100$ | $N=200$ | $N=300$ | $N=500$ | $N=500$ CPU |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Offline-ILS (Ref.) | 40.55 | 48.48 | --- | --- | --- | --- | --- |
-| Greedy+2opt | 49.93 | 64.11 | 95.25 | 156.04 | 212.28 | 318.79 | 18.3 ms |
-| K-means-Rep+2opt | 46.88 | 57.32 | 77.49 | 113.30 | 141.10 | 187.32 | 41.1 ms |
-| Seq2Seq-RL ($K=1$) | 46.50 | 55.92 | 76.44 | 112.95 | 144.78 | 202.97 | 472.1 ms |
-| GAT-DRL ($K=1$) | 45.23 | 54.52 | 74.43 | 110.64 | 142.85 | 203.99 | 586.8 ms |
-| AeroGraph ($K=1$) | 45.24 | 54.38 | 74.54 | 108.39 | 139.03 | 195.33 | 501.8 ms |
-| Seq2Seq-S16+JPR | 42.61 | 50.91 | 69.22 | 102.44 | 131.42 | 183.48 | 12.74 s |
-| GAT-DRL-S16+JPR | 42.37 | 50.63 | 68.93 | 103.41 | 133.63 | 189.68 | 19.69 s |
-| **AeroGraph-S16+JPR** | **42.33** | **50.52** | **68.87** | **101.95** | **131.39** | **183.31** | **1.83 s** |
+AeroGraph constructs a covering tour for a UAV collecting sensor readings. A common refinement routine can then delete, merge or replace cluster heads and reorder visits. The repository includes the trained policies, simulated observations, statistical analysis, plots and the manuscript. All flight results are simulations.
 
-- At $N=500$, **AeroGraph-S16+JPR** beats K-means-Repair+2opt on 44/50 instances ($p = 5.2 \times 10^{-8}$) and equal-budget GAT-DRL-S16+JPR on 48/50 instances ($p = 1.4 \times 10^{-9}$, **10.7x faster**), while matching Seq2Seq-S16+JPR ($p = 0.89$) at **7.0x lower CPU latency**.
-- Over 40-round $N=100$ lifetime missions, **AeroGraph+JPR** achieves $\text{FND}=4.53$ and $\text{TND-25\%}=16.61$ (**+29.3%** vs. K-means, $p = 9.5 \times 10^{-5}$).
-- Across all six zero-retrain sensitivity regimes ($w_{\mathrm{wsn}} \in \{25,50,100,200\}$, $R_{\mathrm{g2g}} \in \{180,260\}\text{ m}$), **AeroGraph-S16+JPR** automatically adapts CH count ($20.5 \to 31.4$) to outperform K-means by **8.2%--17.5%**.
+## What the comparisons show
 
-## Repository Structure
+- At 100 sensors with 16 proposals and the same refinement, AeroGraph costs 4.82% less than fixed-count K-means on uniform layouts and 8.92% more on Gaussian hotspots. Varying the number of clusters removes the clear uniform advantage. The [fresh-layout study](docs/heldout.md) repeats this pattern in both additional cohorts. In the cohort outside the training seed range the gap to the varied-count baseline rises from +0.28 kJ-eq on uniform layouts to +4.32 kJ-eq on hotspots.
+- On 15-sensor hotspots, 247 of 250 winning AeroGraph proposals have fewer heads than any globally optimal tour. The [exact comparison](docs/exact_gaps.md) bounds what JPR can achieve when it cannot add a stop.
+- At 500 sensors the learned policy costs 14.94% more than the varied-count reference on the scaling suite. On a separate set of 50 new layouts, allowing both planners to add stops closes 93.96% of their mean cost gap. The remaining 1.50 kJ-equivalent difference favors the grid. [The insertion analysis](docs/insertion.md) specifies which moves are allowed and how each is checked.
+- In the [pooling experiment](results/wasa_statistics.json), replacing just the final mean by a sum raises greedy cost by 77.76% at 200 sensors. The smaller effects of summing in the sensor or UAV encoder have different signs. The policies were retrained for all eight combinations.
+
+All percentage comparisons above use unrounded means. A lower score represents a smaller combined aircraft and battery-weighted radio cost. It need not imply a shorter mission or a longer sensor lifetime.
+
+## Rebuild the paper
+
+The tested environment uses Linux x86-64, Python 3.12, CPU PyTorch, TeX Live, Latin Modern and Poppler. The repository supplies `llncs.cls` and `splncs04.bst`. On Debian or Ubuntu the system packages include `texlive-latex-base`, `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`, `lmodern` and `poppler-utils`.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+python -m pip install -r requirements.txt
+python reproduce.py --render
+```
+
+The last command runs the tests, checks the supplied observations and derived values, redraws all five vector figures, builds a source ZIP, extracts it to a fresh temporary directory and compiles that exact project. The build runs pdfLaTeX, BibTeX and two more pdfLaTeX passes. It checks the final log and bibliography, page count, figure bounds, font embedding and absence of raster images. Page and figure PNGs go to `build/proofs/` and final TeX logs to `build/tex/`. Omit `--render` to skip the PNGs. Scripts resolve repository paths from their own location.
+
+The deliverables are [paper/main.pdf](paper/main.pdf) and [paper/WASA2027_AeroGraph_LNCS_Overleaf.zip](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip). Only the following files belong to the Overleaf source project. They appear directly at the root of the ZIP and under its `figures/` subdirectory.
 
 ```text
-.
-├── env.py                        # Rotary-wing UAV + first-order WSN physics simulator
-├── model.py                      # AeroGraph, GAT-DRL, Seq2Seq-RL, and MLP-DQN architectures
-├── jpr.py                        # Model-agnostic 3-stage S_K+JPR test-time refinement
-├── baselines.py                  # Greedy+2opt, K-means-Repair+2opt, ACO-Joint, Offline-ILS
-├── train_utils.py                # Domain-randomized REINFORCE training utilities
-├── train_v4_models.py            # 5-seed training script (AeroGraph, GAT-DRL, Seq2Seq-RL, Uni)
-├── run_wasa_v4_part1.py          # Exp 1 & 2: Uniform (N=30..500) & Clustered (N=50..200) scaling
-├── run_wasa_v4_part2.py          # Exp 3-6: Lifetime, sensitivity, robustness, ablations
-├── plot_wasa_v4_figures.py       # Publication-grade vector PDF figure generator
-├── results/
-│   ├── checkpoints_v3/           # 5-seed trained model checkpoints (.pt)
-│   ├── wasa_v4_part1.json        # Complete Exp 1 & 2 verified JSON metrics
-│   ├── wasa_v4_part2.json        # Complete Exp 3-6 verified JSON metrics
-│   ├── wasa_v4_results.json      # Merged full v4 JSON results
-│   └── summary.json              # Fixed-dim MLP-DQN / Pruned-DQN & physics metadata
-└── paper/
-    ├── main.tex                  # 12-page Springer LNCS camera-ready source
-    ├── references.bib            # BibTeX bibliography
-    ├── llncs.cls / splncs04.bst  # Springer LNCS class & style
-    ├── figures/                  # 4 vector PDF figures (fig1..fig4)
-    └── WASA2027_AeroGraph_LNCS_Overleaf.zip
+main.tex
+references.bib
+llncs.cls
+splncs04.bst
+figures/fig1_framework.pdf
+figures/fig2_scaling.pdf
+figures/fig3_tts_lifetime.pdf
+figures/fig4_ablation_sens.pdf
+figures/fig5_realistic_multiuav.pdf
 ```
 
-## Quick Start & Reproduction
+Use pdfLaTeX with `main.tex` as the root document. The TeX source contains ordinary printed values, so Overleaf needs neither Python nor any data file. The Git-tracked `paper/` directory is the source of record.
+
+## Run the experiments
+
+The default command above verifies the stored experiments. The following longer runs replace the corresponding results, measurements and generated files. Use a fresh checkout to retain the original release for comparison. A full replay can take many CPU hours.
+
+| Command | Scope |
+|---|---|
+| `python reproduce.py --evaluate --workers 4` | Evaluate the original networks, all factorial configurations, the networks with known initializations and the classical solvers, then redo the analysis and release. |
+| `python reproduce.py --retrain --workers 4` | Train all 40 factorial policies and refit the 15 networks with known initializations first, then run the evaluation and build. |
+| `python reproduce.py --refresh` | Recalculate derived JSON and update tagged values in the manuscript after an experiment has changed. |
+| `python fit_controls.py` | Regenerate initial parameters and check selected tensors and validation costs for all refitted policies. |
+| `python run_exact_gaps.py --verify` | Check Bellman inequalities and witness tours for all restricted optima and decompose the small-instance gaps. |
+| `python run_refits.py --verify` | After running `python run_refits.py --workers 4`, recheck the stored covers and replay all insertions in the training replication. |
+| `python run_population.py --disjoint --verify` | Verify the message diagnostics for the new clouds used in Fig. 4. |
+| `python run_population.py --verify` | Check the first-message errors, quadrature convergence diagnostic and independent cloud-pair identities. |
+| `python audit_urban.py --verify` | Rescore the stored urban tours and compare every available flight leg with the additive detour estimate. |
+| `python run_insertion.py --verify` | Repeat every insertion from the archived starting tours and check the best remaining change. |
+| `python inference_audit.py` | Recompute counts, effects, intervals and exact tests directly from the saved layout vectors, using NumPy alone. |
+| `python paper_data.py` | Check numerical consistency, including the raw observation summaries and all marked TeX values, without modifying files. |
+| `python -m unittest discover -s tests -v` | Check search invariants, exact optima, geometry, the estimator and statistical procedures. |
+
+The primary benchmark is defined by the supplied checkpoints. Restore missing files from the release commit to reproduce the original validation checks. `train_v4_models.py` can train replacements from the documented recipe. It records them in `results/train_v4_recovery.json`, leaving the historical log intact. Historical initializations predate the seed-before-construction fix, so a newly trained file can differ from the archived weights. The controlled factorial runs seed initialization and sampling separately using identical settings across the eight variants. The [training replication](docs/refits.md) records initial tensor digests and all nine validation scores for each architecture and seed. Source hashes in [paper_metrics.json](results/paper_metrics.json) identify the inputs used for the release. Timing is machine dependent. After any new run, check effect directions, the interpretation in prose and the final layout. The updater changes marked numbers and table rows only.
+
+### Resuming a long run
+
+A fresh experiment starts with an empty cache for that suite. Add `--resume` to the individual script to reuse complete local shards. A restart checks the source files, checkpoints, versions, worker count and thread settings against the local cache header. Keep the worker count from the interrupted run. The number of workers in the following examples matches the release run.
 
 ```bash
-# 1. Create environment
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# 2. (Optional) Retrain all 5-seed neural models on N in {30, 40, 50}
-python train_v4_models.py
-
-# 3. Reproduce full 5-seed evaluation (uses saved checkpoints in results/checkpoints_v3/)
-python run_wasa_v4_part1.py
-python run_wasa_v4_part2.py
-
-# 4. Regenerate all 4 publication-grade vector PDF figures
-python plot_wasa_v4_figures.py
-
-# 5. Compile 12-page Springer LNCS PDF
-cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python run_replication.py --workers 4 --resume
 ```
 
+| Script | Cache below `build/` | Release workers |
+|---|---|---|
+| `run_replication.py` | `replication` | 4 |
+| `run_classical.py` | `classical` | 4 |
+| `run_search_control.py` | `control` | 4 |
+| `run_count_control.py` | `count_control` | 2 |
+| `run_heldout.py` | `heldout` | 1 |
+| `run_heldout.py --cohort disjoint` | `disjoint` | 2 |
+| `run_refits.py` | `refits` | 4 |
+| `run_insertion.py` | `insertion` | 2 |
+| `run_survival_grid.py` | `survival_grid` | 3 |
+| `run_shifts.py` | `shifts` | 3 |
+| `run_grid_transfer.py` | `grid_transfer` | 2 |
 
-## v5 "Bulletproof WASA 2027" Upgrade (Zero-Retrain, 5 Seeds, 100% Real)
+### Intermediate evaluation checkpoints
 
-Re-using the exact 5-seed checkpoints in `results/checkpoints_v3/` (no retraining), `run_wasa_v5.py` saves all 195 parallel evaluation jobs to `results/wasa_v5_results.json`:
+While the additional evaluation runs, [the partial observations](results/wasa_refits_partial.json) contain only complete layout blocks. Each block has three case types, three architectures and five seeds. It includes the raw orders, JPR orders and insertion traces at 500 sensors. The sample size is recorded in the file. The final analyses do not read these snapshots.
 
-1. **Upgraded 3-Operator JPR (`jpr.py`: Prune + 2-to-1 CH Merge + Battery-Swap + 2-opt)**:
-   - **Uniform $N=500$ (50 inst., 5 seeds)**: `AeroGraph-S16+JPR` reaches **182.71 ± 2.45 kJ-eq** (`-2.46%` vs. K-means `187.32`, 46/50 wins, $p = 1.38\times 10^{-8}$; `-3.30%` vs. equal-budget `GAT-DRL-S16+JPR` `188.93`, $p = 9.35\times 10^{-10}$, **9.9× faster**; matches `Seq2Seq-S16+JPR` `182.59` at **6.1× lower latency**).
-   - **Clustered Hotspots ($N\in\{50,100,200\}$, 50 inst., 5 seeds)**: Beats K-means at $N=50$ (**36.25** vs. `36.31`), narrows gaps at $N=100$ (`50.44`) and $N=200$ (`76.36`), and outperforms both `GAT-DRL-S16+JPR` ($p=2.1\times 10^{-3}$) and `Seq2Seq-S16+JPR` ($p=4.4\times 10^{-4}$) at $N=200$.
-   - **Operator-Wise Ablation ($N=100$, 50 inst., 5 seeds)**: Monotonic descent at every stage — Uniform: `74.54 → 73.88 (+2opt) → 73.04 (+Prune) → 72.30 (+Merge) → 70.90 (+Swap) → 68.72 (S16+JPR)`; Clustered: `55.85 → 55.38 → 55.10 → 54.21 → 53.08 → 50.48`.
-2. **Realistic Extension A — Urban Probabilistic LoS/NLoS A2G (Al-Hourani et al., IEEE WCL 2014) + 3 Cylindrical NFZs ($r=90\text{ m}$, $N=100$, 50 inst., 5 seeds)**:
-   - `realistic_env.py`: `AeroGraph-S16+JPR` achieves **65.93 ± 0.22 kJ-eq** (21.8 m avg. NFZ detour vs. 34.2 m for K-means), beating K-means (`74.84`) by **-11.90%** (49/50 wins, $p = 8.28\times 10^{-10}$) and `Seq2Seq-S16+JPR` ($p = 1.94\times 10^{-4}$, 2.3× faster) while matching `GAT-DRL-S16+JPR` (`65.97`) at 1.9× lower latency.
-3. **Realistic Extension B — Cooperative Multi-UAV ($M\in\{2,3,4\}$ on $N=200,300$, 30 inst., 5 seeds)**:
-   - Balanced angular demand partitioning + parallel `S8+JPR` cuts mission makespan $T_{\max}$ by **7.0%–7.8%** vs. K-means across all 6 regimes (all $p \le 2.24\times 10^{-6}$) in **30.4–128.5 ms** parallel latency, while beating K-means on both energy (`112.34` vs. `114.97 kJ-eq`, $p=0.029$) and makespan at $N=200, M=2$.
+Use `python checkpoint_refits.py` to validate the snapshot. The running experiment can export an extended snapshot with `python checkpoint_refits.py --save`. Once `wasa_refits.json` is complete, `python checkpoint_refits.py --compare results/wasa_refits_partial.json` also checks every early record against the final data. The exporter checks the earlier prefix and rejects deletions or changes.
 
-### Reproduce v5 Suite & Figures
-```bash
-python3 run_wasa_v5.py            # generates results/wasa_v5_results.json
-python3 plot_wasa_v5_figures.py   # generates paper/figures/fig1..fig5.pdf
-cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
-```
+The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells and exact test definitions. The default rebuild uses the tracked files and does not need a local cache.
+
+## Evidence map
+
+| Entry point | Measured output in `results/` |
+|---|---|
+| `audit_checkpoints.py` | `wasa_validation.json` reports validation costs by seed, model and layout and compares the primary weights with the saved training logs. |
+| `audit_splits.py` and `split_sensitivity.py` | `wasa_splits.json` records input overlaps across sizes and the geometry checks. `wasa_split_sensitivity.json` maps every contrast to its input streams and reports the paired analysis after removing shared seeds. |
+| `fit_controls.py` and `run_refits.py` | `wasa_refit_training.json` has tensor digests, validation scores and selection steps. Once the additional evaluation finishes, `wasa_refits.json` will contain the winning orders, final scores and insertion histories on the independent cohorts. The weights live under `checkpoints_refit/` and `checkpoints_paired/`. |
+| `audit_v5_tables.py` and `audit_v5_claims.py` | `wasa_v5_table_audit.json` and `wasa_v5_claim_audit.json` map the original tables, text and figure annotations to the historical measurements. These two audit commands use the original Git revision. |
+| `run_replication.py` | `wasa_replication.json` contains single-start and full-search observations, timing, nested edits, survival traces and fleet outcomes. |
+| `run_classical.py` and `classical_analysis.py` | `wasa_classical.json` retains five runs of each classical scaling reference per layout, all selected orders and the raw K-means depletion traces. The analysis checks coverage, scores and first-restart identity. |
+| `run_search_control.py` and `exact_small.py` | `wasa_search_control.json` contains matched starts, costs before and after refinement and optimal tours for small instances. |
+| `run_exact_gaps.py` | `wasa_exact_gaps.json` records the [exact decomposition](docs/exact_gaps.md) into order, placement and count losses, with restricted optimal tours. |
+| `run_paired_ablation.py` with `--pooling` set to `mean`, `sum`, `uav` or `pointer` | `wasa_ablation.json`, `wasa_context_ablation.json`, `wasa_uav_ablation.json`, `wasa_pointer_ablation.json` and `checkpoints_paired/` cover all eight combinations of local, aircraft and pointer aggregation. |
+| `run_concentration.py` with and without `--disjoint` | `wasa_concentration_disjoint.json` and `wasa_concentration.json` record first-message variation across independent deployments at a fixed center and corner. |
+| `run_population.py` with and without `--disjoint` | `wasa_population_disjoint.json` and `wasa_population.json` contain the direct error against the population target, tensor quadrature at two resolutions and the underlying first-message observations. |
+| `run_message_probe.py` | `wasa_message_probe.json` records first-layer norms and the effect of changing the final pointer pool at fixed weights. |
+| `run_count_control.py` and `count_analysis.py` | `wasa_count_control.json` stores candidate scores, winning and refined tours for a variable cluster count. The analysis verifies both tours and separates flight and radio effects. |
+| `run_heldout.py` with and without `--cohort disjoint` | `wasa_disjoint.json` and `wasa_heldout.json` repeat the fixed and varied count comparisons on two cohorts of 100 fresh layouts. The [analysis plan](docs/heldout.md) defines the six contrasts for each cohort. |
+| `run_insertion.py` and `insertion.py` | `wasa_insertion.json` contains the [separate insertion diagnostic](docs/insertion.md) on new 500-sensor layouts, including starting tours, edit trails and terminal scores. |
+| `run_lifetime_control.py` | `wasa_lifetime_control.json` contains matched-budget survival traces and a scoring ablation. |
+| `run_survival_grid.py` | `wasa_survival_grid.json` preserves every round’s head order under a 16-start budget. Verification reconstructs the depletion process from the initial cells. |
+| `run_shifts.py` | `wasa_shifts.json` covers weights, ranges, failures, common-prefix replanning, wind and burst traffic. |
+| `run_merge_control.py` | `wasa_merge_control.json` reallocates the merge allowance to swaps at the same total cap and records actual edit evaluations. |
+| `run_grid_transfer.py` | `wasa_grid_transfer.json` evaluates the four-count reference on six parameter settings, three stress scenarios, urban routes and all fleet configurations. |
+| `run_fleet_control.py` | `wasa_fleet_control.json` provides per-sector evidence for eight-start K-means and checks the one-start reference. |
+| `run_urban_validation.py`, `disk_routes.py` and `audit_urban.py` | `wasa_urban_validation.json` records orders and scores with additive and joint obstacle handling. `wasa_urban_geometry.json` checks the selected orders, available legs and triangle inequalities. |
+| `paired_stats.py`, `analyze_replication.py`, `archive_audit.py`, `paired_report.py`, `paper_data.py` | `wasa_statistics.json`, `wasa_archive_checks.json` and `paper_metrics.json` contain paired tests, intervals, cross-checks, protocol values and TeX output. |
+| `figure_data.py` and `plot_wasa_v5_figures.py` | `wasa_figure_data.json` supplies the plotted values for the five publication figures. |
+| `build_paper.py` | `wasa_release.json` records the toolchain, final diagnostics and SHA-256 digests of the PDF, ZIP and each source inside the ZIP. |
+
+The historical v4 and v5 summaries and all earlier checkpoints remain available. The current paper draws on the new replay and controls. For a historical rerun use a separate checkout. Direct calls to `run_wasa_v4_part1.py`, `run_wasa_v4_part2.py` or `run_wasa_v5.py` write to their original JSON paths. The new reproduction workflow reads those files without regenerating them. Legacy scripts write older publication plots under `archive/` to avoid overwriting publication figures. No credentials or network access are needed for an offline build after installing the dependencies.
+
+## Changelog
+
+### Submission audit and controlled replay
+
+- Reconciled the older prune–swap and full JPR configurations, fixed coverage predicates and resolved repository paths relative to source files.
+- Re-evaluated the primary policies with the same full refinement across sizes. Added paired restart controls, a four-count K-means grid, a fresh test of the layout interaction, exact small-instance optima, uniform and clustered operator contrasts, an eight-configuration pooling experiment, lifetime controls, common-prefix replanning and joint disk routing.
+- Replaced unsupported policy-wide invariance and end-to-end linear-time claims with a conditional message bound, a finite-sample error bound and an explicit scoring budget. Proved the first-step rate for the actual shared neighborhood features under uniform sampling and measured both fluctuations and direct message errors at the center and a corner.
+- Tested the same cluster-count search under changed conditions and repeated missions. Isolated the effect of allowing extra stops by applying the same insertion search to both constructors on independent 500-sensor deployments.
+- Reran the classical references with five restart streams per layout, including ant colony optimization at 500 sensors. Matched the first proposal of each K-means search and retained separate historical checks against seed zero.
+- Recovered and rescored the ordered covers of three planners on the two 15-sensor suites. Separated the effects of visit order, head placement and head count using optimal tours at each restriction.
+- Added topology-level inference, two-sided exact signed-rank and sign tests, within-family and study-wide Holm adjustments, leave-one-seed-out summaries and paired bootstrap intervals.
+- Audited generator seeds across sizes and deployment conditions. Repeated the layout and message studies with seeds beyond the training range and reran paired inference after removing every affected unit.
+- Refit all three architectures from explicit initializations. Set up evaluation on the second layout cohort and on the same 500-sensor layouts before and after insertion. Kept the primary checkpoints separate.
+- Archived the urban tour orders and checked all candidate legs in every urban scene. Added provenance checks, linked bibliography records, five vector figures and a clean Overleaf round trip.
+
+### Retained archives
+
+- [v5](https://github.com/TomHaoZi/wasa2027-uav-gnn/commit/0cfb5a4c1085b76b24a97fb4398e7eb03dd294c9) introduced merge trials, urban channels and angular fleet partitioning.
+- [v4](https://github.com/TomHaoZi/wasa2027-uav-gnn/commit/588b1f3) supplied the original five-seed scaling and lifetime benchmarks.

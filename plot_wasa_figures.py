@@ -1,6 +1,7 @@
 """Generate AgentFigureGallery-compliant Figure 6 (Test-Time Scaling & Multi-Round Lifetime) for WASA 2027."""
 from __future__ import annotations
 
+from pathlib import Path
 import json
 import os
 import numpy as np
@@ -8,10 +9,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-WASA_JSON = "/workspace/wasa2027-uav-gnn/results/wasa_extra.json"
-SUM_JSON = "/workspace/wasa2027-uav-gnn/results/summary.json"
-PAPER_FIG_DIR = "/workspace/wasa2027-uav-gnn/paper/figures"
-CHECK_DIR = "/workspace/wasa2027-uav-gnn/check_wasa"
+WASA_JSON = str(Path(__file__).resolve().parent / "results/wasa_extra.json")
+SUM_JSON = str(Path(__file__).resolve().parent / "results/summary.json")
+PAPER_FIG_DIR = str(Path(__file__).resolve().parent / "archive/figures")
+CHECK_DIR = str(Path(__file__).resolve().parent / "check_wasa")
 os.makedirs(PAPER_FIG_DIR, exist_ok=True)
 os.makedirs(CHECK_DIR, exist_ok=True)
 

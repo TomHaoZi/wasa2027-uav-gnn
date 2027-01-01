@@ -1,13 +1,12 @@
 """Realistic Deployment Extensions for WASA 2027 v5 (Zero-Retrain):
   Extension A: Al-Hourani et al. (IEEE WCL 2014) Urban Probabilistic LoS/NLoS A2G Channel
-               + 3 Cylindrical No-Fly-Zone (NFZ) Obstacles with Exact Tangent-Arc Detours.
+               + 3 Cylindrical No-Fly-Zone (NFZ) Obstacles with additive single-circle detour estimates.
   Extension B: Cooperative Multi-UAV Extension (M in {2, 3, 4} UAVs) via Balanced Angular
-               Demand Partitioning + Parallel Per-UAV Planning.
+               Demand Partitioning + independent per-UAV planning.
 """
 from __future__ import annotations
 
 import math
-import time
 from dataclasses import dataclass
 import numpy as np
 
@@ -138,6 +137,10 @@ class RealisticUAVWSNEnv(UAVWSNEnv):
         self.scene = scene
 
     def _nfz_leg_length(self, p1: np.ndarray, p2: np.ndarray) -> float:
+        """Add single-disk excess lengths, a cost proxy for multiple obstacles.
+
+        This estimator does not construct or certify a collision-free path.
+        """
         base_len = float(np.linalg.norm(p2 - p1))
         if base_len <= 1e-9:
             return 0.0
@@ -202,7 +205,7 @@ class RealisticUAVWSNEnv(UAVWSNEnv):
             d3d_sq = c.height ** 2 + standoff_ch ** 2
             per_node_e[ch_arr] += ch_load * (c.e_tx_circuit + c.e_amp_a2g * d3d_sq)
 
-        # NFZ-safe flight trajectory using projected hover positions
+        # Estimate leg costs between projected hover positions
         origin = inst.depot if start_pos is None else start_pos
         hover_pos = self.scene["hover_pos"]
         euclid_len = 0.0
