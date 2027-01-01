@@ -6,7 +6,7 @@ Hao Zhong and Bo Xiao, Software Engineering Institute, East China Normal Univers
 
 [Read the paper](paper/main.pdf) · [Overleaf project](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip) · [Audit notes](docs/audit.md) · [Experiment protocol](docs/protocol.md) · [Refitting study](docs/refits.md) · [Training replay](docs/retraining.md) · [All paired tests](docs/paired_results.md) · [Split sensitivity](docs/split_sensitivity.md) · [Reference records](docs/references.md) · [First-message proof](docs/message_bound.md) · [Refinement rules](docs/refinement.md)
 
-> **Interim manuscript.** This revision contains the completed primary studies and their 478 paired contrasts. Training has finished for all 15 policies in the additional initialization study. Their 2,250 deployment evaluations are in progress. No partial study outcomes enter the manuscript or the paired report.
+> **Interim manuscript.** The [complete refit observations](results/wasa_refits.json) are available. The 2,025 observations published earlier match this file exactly. The PDF and main paired report still cover the 478 earlier contrasts while a full replay of the additional insertion decisions runs.
 
 AeroGraph constructs a covering tour for a UAV collecting sensor readings. A common refinement routine can then delete, merge or replace cluster heads and reorder visits. The repository includes the trained policies, simulated observations, statistical analysis, plots and the manuscript. All flight results are simulations.
 
@@ -64,7 +64,8 @@ The default command above verifies the stored experiments. The following longer 
 | `python fit_controls.py` | Regenerate initial parameters and check selected tensors and validation costs for all refitted policies. |
 | `python run_extensions.py --verify --exhaustive` | Verify every ordered extension and superset optimum. Score every candidate single insertion in the simulator at each step. |
 | `python run_exact_gaps.py --verify` | Check Bellman inequalities and witness tours for all restricted optima and decompose the small-instance gaps. |
-| `python run_refits.py --verify` | After running `python run_refits.py --workers 4`, recheck the stored covers and replay all insertions in the training replication. |
+| `python checkpoint_refits.py --history` | Read the nine earlier snapshots from a full local Git clone, check the exact original plan and all 2,025 distinct observations against the 2,250 completed evaluations. |
+| `python run_refits.py --verify` | Recheck stored ordered covers and repeat every insertion search in the training replication. |
 | `python run_population.py --disjoint --verify` | Verify the message diagnostics for the new clouds used in Fig. 4. |
 | `python run_population.py --verify` | Check the first-message errors, quadrature convergence diagnostic and independent cloud-pair identities. |
 | `python audit_urban.py --verify` | Rescore the stored urban tours and compare every available flight leg with the additive detour estimate. |
@@ -99,12 +100,6 @@ python run_replication.py --workers 4 --resume
 | `run_shifts.py` | `shifts` | 3 |
 | `run_grid_transfer.py` | `grid_transfer` | 2 |
 
-### Intermediate evaluation checkpoints
-
-While the additional evaluation runs, [the partial observations](results/wasa_refits_partial.json) contain only complete layout blocks. Each block has three case types, three architectures and five seeds. It includes the raw orders, JPR orders and insertion traces at 500 sensors. The sample size is recorded in the file. The final analyses do not read these snapshots.
-
-Use `python checkpoint_refits.py` to validate the snapshot. The running experiment can export an extended snapshot with `python checkpoint_refits.py --save`. Once `wasa_refits.json` is complete, `python checkpoint_refits.py --compare results/wasa_refits_partial.json` also checks every early record against the final data. The exporter checks the earlier prefix and rejects deletions or changes.
-
 The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells and exact test definitions. The default rebuild uses the tracked files and does not need a local cache.
 
 ## Evidence map
@@ -113,7 +108,7 @@ The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells
 |---|---|
 | `audit_checkpoints.py` | `wasa_validation.json` reports validation costs by seed, model and layout and compares the primary weights with the saved training logs. |
 | `audit_splits.py` and `split_sensitivity.py` | `wasa_splits.json` records input overlaps across sizes and the geometry checks. `wasa_split_sensitivity.json` maps every contrast to its input streams and reports the paired analysis after removing shared seeds. |
-| `fit_controls.py` and `run_refits.py` | `wasa_refit_training.json` has tensor digests, validation scores and selection steps. Once the additional evaluation finishes, `wasa_refits.json` will contain the winning orders, final scores and insertion histories on the independent cohorts. The weights live under `checkpoints_refit/` and `checkpoints_paired/`. |
+| `fit_controls.py` and `run_refits.py` | `wasa_refit_training.json` has tensor digests, validation scores and selection steps. `wasa_refits.json` contains the winning orders, final scores and insertion histories on the independent cohorts. The weights live under `checkpoints_refit/` and `checkpoints_paired/`. |
 | `audit_v5_tables.py` and `audit_v5_claims.py` | `wasa_v5_table_audit.json` and `wasa_v5_claim_audit.json` map the original tables, text and figure annotations to the historical measurements. These two audit commands use the original Git revision. |
 | `run_replication.py` | `wasa_replication.json` contains single-start and full-search observations, timing, nested edits, survival traces and fleet outcomes. |
 | `run_classical.py` and `classical_analysis.py` | `wasa_classical.json` retains five runs of each classical scaling reference per layout, all selected orders and the raw K-means depletion traces. The analysis checks coverage, scores and first-restart identity. |
@@ -155,7 +150,7 @@ The historical v4 and v5 summaries and all earlier checkpoints remain available.
 - Measured how much of the remaining gap after insertion comes from preserving the old head set, keeping the old order or using greedy additions. Checked the dynamic program against all permutations on five-sensor examples.
 - Added topology-level inference, two-sided exact signed-rank and sign tests, within-family and study-wide Holm adjustments, leave-one-seed-out summaries and paired bootstrap intervals.
 - Audited generator seeds across sizes and deployment conditions. Repeated the layout and message studies with seeds beyond the training range and reran paired inference after removing every affected unit.
-- Refit all three architectures from explicit initializations. Set up evaluation on the second layout cohort and on the same 500-sensor layouts before and after insertion. Kept the primary checkpoints separate.
+- Refit all three architectures from explicit initializations. Compared them on the second layout cohort and on the same 500-sensor layouts before and after insertion. Kept the primary checkpoints separate.
 - Added an isolated training replay and a read-only release check for the source ZIP, numerical input files, PDF links and exact PDF bytes.
 - Archived the urban tour orders and checked all candidate legs in every urban scene. Added provenance checks, linked bibliography records, five vector figures and a clean Overleaf round trip.
 
