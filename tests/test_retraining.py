@@ -1,5 +1,6 @@
 """The training replay must be isolated from the original weights."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -72,6 +73,46 @@ class RetrainingTests(unittest.TestCase):
         record["verified_stages"].append("refits")
         with self.assertRaisesRegex(ValueError, "stages"):
             audit.verify(record, partial=True)
+
+    def test_archived_stages_preserve_measurements_and_metadata(self):
+        record = {
+            "workers": 2,
+            "verified_stages": list(audit.STAGES),
+            "matches": {stage: {"fits": 1} for stage in audit.STAGES},
+            "complete": True,
+        }
+        first = {
+            "workers": 2,
+            "verified_stages": ["mean"],
+            "matches": {"mean": {"fits": 1}},
+            "complete": False,
+        }
+        audit.check_prefix(first, record, 1)
+        audit.check_prefix(record, record, len(audit.STAGES))
+        for difference in (
+            {"workers": 3},
+            {"complete": True},
+            {"matches": {"mean": {"fits": 2}}},
+            {"verified_stages": ["sum"]},
+        ):
+            with self.assertRaisesRegex(ValueError, "changed"):
+                audit.check_prefix({**first, **difference}, record, 1)
+        with self.assertRaises(ValueError):
+            audit.check_prefix(first, record, 0)
+
+    def test_interrupted_replay_leaves_completed_audit_intact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "record.json"
+            short = {"verified_stages": ["mean"], "complete": False}
+            full = {"verified_stages": list(audit.STAGES), "complete": True}
+            with patch.object(audit, "OUT", path):
+                audit.save_record(short)
+                self.assertEqual(json.loads(path.read_text()), short)
+                audit.save_record(full)
+                saved = path.read_bytes()
+                audit.save_record(short)
+                self.assertEqual(path.read_bytes(), saved)
+                self.assertEqual(json.loads(saved), full)
 
     def test_child_starts_in_empty_source_tree_and_cannot_skip_a_stage(self):
         visits = []

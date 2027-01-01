@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 OUT = RESULTS / "wasa_retraining.json"
 STAGES = (*POOLS, "refits")
+LAST_REPLAY = "5abb3dba910fb51cf445d0f3984c1e9d4c71b379"
 FILES = (
     "audit_checkpoints.py",
     "baselines.py",
@@ -138,6 +139,45 @@ def verify(record, *, partial=False):
     return sum(v["fits"] for v in record["matches"].values())
 
 
+def check_prefix(earlier, final, count):
+    """Compare all evidence accumulated by one published stage."""
+    if not 1 <= count <= len(STAGES):
+        raise ValueError("invalid number of published stages")
+    stages = list(STAGES[:count])
+    if earlier != {
+        **final,
+        "verified_stages": stages,
+        "matches": {key: final["matches"][key] for key in stages},
+        "complete": count == len(STAGES),
+    }:
+        raise ValueError("published training evidence or metadata changed")
+
+
+def history(final):
+    """Read the original replay commits without touching the working tree."""
+    path = OUT.relative_to(ROOT).as_posix()
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT)
+
+    commits = git("log", "--reverse", "--format=%H", LAST_REPLAY, "--", path).decode().split()
+    if len(commits) != len(STAGES) or commits[-1] != LAST_REPLAY:
+        raise ValueError("the full Git history of the training replay is required")
+    for i, commit in enumerate(commits, start=1):
+        snapshot = json.loads(git("cat-file", "blob", commit + ":" + path))
+        check_prefix(snapshot, final, i)
+        print(commit, sum(v["fits"] for v in snapshot["matches"].values()), "matched fits")
+
+
+def save_record(record):
+    """An interrupted repeat must not truncate a longer published audit."""
+    if not record["complete"] and OUT.exists():
+        previous = json.loads(OUT.read_text())
+        if len(previous["verified_stages"]) >= len(record["verified_stages"]):
+            return
+    atomic_json(OUT, record, indent=2)
+
+
 def replay(workers, *, save=False):
     if workers < 1:
         raise ValueError("expected a positive number of workers")
@@ -187,30 +227,36 @@ def replay(workers, *, save=False):
             record["verified_stages"].append(stage)
             record["complete"] = stage == STAGES[-1]
             if save:
-                atomic_json(OUT, record, indent=2)
+                save_record(record)
             print("Verified", stage, actual["fits"], "seeded fits", flush=True)
     return record
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", action="store_true", help="repeat all seeded training")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--run", action="store_true", help="repeat all seeded training")
+    modes.add_argument(
+        "--history", action="store_true", help="verify every original replay commit in Git"
+    )
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument(
         "--save", action="store_true", help="record each completed stage in results/"
     )
-    parser.add_argument(
+    modes.add_argument(
         "--partial", action="store_true", help="check a published interim record"
     )
     args = parser.parse_args()
-    if (args.save and not args.run) or (args.partial and args.run):
-        parser.error("--save requires --run and --partial is only for interim checks")
+    if args.save and not args.run:
+        parser.error("--save requires --run")
     record = (
         replay(args.workers, save=args.save)
         if args.run
         else json.loads(OUT.read_text())
     )
     count = verify(record, partial=args.partial)
+    if args.history:
+        history(record)
     print(f"Matched {count} training runs across {len(record['matches'])} stages.")
 
 
