@@ -490,6 +490,7 @@ def calculate():
     from classical_analysis import verify_classical
     from count_analysis import compare_counts
     from run_exact_gaps import verify as verify_gaps
+    from run_extensions import verify as verify_extensions
     from run_heldout import summarize as summarize_heldout
     from run_insertion import summarize as summarize_insertion
     from run_survival_grid import summarize as summarize_survival
@@ -518,6 +519,8 @@ def calculate():
     gaps = verify_gaps(load("exact_gaps"), ctrl, grid)
     tests["exact_gaps"] = gaps["tests"]
     tests["exact_bounds"] = gaps["bound_tests"]
+    extensions = verify_extensions(load("extensions"), gaps)
+    tests["extensions"] = extensions["tests"]
     cohorts = {}
     for name in ("heldout", "disjoint"):
         raw = load(name)
@@ -553,6 +556,7 @@ def calculate():
         **populations,
         "search_controls": search,
         "exact_gaps": gaps["summary_pp"],
+        "extensions": extensions["summary_pp"],
         "grid_transfer": transfer["summary"],
         **cohorts,
         "life_grid": survival["summary"],

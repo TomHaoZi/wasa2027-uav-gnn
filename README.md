@@ -4,16 +4,16 @@
 
 Hao Zhong and Bo Xiao, Software Engineering Institute, East China Normal University. Research manuscript prepared in Springer LNCS format for WASA 2027.
 
-[Read the paper](paper/main.pdf) · [Overleaf project](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip) · [Audit notes](docs/audit.md) · [Experiment protocol](docs/protocol.md) · [Refitting study](docs/refits.md) · [All paired tests](docs/paired_results.md) · [Split sensitivity](docs/split_sensitivity.md) · [Reference records](docs/references.md) · [First-message proof](docs/message_bound.md) · [Refinement rules](docs/refinement.md)
+[Read the paper](paper/main.pdf) · [Overleaf project](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip) · [Audit notes](docs/audit.md) · [Experiment protocol](docs/protocol.md) · [Refitting study](docs/refits.md) · [Training replay](docs/retraining.md) · [All paired tests](docs/paired_results.md) · [Split sensitivity](docs/split_sensitivity.md) · [Reference records](docs/references.md) · [First-message proof](docs/message_bound.md) · [Refinement rules](docs/refinement.md)
 
-> **Interim manuscript.** This revision contains the completed primary studies and their 454 paired contrasts. Training has finished for all 15 policies in the additional initialization study. Their 2,250 deployment evaluations are in progress. No partial study outcomes enter the manuscript or the paired report.
+> **Interim manuscript.** This revision contains the completed primary studies and their 462 paired contrasts. Training has finished for all 15 policies in the additional initialization study. Their 2,250 deployment evaluations are in progress. No partial study outcomes enter the manuscript or the paired report.
 
 AeroGraph constructs a covering tour for a UAV collecting sensor readings. A common refinement routine can then delete, merge or replace cluster heads and reorder visits. The repository includes the trained policies, simulated observations, statistical analysis, plots and the manuscript. All flight results are simulations.
 
 ## What the comparisons show
 
 - At 100 sensors with 16 proposals and the same refinement, AeroGraph costs 4.82% less than fixed-count K-means on uniform layouts and 8.92% more on Gaussian hotspots. Varying the number of clusters removes the clear uniform advantage. The [fresh-layout study](docs/heldout.md) repeats this pattern in both additional cohorts. In the cohort outside the training seed range the gap to the varied-count baseline rises from +0.28 kJ-eq on uniform layouts to +4.32 kJ-eq on hotspots.
-- On 15-sensor hotspots, 247 of 250 winning AeroGraph proposals have fewer heads than any globally optimal tour. The [exact comparison](docs/exact_gaps.md) bounds what JPR can achieve when it cannot add a stop.
+- On 15-sensor hotspots, 247 of 250 winning AeroGraph proposals have fewer heads than any globally optimal tour. The [exact comparison](docs/exact_gaps.md) bounds what JPR can achieve when it cannot add a stop. [Allowing insertions](docs/extensions.md) lowers the AeroGraph gap from 4.93% to 0.37% on these layouts. The remaining comparison with fixed-count K-means depends on whether the test uses ranks or only signs.
 - At 500 sensors the learned policy costs 14.94% more than the varied-count reference on the scaling suite. On a separate set of 50 new layouts, allowing both planners to add stops closes 93.96% of their mean cost gap. The remaining 1.50 kJ-equivalent difference favors the grid. [The insertion analysis](docs/insertion.md) specifies which moves are allowed and how each is checked.
 - In the [pooling experiment](results/wasa_statistics.json), replacing just the final mean by a sum raises greedy cost by 77.76% at 200 sensors. The smaller effects of summing in the sensor or UAV encoder have different signs. The policies were retrained for all eight combinations.
 
@@ -32,6 +32,8 @@ python reproduce.py --render
 ```
 
 The last command runs the tests, checks the supplied observations and derived values, redraws all five vector figures, builds a source ZIP, extracts it to a fresh temporary directory and compiles that exact project. The build runs pdfLaTeX, BibTeX and two more pdfLaTeX passes. It checks the final log and bibliography, page count, figure bounds, font embedding and absence of raster images. Page and figure PNGs go to `build/proofs/` and final TeX logs to `build/tex/`. Omit `--render` to skip the PNGs. Scripts resolve repository paths from their own location.
+
+For a read-only check before rebuilding, run `python build_paper.py --check` with the release toolchain. It verifies the exact ZIP bytes, compiles it separately, checks the PDF byte for byte and compares the release record with the source files, input hashes and derived reports. The check uses only the Python standard library, TeX and Poppler. Different TeX or compression library versions can change the bytes. Use the full numerical rebuild above to check a different toolchain.
 
 The deliverables are [paper/main.pdf](paper/main.pdf) and [paper/WASA2027_AeroGraph_LNCS_Overleaf.zip](paper/WASA2027_AeroGraph_LNCS_Overleaf.zip). Only the following files belong to the Overleaf source project. They appear directly at the root of the ZIP and under its `figures/` subdirectory.
 
@@ -58,7 +60,9 @@ The default command above verifies the stored experiments. The following longer 
 | `python reproduce.py --evaluate --workers 4` | Evaluate the original networks, all factorial configurations, the networks with known initializations and the classical solvers, then redo the analysis and release. |
 | `python reproduce.py --retrain --workers 4` | Train all 40 factorial policies and refit the 15 networks with known initializations first, then run the evaluation and build. |
 | `python reproduce.py --refresh` | Recalculate derived JSON and update tagged values in the manuscript after an experiment has changed. |
+| `python audit_retraining.py --run --workers 2` | Retrain the eight factorial cells and three refit architectures in a fresh directory without copying any weights. Check every selected tensor and the full score arrays. |
 | `python fit_controls.py` | Regenerate initial parameters and check selected tensors and validation costs for all refitted policies. |
+| `python run_extensions.py --verify --exhaustive` | Verify every ordered extension and superset optimum. Score every candidate single insertion in the simulator at each step. |
 | `python run_exact_gaps.py --verify` | Check Bellman inequalities and witness tours for all restricted optima and decompose the small-instance gaps. |
 | `python run_refits.py --verify` | After running `python run_refits.py --workers 4`, recheck the stored covers and replay all insertions in the training replication. |
 | `python run_population.py --disjoint --verify` | Verify the message diagnostics for the new clouds used in Fig. 4. |
@@ -113,6 +117,7 @@ The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells
 | `run_replication.py` | `wasa_replication.json` contains single-start and full-search observations, timing, nested edits, survival traces and fleet outcomes. |
 | `run_classical.py` and `classical_analysis.py` | `wasa_classical.json` retains five runs of each classical scaling reference per layout, all selected orders and the raw K-means depletion traces. The analysis checks coverage, scores and first-restart identity. |
 | `run_search_control.py` and `exact_small.py` | `wasa_search_control.json` contains matched starts, costs before and after refinement and optimal tours for small instances. |
+| `run_extensions.py` | `wasa_extensions.json` records all 1,500 insertion trajectories, [optimal ordered extensions](docs/extensions.md), best superset tours and eight paired contrasts. |
 | `run_exact_gaps.py` | `wasa_exact_gaps.json` records the [exact decomposition](docs/exact_gaps.md) into order, placement and count losses, with restricted optimal tours. |
 | `run_paired_ablation.py` with `--pooling` set to `mean`, `sum`, `uav` or `pointer` | `wasa_ablation.json`, `wasa_context_ablation.json`, `wasa_uav_ablation.json`, `wasa_pointer_ablation.json` and `checkpoints_paired/` cover all eight combinations of local, aircraft and pointer aggregation. |
 | `run_concentration.py` with and without `--disjoint` | `wasa_concentration_disjoint.json` and `wasa_concentration.json` record first-message variation across independent deployments at a fixed center and corner. |
@@ -130,7 +135,7 @@ The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells
 | `run_urban_validation.py`, `disk_routes.py` and `audit_urban.py` | `wasa_urban_validation.json` records orders and scores with additive and joint obstacle handling. `wasa_urban_geometry.json` checks the selected orders, available legs and triangle inequalities. |
 | `paired_stats.py`, `analyze_replication.py`, `archive_audit.py`, `paired_report.py`, `paper_data.py` | `wasa_statistics.json`, `wasa_archive_checks.json` and `paper_metrics.json` contain paired tests, intervals, cross-checks, protocol values and TeX output. |
 | `figure_data.py` and `plot_wasa_v5_figures.py` | `wasa_figure_data.json` supplies the plotted values for the five publication figures. |
-| `build_paper.py` | `wasa_release.json` records the toolchain, final diagnostics and SHA-256 digests of the PDF, ZIP and each source inside the ZIP. |
+| `build_paper.py` | `wasa_release.json` records the toolchain, final diagnostics and SHA-256 digests of the PDF, ZIP, each archived source and the numerical reports linked to the experiment inputs. |
 
 The historical v4 and v5 summaries and all earlier checkpoints remain available. The current paper draws on the new replay and controls. For a historical rerun use a separate checkout. Direct calls to `run_wasa_v4_part1.py`, `run_wasa_v4_part2.py` or `run_wasa_v5.py` write to their original JSON paths. The new reproduction workflow reads those files without regenerating them. Legacy scripts write older publication plots under `archive/` to avoid overwriting publication figures. No credentials or network access are needed for an offline build after installing the dependencies.
 
@@ -144,9 +149,11 @@ The historical v4 and v5 summaries and all earlier checkpoints remain available.
 - Tested the same cluster-count search under changed conditions and repeated missions. Isolated the effect of allowing extra stops by applying the same insertion search to both constructors on independent 500-sensor deployments.
 - Reran the classical references with five restart streams per layout, including ant colony optimization at 500 sensors. Matched the first proposal of each K-means search and retained separate historical checks against seed zero.
 - Recovered and rescored the ordered covers of three planners on the two 15-sensor suites. Separated the effects of visit order, head placement and head count using optimal tours at each restriction.
+- Measured how much of the remaining gap after insertion comes from preserving the old head set, keeping the old order or using greedy additions. Checked the dynamic program against all permutations on five-sensor examples.
 - Added topology-level inference, two-sided exact signed-rank and sign tests, within-family and study-wide Holm adjustments, leave-one-seed-out summaries and paired bootstrap intervals.
 - Audited generator seeds across sizes and deployment conditions. Repeated the layout and message studies with seeds beyond the training range and reran paired inference after removing every affected unit.
 - Refit all three architectures from explicit initializations. Set up evaluation on the second layout cohort and on the same 500-sensor layouts before and after insertion. Kept the primary checkpoints separate.
+- Added an isolated training replay and a read-only release check for the source ZIP, numerical input files, PDF links and exact PDF bytes.
 - Archived the urban tour orders and checked all candidate legs in every urban scene. Added provenance checks, linked bibliography records, five vector figures and a clean Overleaf round trip.
 
 ### Retained archives

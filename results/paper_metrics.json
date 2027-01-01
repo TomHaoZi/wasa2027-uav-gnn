@@ -233,7 +233,7 @@
         "uniform": 160000
       }
     },
-    "paired_contrasts": 454,
+    "paired_contrasts": 462,
     "paired_family_sizes": {
       "classical": 20,
       "components": 33,
@@ -248,6 +248,7 @@
       "exact_bounds": 8,
       "exact_gaps": 16,
       "expanded": 11,
+      "extensions": 8,
       "factorial": 44,
       "fleet": 12,
       "fleet_grid": 12,
@@ -502,7 +503,7 @@
       "positive": 13,
       "sign_p_holm": 0.86627197265625,
       "sign_p_holm_all": 1.0,
-      "signed_rank_p_holm_all": 0.6497039794921875,
+      "signed_rank_p_holm_all": 0.673187255859375,
       "ties": 1
     },
     "search": {
@@ -603,7 +604,7 @@
         "signed_rank_p_holm_all": 0
       },
       "distinct_generator_seeds": 8,
-      "total_contrasts": 454
+      "total_contrasts": 462
     },
     "standoff_m": [
       20.0,
@@ -960,20 +961,20 @@
       "value": 0.1
     },
     "AllGround": {
-      "tex": "0.028",
-      "value": 0.027668197145924722
+      "tex": "0.029",
+      "value": 0.029177371535702434
     },
     "AllMid": {
-      "tex": "0.229",
-      "value": 0.22935412941723854
+      "tex": "0.239",
+      "value": 0.23911387960520614
     },
     "AllPointer": {
-      "tex": "8.06\\times 10^{-13}",
-      "value": 8.064660050877137e-13
+      "tex": "8.21\\times 10^{-13}",
+      "value": 8.206768598029157e-13
     },
     "AllUAV": {
-      "tex": "0.057",
-      "value": 0.057312607063224164
+      "tex": "0.061",
+      "value": 0.06061910362456402
     },
     "AlphaPct": {
       "tex": "5",
@@ -1234,6 +1235,126 @@
     "C15ExpandedTime": {
       "tex": "10.7",
       "value": 10.721477308473709
+    },
+    "C15ExtaeroHits": {
+      "tex": "112",
+      "value": 112
+    },
+    "C15ExtaeroRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15Extaeroafter": {
+      "tex": "0.37",
+      "value": 0.3730109555447162
+    },
+    "C15Extaerogreedy": {
+      "tex": "0.06",
+      "value": 0.056619953411625304
+    },
+    "C15Extaeroorder": {
+      "tex": "0.08",
+      "value": 0.08345662409138263
+    },
+    "C15Extaeroretained": {
+      "tex": "0.23",
+      "value": 0.23293437804170822
+    },
+    "C15ExtgridHits": {
+      "tex": "92",
+      "value": 92
+    },
+    "C15ExtgridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15Extgridafter": {
+      "tex": "0.58",
+      "value": 0.5767991925368645
+    },
+    "C15ExtgridafterDiff": {
+      "tex": "-0.20",
+      "value": -0.20378823699214826
+    },
+    "C15ExtgridafterP": {
+      "tex": "0.220",
+      "value": 0.2199170948058793
+    },
+    "C15ExtgridafterSignP": {
+      "tex": "0.238",
+      "value": 0.23785350101508135
+    },
+    "C15ExtgridchangeDiff": {
+      "tex": "-2.45",
+      "value": -2.4525685414430622
+    },
+    "C15ExtgridchangeP": {
+      "tex": "2.17\\times 10^{-7}",
+      "value": 2.1658016713388406e-07
+    },
+    "C15ExtgridchangeSignP": {
+      "tex": "1.47\\times 10^{-6}",
+      "value": 1.4690741991785217e-06
+    },
+    "C15Extgridgreedy": {
+      "tex": "0.01",
+      "value": 0.010269625787357147
+    },
+    "C15Extgridorder": {
+      "tex": "0.06",
+      "value": 0.056879699384141814
+    },
+    "C15Extgridretained": {
+      "tex": "0.51",
+      "value": 0.5096498673653655
+    },
+    "C15ExtkmeansHits": {
+      "tex": "88",
+      "value": 88
+    },
+    "C15ExtkmeansRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "C15Extkmeansafter": {
+      "tex": "0.78",
+      "value": 0.775325850552382
+    },
+    "C15ExtkmeansafterDiff": {
+      "tex": "-0.40",
+      "value": -0.4023148950076659
+    },
+    "C15ExtkmeansafterP": {
+      "tex": "0.023",
+      "value": 0.02284211985167417
+    },
+    "C15ExtkmeansafterSignP": {
+      "tex": "0.238",
+      "value": 0.23785350101508135
+    },
+    "C15ExtkmeanschangeDiff": {
+      "tex": "-3.62",
+      "value": -3.618266244778087
+    },
+    "C15ExtkmeanschangeP": {
+      "tex": "1.42\\times 10^{-14}",
+      "value": 1.4210854715202004e-14
+    },
+    "C15ExtkmeanschangeSignP": {
+      "tex": "1.42\\times 10^{-14}",
+      "value": 1.4210854715202004e-14
+    },
+    "C15Extkmeansgreedy": {
+      "tex": "0.00",
+      "value": 0.002762305539895754
+    },
+    "C15Extkmeansorder": {
+      "tex": "0.05",
+      "value": 0.0501940893753239
+    },
+    "C15Extkmeansretained": {
+      "tex": "0.72",
+      "value": 0.7223694556371625
     },
     "C15GridAtLimit": {
       "tex": "1",
@@ -2548,8 +2669,8 @@
       "value": 20.0
     },
     "FamilyCount": {
-      "tex": "37",
-      "value": 37
+      "tex": "38",
+      "value": 38
     },
     "FirstValidationCount": {
       "tex": "16",
@@ -3840,8 +3961,8 @@
       "value": 88.63
     },
     "PairCount": {
-      "tex": "454",
-      "value": 454
+      "tex": "462",
+      "value": 462
     },
     "Percentall100": {
       "tex": "77.64",
@@ -5125,6 +5246,10 @@
       "tex": "11",
       "value": 11
     },
+    "Testsextensions": {
+      "tex": "8",
+      "value": 8
+    },
     "Testsfactorial": {
       "tex": "44",
       "value": 44
@@ -5464,6 +5589,126 @@
     "U15ExpandedTime": {
       "tex": "6.3",
       "value": 6.329317401359317
+    },
+    "U15ExtaeroHits": {
+      "tex": "155",
+      "value": 155
+    },
+    "U15ExtaeroRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15Extaeroafter": {
+      "tex": "0.50",
+      "value": 0.4966762653446118
+    },
+    "U15Extaerogreedy": {
+      "tex": "0.01",
+      "value": 0.012238039411320512
+    },
+    "U15Extaeroorder": {
+      "tex": "0.15",
+      "value": 0.14729603326754154
+    },
+    "U15Extaeroretained": {
+      "tex": "0.34",
+      "value": 0.33714219266574974
+    },
+    "U15ExtgridHits": {
+      "tex": "169",
+      "value": 169
+    },
+    "U15ExtgridRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15Extgridafter": {
+      "tex": "0.57",
+      "value": 0.5736757936778121
+    },
+    "U15ExtgridafterDiff": {
+      "tex": "-0.08",
+      "value": -0.07699952833320033
+    },
+    "U15ExtgridafterP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15ExtgridafterSignP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15ExtgridchangeDiff": {
+      "tex": "-1.07",
+      "value": -1.0718546068628851
+    },
+    "U15ExtgridchangeP": {
+      "tex": "0.010",
+      "value": 0.010089549865391234
+    },
+    "U15ExtgridchangeSignP": {
+      "tex": "0.023",
+      "value": 0.02280992645849267
+    },
+    "U15Extgridgreedy": {
+      "tex": "0.00",
+      "value": 0.00260354575288388
+    },
+    "U15Extgridorder": {
+      "tex": "0.22",
+      "value": 0.21840739159059247
+    },
+    "U15Extgridretained": {
+      "tex": "0.35",
+      "value": 0.35266485633433575
+    },
+    "U15ExtkmeansHits": {
+      "tex": "158",
+      "value": 158
+    },
+    "U15ExtkmeansRuns": {
+      "tex": "250",
+      "value": 250
+    },
+    "U15Extkmeansafter": {
+      "tex": "0.56",
+      "value": 0.5555358549087122
+    },
+    "U15ExtkmeansafterDiff": {
+      "tex": "-0.06",
+      "value": -0.058859589564100416
+    },
+    "U15ExtkmeansafterP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15ExtkmeansafterSignP": {
+      "tex": "1.000",
+      "value": 1.0
+    },
+    "U15ExtkmeanschangeDiff": {
+      "tex": "-0.71",
+      "value": -0.7110438898411644
+    },
+    "U15ExtkmeanschangeP": {
+      "tex": "0.010",
+      "value": 0.010089549865391234
+    },
+    "U15ExtkmeanschangeSignP": {
+      "tex": "0.023",
+      "value": 0.02280992645849267
+    },
+    "U15Extkmeansgreedy": {
+      "tex": "0.00",
+      "value": 0.004022927021947137
+    },
+    "U15Extkmeansorder": {
+      "tex": "0.25",
+      "value": 0.25122825491286926
+    },
+    "U15Extkmeansretained": {
+      "tex": "0.30",
+      "value": 0.30028467297389577
     },
     "U15GridAtLimit": {
       "tex": "33",
@@ -6738,13 +6983,13 @@
       149
     ],
     "AeroReplan": [
-      357
+      361
     ],
     "AirAmp": [
       62
     ],
     "AlphaPct": [
-      402
+      408
     ],
     "Altitude": [
       58
@@ -6753,7 +6998,7 @@
       67
     ],
     "Bandwidth": [
-      370
+      374
     ],
     "Batch": [
       149
@@ -6769,13 +7014,13 @@
       115
     ],
     "BurstChance": [
-      359
+      363
     ],
     "BurstHigh": [
-      359
+      363
     ],
     "BurstLow": [
-      359
+      363
     ],
     "C100Penalty": [
       41
@@ -6785,6 +7030,33 @@
     ],
     "C100groundAbs": [
       229
+    ],
+    "C15Extaeroafter": [
+      240
+    ],
+    "C15Extaerogreedy": [
+      240
+    ],
+    "C15Extaeroorder": [
+      240
+    ],
+    "C15Extaeroretained": [
+      240
+    ],
+    "C15Extgridafter": [
+      240
+    ],
+    "C15ExtgridafterP": [
+      240
+    ],
+    "C15Extkmeansafter": [
+      240
+    ],
+    "C15ExtkmeansafterP": [
+      240
+    ],
+    "C15ExtkmeansafterSignP": [
+      240
     ],
     "C15aeroGap": [
       227
@@ -6808,40 +7080,40 @@
       227
     ],
     "C200P": [
-      355
+      359
     ],
     "C200Penalty": [
-      355
+      359
     ],
     "CExtraTrials": [
-      242
+      246
     ],
     "CFullTrials": [
-      242
+      246
     ],
     "CMerge": [
-      241
+      245
     ],
     "CMergeMatched": [
-      242
+      246
     ],
     "CMergeMatchedP": [
-      242
+      246
     ],
     "CMergeP": [
-      241
+      245
     ],
     "CandidateWeight": [
       129
     ],
     "CellEps": [
-      252
+      256
     ],
     "CellFloor": [
-      252
+      256
     ],
     "CellJ": [
-      252
+      256
     ],
     "ChargeHigh": [
       56
@@ -6850,7 +7122,7 @@
       56
     ],
     "Clearance": [
-      370
+      374
     ],
     "Clip": [
       125
@@ -6862,25 +7134,25 @@
       190,
       205,
       233,
-      282
+      286
     ],
     "ControlFNDDiff": [
-      282
+      286
     ],
     "ControlFNDP": [
-      282
+      286
     ],
     "ControlTNDDiff": [
-      282
+      286
     ],
     "ControlTNDLower": [
-      282
+      286
     ],
     "ControlTNDP": [
-      282
+      286
     ],
     "ControlTNDUpper": [
-      282
+      286
     ],
     "CostDivisor": [
       73
@@ -6910,40 +7182,40 @@
       233
     ],
     "DiskRadius": [
-      370
+      374
     ],
     "Drag": [
       67
     ],
     "EarlyLossPct": [
-      262
+      266
     ],
     "Electronics": [
       62
     ],
     "Errorcenter50": [
-      295
+      299
     ],
     "Errorcenter500": [
-      295
+      299
     ],
     "Errorcorner50": [
-      295
+      299
     ],
     "Errorcorner500": [
-      295
+      299
     ],
     "Expanded": [
       231
     ],
     "FactorModels": [
-      300
+      304
     ],
     "FailureCap": [
       149
     ],
     "FailurePct": [
-      357
+      361
     ],
     "FirstValidationCount": [
       149
@@ -6952,28 +7224,28 @@
       201
     ],
     "FleetGridCostMax": [
-      399
+      405
     ],
     "FleetGridCostMin": [
-      399
+      405
     ],
     "FleetGridMaxP": [
-      399
+      405
     ],
     "FleetGridTimeBest": [
-      399
+      405
     ],
     "FleetGridTimeWorst": [
-      399
+      405
     ],
     "FleetLayouts": [
-      376
+      382
     ],
     "FleetMatchedTimeBest": [
-      399
+      405
     ],
     "FleetMatchedTimeWorst": [
-      399
+      405
     ],
     "FloorEps": [
       90,
@@ -6997,12 +7269,12 @@
       201,
       205,
       231,
-      247,
-      256,
-      284,
-      305,
-      331,
-      365
+      251,
+      260,
+      288,
+      309,
+      335,
+      369
     ],
     "GATHolm": [
       195
@@ -7017,7 +7289,7 @@
       195
     ],
     "GHz": [
-      370
+      374
     ],
     "Gap30": [
       195
@@ -7038,52 +7310,52 @@
       201
     ],
     "GridburstP": [
-      359
+      363
     ],
     "GridburstSaving": [
-      359
+      363
     ],
     "GridurbanCost": [
-      372
+      378
     ],
     "GridurbanP": [
-      372
+      378
     ],
     "GridurbanWins": [
-      372
+      378
     ],
     "Gridw200P": [
-      326
+      330
     ],
     "Gridw200Penalty": [
-      326
+      330
     ],
     "Gridw25P": [
-      326
+      330
     ],
     "Gridw25Saving": [
-      326
+      330
     ],
     "GridwindP": [
-      357
+      363
     ],
     "GroundAmp": [
       62
     ],
     "Headsw200": [
-      326
+      330
     ],
     "Headsw25": [
-      326
+      330
     ],
     "Holmlocal200": [
-      301
+      305
     ],
     "Holmpointer200": [
-      301
+      305
     ],
     "Holmuav200": [
-      301
+      305
     ],
     "Hover": [
       67
@@ -7098,60 +7370,60 @@
       238
     ],
     "InsertaeroinitialHeads": [
-      238
+      242
     ],
     "InsertchangeP": [
-      238
+      242
     ],
     "InsertfinalDiff": [
-      238
+      242
     ],
     "InsertgridinitialHeads": [
-      238
+      242
     ],
     "InsertinitialDiff": [
-      238
+      242
     ],
     "JointEnergy": [
-      372
+      378
     ],
     "JointKMFull": [
-      372
+      378
     ],
     "JointPFull": [
-      372
+      378
     ],
     "JointWins": [
-      372
+      378
     ],
     "KMReplan": [
-      357
+      361
     ],
     "LifeEarly": [
-      256,
-      262
+      260,
+      266
     ],
     "LifeGATOriginalP": [
-      402
+      408
     ],
     "LifeGATRestrictedP": [
-      402
+      408
     ],
     "LifeLate": [
-      256,
-      262
+      260,
+      266
     ],
     "LifeLayouts": [
-      252
+      256
     ],
     "LoSA": [
-      370
+      374
     ],
     "LoSB": [
-      370
+      374
     ],
     "LoSLoss": [
-      370
+      374
     ],
     "LogReference": [
       86
@@ -7161,49 +7433,49 @@
       195,
       233,
       235,
-      238,
-      326,
-      372
+      242,
+      330,
+      378
     ],
     "Margin": [
       115
     ],
     "MaxErrorP": [
-      295
+      299
     ],
     "MaxLegM": [
-      372
+      376
     ],
     "MaxRouteMM": [
-      372
+      376
     ],
     "MaxTiesum500": [
-      298
+      302
     ],
     "MaxTrainingN": [
       41
     ],
     "MergeCap": [
       142,
-      242
+      246
     ],
     "MergeRadius": [
       129
     ],
     "MessagePairs": [
-      295
+      299
     ],
     "NLoSLoss": [
-      370
+      374
     ],
     "NoiseAbs": [
-      370
+      374
     ],
     "NormalHigh": [
-      359
+      363
     ],
     "NormalLow": [
-      359
+      363
     ],
     "PBlade": [
       67
@@ -7212,17 +7484,17 @@
       67
     ],
     "PairCount": [
-      402
+      408
     ],
     "Percentlocal200": [
-      301
+      305
     ],
     "Percentpointer200": [
       41,
-      301
+      305
     ],
     "Percentuav200": [
-      301
+      305
     ],
     "PrimaryModels": [
       151
@@ -7231,55 +7503,55 @@
       142
     ],
     "QuadDiff": [
-      295
+      299
     ],
     "QuarterLossPct": [
-      262,
-      282,
-      284,
-      402
+      266,
+      286,
+      288,
+      408
     ],
     "Radius": [
       56
     ],
     "RangeMax": [
-      326
+      330
     ],
     "RangeMin": [
-      326
+      330
     ],
     "RankChanges": [
-      402
+      408
     ],
     "Rate": [
       73
     ],
     "Ratiomean30": [
-      298
+      302
     ],
     "Ratiomean500": [
-      298
+      302
     ],
     "Ratiosum30": [
-      298
+      302
     ],
     "Ratiosum500": [
-      298
+      302
     ],
     "RawCH": [
       195
     ],
     "RawTNDDiff": [
-      282
+      286
     ],
     "RawTNDP": [
-      282
+      286
     ],
     "Resamples": [
       155
     ],
     "RestrictedFND": [
-      282
+      286
     ],
     "Rho": [
       67
@@ -7288,10 +7560,10 @@
       201
     ],
     "Rounds": [
-      252
+      256
     ],
     "Routes": [
-      372
+      376
     ],
     "SDHotspot": [
       149
@@ -7309,55 +7581,56 @@
       197
     ],
     "Shadow": [
-      370
+      374
     ],
     "SharedSeeds": [
-      402
+      408
     ],
     "ShiftPmid": [
-      357
+      361
     ],
     "Shiftmid": [
-      357
+      361
     ],
     "Side": [
       56
     ],
     "Sixteenfixedtnd25Diff": [
-      284
+      288
     ],
     "Sixteengridtnd25Abs": [
-      284
+      288
     ],
     "Sixteengridtnd25P": [
-      284
+      288
     ],
     "Size100": [
       41,
       165,
       229,
-      241,
-      247,
-      252,
-      305,
-      331,
-      339,
-      365
+      245,
+      251,
+      256,
+      309,
+      335,
+      343,
+      369
     ],
     "Size15": [
-      227
+      227,
+      240
     ],
     "Size200": [
       41,
       165,
-      301,
-      339,
-      355
+      305,
+      343,
+      359
     ],
     "Size30": [
       165,
       195,
-      298
+      302
     ],
     "Size300": [
       165
@@ -7365,26 +7638,26 @@
     "Size50": [
       165,
       195,
-      295,
-      339
+      299,
+      343
     ],
     "Size500": [
       41,
       165,
       195,
       235,
-      238,
-      295,
-      298
+      242,
+      299,
+      302
     ],
     "SlopeP500": [
-      298
+      302
     ],
     "Slopemean500": [
-      298
+      302
     ],
     "Slopesum500": [
-      298
+      302
     ],
     "Solidity": [
       67
@@ -7393,10 +7666,10 @@
       62
     ],
     "StandoffHigh": [
-      370
+      374
     ],
     "StandoffLow": [
-      370
+      374
     ],
     "Steps": [
       149
@@ -7431,26 +7704,29 @@
     "Testsexactbounds": [
       227
     ],
+    "Testsextensions": [
+      240
+    ],
     "Testsfactorial": [
-      301
+      305
     ],
     "Testsfleetgrid": [
-      399
+      405
     ],
     "Testsgridtransfer": [
-      326
+      330
     ],
     "Testsinsertion": [
       205
     ],
     "Testslifegrid": [
-      284
+      288
     ],
     "Testslifematched": [
-      282
+      286
     ],
     "Testsoperators": [
-      241
+      245
     ],
     "Testsscaling": [
       195
@@ -7468,7 +7744,7 @@
       129
     ],
     "Tx": [
-      370
+      374
     ],
     "U100Delta": [
       229
@@ -7522,25 +7798,25 @@
       235
     ],
     "UExtraTrials": [
-      242
+      246
     ],
     "UFullTrials": [
-      242
+      246
     ],
     "UMerge": [
-      241
+      245
     ],
     "UMergeMatched": [
-      242
+      246
     ],
     "UMergeMatchedP": [
-      242
+      246
     ],
     "UMergeP": [
-      241
+      245
     ],
     "UrbanLegs": [
-      372
+      376
     ],
     "ValPeriod": [
       149
@@ -7552,16 +7828,16 @@
       129
     ],
     "WeightMax": [
-      326
+      330
     ],
     "WeightMin": [
-      326
+      330
     ],
     "Width": [
       88
     ],
     "Wind": [
-      357
+      363
     ]
   },
   "source_sha256": {
@@ -7640,6 +7916,7 @@
     "wasa_count_control.json": "3606d9b65e7f255036745abc8327a413da419c0f84f687f2dfc1406783e1735e",
     "wasa_disjoint.json": "3f1712dc940b48909357a16302eb7da3b1ae9b4a56a7288ce6766e8a6e195fe7",
     "wasa_exact_gaps.json": "516b2c9f1cb19d4bae9cd6175f1644b5b82c612aa2a72b29e0740efee5951bc6",
+    "wasa_extensions.json": "e1467d09a89e6dd8dd4f15116bdc9a1c1aa13bd0a4f9a4979474aa5641a36af1",
     "wasa_fleet_control.json": "c3fb4c8f16f9a55c7e1f625587d58c49f2985879666a8279faa945fe7d6c39ac",
     "wasa_grid_transfer.json": "1b739ecaff11fdb9f7baa0cd4827721291ff17d0aa83aee48eaf53408663c593",
     "wasa_heldout.json": "23f59e36a0bcd2d8b3049f0468a02485c6ed0a9103d8557c7804268072f41343",
@@ -7671,6 +7948,7 @@
     "classical": "wasa_classical.scaling + wasa_classical.lifetime + wasa_fleet_control + joint urban rescoring",
     "control": "wasa_search_control.scenes + wasa_statistics.tests.control + wasa_insertion",
     "exact_gaps": "wasa_exact_gaps.by_layout_then_seed + wasa_statistics.tests.exact_gaps and exact_bounds",
+    "extensions": "wasa_extensions.by_layout_then_seed + wasa_statistics.tests.extensions",
     "figures": "wasa_figure_data.fig1 through fig5",
     "first_replication": "wasa_heldout.summary + wasa_statistics.tests.heldout",
     "fleet": "wasa_statistics.fleet + wasa_fleet_control + wasa_grid_transfer.fleet",

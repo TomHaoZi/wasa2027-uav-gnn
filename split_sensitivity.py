@@ -14,6 +14,7 @@ SCALING = {
     "control_cpu",
     "exact_gaps",
     "exact_bounds",
+    "extensions",
     "control_stages",
     "count_grid",
     "components",

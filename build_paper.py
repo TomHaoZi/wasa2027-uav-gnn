@@ -233,7 +233,43 @@ def render_proofs():
     print("Rendered 12 pages and 5 figures in build/proofs.")
 
 
-def record_release(folder, pdf, archive):
+def evidence_digests(root):
+    """Bind the release to raw measurements, weights and the derived reports."""
+    results = root / "results"
+    sources = json.loads((results / "paper_metrics.json").read_text())["source_sha256"]
+    if not sources:
+        raise ValueError("empty source manifest")
+    for name, expected in sources.items():
+        path = (results / name).resolve()
+        if not path.is_relative_to(results.resolve()) or not path.is_file():
+            raise ValueError("expected an input in results/: " + name)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError("experiment input differs from paper_metrics.json: " + name)
+    reports = [
+        "results/paper_metrics.json",
+        "results/wasa_figure_data.json",
+        "results/wasa_statistics.json",
+        "results/wasa_split_sensitivity.json",
+        "results/wasa_archive_checks.json",
+        "docs/paired_results.md",
+        "docs/split_sensitivity.md",
+    ]
+    digests = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in reports}
+    return {"source_files": len(sources), "report_sha256": digests}
+
+
+def check_pdf_links(tex, bibliography, listing):
+    """Compare the URI actions embedded in the PDF with the cited DOI and code URLs."""
+    urls = set(re.findall(r"\\url\{([^{}]+)\}", tex))
+    urls.update("https://doi.org/" + doi for doi in re.findall(r"\\doi\{([^{}]+)\}", bibliography))
+    # A DOI wrapping across a line can have several annotations with the same URI.
+    targets = set(re.findall(r"^\s*\d+\s+\S+\s+(\S+)\s*$", listing, re.MULTILINE))
+    if not urls or urls != targets:
+        raise ValueError(f"missing or unexpected PDF link destinations: {urls ^ targets}")
+    return sorted(targets)
+
+
+def release_receipt(folder, pdf, archive):
     """Produce a machine-readable receipt only after all release checks succeed."""
     source = (folder / "main.tex").read_text()
     bibliography = (folder / "main.bbl").read_text()
@@ -273,6 +309,10 @@ def record_release(folder, pdf, archive):
         "passes": ["pdflatex", "bibtex", "pdflatex", "pdflatex"],
         "metadata": metadata,
         "final_diagnostics": findings,
+        "evidence": evidence_digests(ROOT),
+        "pdf_links": check_pdf_links(
+            source, bibliography, run(folder, "pdfinfo", "-url", "main.pdf")
+        ),
         "pages": pages,
         "bibliography_entries": bibliography.count(r"\bibitem{"),
         "figures": len(FIGURES),
@@ -282,12 +322,14 @@ def record_release(folder, pdf, archive):
         "zip_sha256": hashlib.sha256(archive).hexdigest(),
         "zip_member_sha256": hashes,
     }
-    path = ROOT / "results" / "wasa_release.json"
-    path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    return json.dumps(receipt, indent=2, sort_keys=True) + "\n"
 
 
-def build(render=False):
+def build(render=False, *, check=False):
     archive = archive_bytes()
+    receipt_path = ROOT / "results" / "wasa_release.json"
+    if check and OUT.read_bytes() != archive:
+        raise ValueError("stored Overleaf ZIP differs from the nine tracked sources")
     with tempfile.TemporaryDirectory() as work:
         folder = Path(work)
         with zipfile.ZipFile(BytesIO(archive)) as z:
@@ -298,11 +340,19 @@ def build(render=False):
                 if (folder / name).read_bytes() != (PAPER / name).read_bytes():
                     raise ValueError("Overleaf source mismatch")
         pdf = compile_tex(folder)
-        record_release(folder, pdf, archive)
+        receipt = release_receipt(folder, pdf, archive)
+        if check:
+            if (PAPER / "main.pdf").read_bytes() != pdf:
+                raise ValueError("stored PDF differs from a clean rebuild on this toolchain")
+            if receipt_path.read_text() != receipt:
+                raise ValueError("release receipt, results or build tools differ")
+            print("Stored ZIP, PDF, results and release receipt agree with the clean build.")
+            return
         logs = ROOT / "build" / "tex"
         logs.mkdir(exist_ok=True, parents=True)
         for name in ("main.log", "main.blg", "main.bbl"):
             (logs / name).write_bytes((folder / name).read_bytes())
+    receipt_path.write_text(receipt)
     OUT.write_bytes(archive)
     (PAPER / "main.pdf").write_bytes(pdf)
     print(f"Released {len(archive)} ZIP bytes and {len(pdf)} PDF bytes from the same sources.")
@@ -312,7 +362,12 @@ def build(render=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--render", action="store_true", help="render high-resolution page and figure proofs"
     )
-    build(parser.parse_args().render)
+    mode.add_argument(
+        "--check", action="store_true", help="compare with the stored release without replacing it"
+    )
+    options = parser.parse_args()
+    build(options.render, check=options.check)

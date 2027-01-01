@@ -1,5 +1,17 @@
 {
   "bibliography_entries": 22,
+  "evidence": {
+    "report_sha256": {
+      "docs/paired_results.md": "8c4f4cc0120c29c94003d1499426d5f6794c5b395b86f82da8c583a636fcebd0",
+      "docs/split_sensitivity.md": "a4f80d53dbcf8114dafe4f6ecc43542818ae998cf887c546fe9ae8a0f1709f4d",
+      "results/paper_metrics.json": "5986dcc59a4b0363445a41f260564b39d3eef54a0226fca343d616e747d1f8ea",
+      "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
+      "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
+      "results/wasa_split_sensitivity.json": "daca0321a053ea2a9db0644cd4c7881fc3230a9c13607a2adf79cbd97ad150b0",
+      "results/wasa_statistics.json": "21694eb85769ae1a3a6371f92521720d2114d9859ff4789c8586a578bb37cd83"
+    },
+    "source_files": 102
+  },
   "figures": 5,
   "final_diagnostics": {
     "bibtex_errors": 0,
@@ -17,7 +29,7 @@
     "Keywords": "UAV routing, Sensor networks, Graph neural networks",
     "Title": "AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks"
   },
-  "numeric_tags": 319,
+  "numeric_tags": 329,
   "pages": 12,
   "passes": [
     "pdflatex",
@@ -25,7 +37,24 @@
     "pdflatex",
     "pdflatex"
   ],
-  "pdf_sha256": "539a02f64d38a2882040f8fe5e3ae4eb4e19aa7ba4f429cfa12052e32996ca27",
+  "pdf_links": [
+    "https://doi.org/10.1007/BF00992696",
+    "https://doi.org/10.1007/s10601-022-09327-y",
+    "https://doi.org/10.1016/j.tcs.2005.05.020",
+    "https://doi.org/10.1017/9781108627771",
+    "https://doi.org/10.1109/CISCE69494.2026.11504648",
+    "https://doi.org/10.1109/JIOT.2021.3133278",
+    "https://doi.org/10.1109/JSAC.2018.2864420",
+    "https://doi.org/10.1109/LWC.2014.2342736",
+    "https://doi.org/10.1109/LWC.2017.2776922",
+    "https://doi.org/10.1109/TNSM.2024.3450964",
+    "https://doi.org/10.1109/TWC.2002.804190",
+    "https://doi.org/10.1109/TWC.2019.2902559",
+    "https://doi.org/10.1137/0110015",
+    "https://doi.org/10.52202/068431-0637",
+    "https://github.com/TomHaoZi/wasa2027-uav-gnn"
+  ],
+  "pdf_sha256": "88dd6db9cfdb6813b876b864a99a7a0d60618c49d59bedd57779b374e3e639a9",
   "tables": 6,
   "toolchain": {
     "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
@@ -38,9 +67,9 @@
     "figures/fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
     "figures/fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3",
     "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
-    "main.tex": "994ebd1e023f813cd09a625896edc9ee4c245278daa06224d96094f9877a997a",
+    "main.tex": "6a3ded22a14f918f22cdf6726891d75a6803893af05d1c56f82d48640f4c9f33",
     "references.bib": "0896c50aa96ab0c78114c5a2f6b8166470ed2e0d9e18332efa352cdea344e31f",
     "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
   },
-  "zip_sha256": "801def26275232bf5147a03f78e6167346fa4488dae1aef6dfefc61a7f5b8cdc"
+  "zip_sha256": "5a47bd3d18976398212ec130533745fa67c12c6183ddf84e55c9c4c29ba6ed11"
 }

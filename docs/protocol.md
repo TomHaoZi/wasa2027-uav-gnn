@@ -101,6 +101,7 @@ The main signed-rank probabilities use Holm adjustment within each family. To as
 | Classical search | Refined AeroGraph against Greedy and ACO on nine settings and offline ILS on the two small uniform sizes, 20 tests. |
 | Runtime, full versus PS | Separate families of 18 CPU comparisons and nine cost contrasts. |
 | Matched restarts | Eleven cost comparisons and a separate family of eleven CPU comparisons. The initial cost gap and its change during JPR form a third family of 22 contrasts. |
+| [Ordered extensions](extensions.md) | Two post-insertion optimality gap comparisons and two changes in gap per layout type, eight tests on the same 15-sensor deployments. |
 | [Exact gap decomposition](exact_gaps.md) | Two K-means comparators on two layout types for three components and the total optimality gap, 16 tests. A separate family of eight compares lower bounds when no stops can be added to the winning proposal or the returned tour. |
 | Other policies against KM grid | GAT-DRL and Seq2Seq-RL costs on the six uniform sizes form 12 contrasts. CPU differences for all three neural policies on those sizes form 18. These calls ran in separate jobs on a shared host. |
 | [Independent layout check](heldout.md) | Differences against both K-means variants on two layout types and both interaction contrasts, one six-test family per cohort. |

@@ -857,6 +857,20 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
                         family = "exact_bounds" if bound else "exact_gaps"
                         entry = tests[family][f"{name}_{method}_{term}"]
                         add(key + "P", entry["p_holm"], "sci")
+            for method, metrics in stats["extensions"][name].items():
+                tag = label + "Ext" + method
+                add(tag + "Hits", metrics["optimal"], "d")
+                add(tag + "Runs", metrics["runs"], "d")
+                for term in ("after", "greedy", "order", "retained"):
+                    add(tag + term, metrics[term]["mean"])
+                if method != "aero":
+                    for term in ("after", "change"):
+                        entry = tests["extensions"][f"{name}_{method}_{term}"]
+                        add(tag + term + "Diff", entry["mean"])
+                        add(tag + term + "P", entry["p_holm"], "sci")
+                        sensitivity = stats["sensitivity_checks"]["extensions"]
+                        check = sensitivity[f"{name}_{method}_{term}"]
+                        add(tag + term + "SignP", check["sign_p_holm"], "sci")
     for cohort, prefix in (("heldout", "Held"), ("disjoint", "Disjoint")):
         for layout, abbr in (("uniform", "U"), ("clustered", "C")):
             for ref in ("fixed", "grid"):
@@ -1074,6 +1088,7 @@ def input_checksums():
             "search_control",
             "count_control",
             "exact_gaps",
+            "extensions",
             "heldout",
             "disjoint",
             "refit_training",
@@ -1242,6 +1257,7 @@ def refresh(write=False):
             "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
             "refits": "wasa_refit_training",
             "exact_gaps": "wasa_exact_gaps.by_layout_then_seed + wasa_statistics.tests.exact_gaps and exact_bounds",
+            "extensions": "wasa_extensions.by_layout_then_seed + wasa_statistics.tests.extensions",
             "classical": "wasa_classical.scaling + wasa_classical.lifetime + wasa_fleet_control + joint urban rescoring",
             "scaling": "wasa_statistics.scaling.uniform + wasa_search_control.scenes + wasa_statistics.search_controls",
             "lifetime": "wasa_statistics.lifetime + wasa_lifetime_control.summary + wasa_survival_grid.summary",

@@ -92,6 +92,7 @@ def main():
             if script == "run_heldout":
                 execute("run_heldout.py", *jobs, "--cohort", "disjoint")
         execute("run_exact_gaps.py")
+        execute("run_extensions.py")
     execute("paper_data.py", *(["--write"] if args.refresh or rerun else []))
     execute("plot_wasa_v5_figures.py")
     execute("build_paper.py", *(["--render"] if args.render else []))

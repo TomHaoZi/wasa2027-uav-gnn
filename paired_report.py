@@ -21,6 +21,10 @@ FAMILIES = {
         "Limits of refinement without insertions",
         "AeroGraph minus the named K-means method in percentage points. Each term measures the gap from optimum of the best cover with at most the number of stops in the selected proposal or returned tour.",
     ),
+    "extensions": (
+        "Allowing additional stops on the exact instances",
+        "AeroGraph minus the named K-means method in percentage points above the unrestricted optimum. After uses identical insertion descent. Change subtracts the corresponding JPR difference before insertion.",
+    ),
     "count_grid": (
         "Varying the cluster count",
         "Each named constructor minus KM grid. All methods have 16 starts. The fixed count follows the size rule.",
@@ -161,7 +165,7 @@ FAMILIES = {
 
 
 def unit(name, key):
-    if name in ("exact_gaps", "exact_bounds"):
+    if name in ("exact_gaps", "exact_bounds", "extensions"):
         return "pp", 1
     if name in ("cpu", "control_cpu", "grid_cpu"):
         return "ms", 1
