@@ -8,11 +8,13 @@ The final analysis reads only wasa_refits.json.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 from env import EnvConfig, UAVWSNEnv, make_instance
 from experiment_cache import atomic_json, fingerprint
+from fit_controls import checkpoint
 from insertion import InsertionCosts, W
 from run_insertion import verify as check_insertions
 from run_refits import (
@@ -24,11 +26,14 @@ from run_refits import (
     ROOT,
     SEEDS,
     design,
+    load,
     shard,
     verify_route,
 )
 
 PARTIAL = OUT.with_name("wasa_refits_partial.json")
+PLAN = "docs/refits.md"
+STATUS = "intermediate observations only"
 
 
 def jobs(i):
@@ -38,13 +43,41 @@ def jobs(i):
                 yield case, name, seed, i
 
 
-def check_sources(inputs):
-    paths = list(inputs["inputs"])
-    for path in paths:
-        if not (ROOT / path).resolve().is_relative_to(ROOT):
-            raise ValueError("source outside repository")
-    actual = fingerprint(paths, [], SEEDS, inputs["workers"])
-    if actual["inputs"] != inputs["inputs"] or "run_refits.py" not in paths:
+def required_inputs(workers):
+    # Build the expected list independently of the untrusted checkpoint. A
+    # missing weight or missing comparator must fail even if all other hashes
+    # match. fingerprint() also includes the shared simulator and model code.
+    paths = [
+        "run_refits.py",
+        "fit_controls.py",
+        "run_insertion.py",
+        "insertion.py",
+        "run_heldout.py",
+        "run_count_control.py",
+        PLAN,
+        "results/wasa_refit_training.json",
+        "results/wasa_disjoint.json",
+        "results/wasa_insertion.json",
+    ]
+    policies = load("refit_training")["policies"]
+    paths.extend(
+        str(checkpoint(name, policies[name][seed]).relative_to(ROOT))
+        for name in METHODS
+        for seed in SEEDS
+    )
+    return fingerprint(paths, [], SEEDS, workers)
+
+
+def check_sources(inputs, *, historical=False):
+    actual = required_inputs(inputs["workers"])["inputs"]
+    recorded = inputs["inputs"]
+    if historical and actual[PLAN] != recorded.get(PLAN):
+        # Only a final comparison can accept the later results section.
+        # Rehash the exact original bytes, including the final blank line.
+        prefix, heading, _ = (ROOT / PLAN).read_bytes().partition(b"## Results\n")
+        if heading and prefix.endswith(b"\n\n"):
+            actual[PLAN] = hashlib.sha256(prefix).hexdigest()
+    if actual != recorded:
         raise ValueError("source or weight differs from the running study")
 
 
@@ -61,7 +94,7 @@ def snapshot():
     if not chunks or json.loads(manifest.read_text()) != inputs:
         raise ValueError("no complete block or cache changed during export")
     return {
-        "status": "intermediate observations only",
+        "status": STATUS,
         "inputs": inputs,
         "planned_layouts_per_case": INSTANCES,
         "complete_layouts_per_case": len(chunks),
@@ -71,10 +104,11 @@ def snapshot():
 
 
 def verify(data, final=None):
-    check_sources(data["inputs"])
+    check_sources(data["inputs"], historical=final is not None)
     chunks = data["blocks"]
     if (
-        data["planned_layouts_per_case"] != INSTANCES
+        data["status"] != STATUS
+        or data["planned_layouts_per_case"] != INSTANCES
         or not 0 < len(chunks) <= INSTANCES
         or data["complete_layouts_per_case"] != len(chunks)
         or data["complete_evaluations"] != sum(map(len, chunks))
