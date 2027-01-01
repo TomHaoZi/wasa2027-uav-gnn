@@ -1,0 +1,55 @@
+{
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "torch": "2.9.1+cpu",
+  "workers": 2,
+  "thread_limits": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "audit_checkpoints.py": "0ff3133442f2a5e423b7152046d6cb729e0208c353a99984cb5ce7731fe17942",
+    "baselines.py": "988f47cf0981dafe8999ad7a18a5bcd32c3ee65ccc817c28c6078b37bee5549c",
+    "env.py": "56e7957bd0ce1fc32df7af87edb280b2ad9068bf3714ff06e9bd9f99ee4b4210",
+    "exact_small.py": "a7aac0c2228b2ec84a69647f387aa4f723a98c670e1b2a22f9bbdbf0f542f1ea",
+    "experiment_cache.py": "fc220ceaab0bd1d6047f8d85e3b13dff05002bc97d4c5d569019df8e66b43685",
+    "fit_controls.py": "0eafb095d9ef1d5d6b7427e1caffd552f5d78623641ddedbee5162762b69ee3d",
+    "jpr.py": "1cccb125d31da29217eda4c705258768ab465062382e86600f6dec0ec1e05714",
+    "model.py": "9adca8d9553937b53c651b1f5ce6ac09c3e19b342259ad3da94c20b62cbb7a8c",
+    "paired_stats.py": "506b53d1475783f13f80b719de05a7e221521a859c7d22112cb9b6d4ddb81ae0",
+    "realistic_env.py": "591d5535ed40bb09e21556587a1a31c8248429bab220729611934597de75cad5",
+    "run_paired_ablation.py": "81579096eb562fdbe8c3cc71c1846c1ac3fa9597827a6f31d118676c091b2a88",
+    "run_replication.py": "d17904f769393bad28ae2889735718ae3222912b3a856feef881137b03c3bbbc",
+    "run_search_control.py": "4b59bcb9f32760661d2fe894a26fc652c73552794d38e1390b47384a80da9851",
+    "run_wasa_v4_part1.py": "eb0ab721c8e8309773f330e194c25b39fdc680f1c642e881f6f472258c34dfb6",
+    "run_wasa_v4_part2.py": "74e20b0501db1a06c5e702d46c0fdcf90ed2d5c1c03a72b9fe480ea1b9992969",
+    "run_wasa_v5.py": "6df0be4f238f07a894b2db5d13af30a1709d9537be8e046208cba0fc49a50eec",
+    "train_utils.py": "0279e7f6f3b6486db165a05612fa083a89188f5833bfe1e548231aa45475ac83"
+  },
+  "verified_stages": [
+    "mean"
+  ],
+  "matches": {
+    "mean": {
+      "file": "wasa_ablation.json",
+      "json_content_sha256": "d98eb8f6f2c05684902332e95600f5171b3cec38a6c49bfb95fd18613310b56d",
+      "named_parameter_sha256": {
+        "mean/0": "792b61db53f27defd4f7f85aa394821f9c18c52782bd19293b5ef4395b57740a",
+        "mean/1": "e165a40b6afae03935f9c35fc69c5b85a74d369a3495d136fb95d1ef220a3c6c",
+        "mean/2": "94c05f5f9552b7d585c5222024104f28f7e0d899b57f0d817f3cf740f4e9c7ee",
+        "mean/3": "b6f98e57a633786417f70ffaa9bde05b5b4f86f4cc9296623a97be6f8887f307",
+        "mean/4": "092d541764fb9772a0869fb244887c4fea2f6e054413e2efeb15e8214921cb8e",
+        "g2g_sum/0": "628c16f46c44b9beb7c36f1cb865b816456b9ffc97e1960c973755c838426bb9",
+        "g2g_sum/1": "738eb9a255146a3ec21e7a16ec6965bf514762ad627427d480d23b8a3712f030",
+        "g2g_sum/2": "a5db15b41c67644cf7debc9dda0bee706de9a4c43d77e2bac763be50a6a457e8",
+        "g2g_sum/3": "f0ec075d12abdb3ad6b0361b1d2abc48d890d0c1d7fdad237eb6a2f85209b221",
+        "g2g_sum/4": "112ef08e32ce8095b67e37c6b85194a0f594d72bf20432aec13afd2a489f4735"
+      },
+      "fits": 10,
+      "greedy_tours": 2000
+    }
+  },
+  "complete": false
+}
