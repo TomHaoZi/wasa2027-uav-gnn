@@ -5,7 +5,7 @@
       "docs/paired_results.md": "17374e7183bc0a88c69d466f34a6f3ef12ddd763e4f71bc370389092c904cbea",
       "docs/relative_effects.md": "a8293763b4a9f736478892933a6b65dc58c80acff956583857cade986cde98a2",
       "docs/split_sensitivity.md": "1931d057718e5b4ee77421f08d570df97a260b218cb2720ff5540f00cd3bb5be",
-      "results/paper_metrics.json": "24998bf3ae28334e525ac69a237f0080daf68e1890a451213f7d4f8af0020aa5",
+      "results/paper_metrics.json": "0c80d8f7d0522b7fea105ace93cab81c9e20fada4e21d096732e1f0fde108e8d",
       "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
       "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
       "results/wasa_figure_render.json": "0d3a968b1fe2ecc453f2a8b945c36230e5aadd15beaf6eac05a978a29ef12b29",
@@ -13,7 +13,7 @@
       "results/wasa_split_sensitivity.json": "bdac699e781c5f6b25ff8a77eba1f1b7fc27103d6c883d4a4bc45daa4b6e7b77",
       "results/wasa_statistics.json": "1e8d493c21075fc4f6917f80014c675c9dd768881c0aeddddb19c3c5c6ce0181"
     },
-    "source_files": 104
+    "source_files": 105
   },
   "figures": 5,
   "final_diagnostics": {
@@ -32,7 +32,7 @@
     "Keywords": "UAV routing, Sensor networks, Graph neural networks",
     "Title": "AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks"
   },
-  "numeric_tags": 352,
+  "numeric_tags": 355,
   "pages": 12,
   "passes": [
     "pdflatex",
@@ -57,7 +57,7 @@
     "https://doi.org/10.52202/068431-0637",
     "https://github.com/TomHaoZi/wasa2027-uav-gnn"
   ],
-  "pdf_sha256": "fd110eb2f536db8c0e7e2b4608ac61c77b6e68b7b0a43a58f80f591bc25a12e0",
+  "pdf_sha256": "feecaa8fb02a9879429e0c3df9f9efa95b387c33cd331fd92291efff3da682f4",
   "tables": 6,
   "toolchain": {
     "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
@@ -70,9 +70,9 @@
     "figures/fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
     "figures/fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3",
     "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
-    "main.tex": "e8d69a486d119f3294010595aa977f4990f2f3f79b56a6a27648221daee5c5b4",
+    "main.tex": "eb7ec9e51d85411935e4ea5acb7ee22203f5d28194bc6091356efe878b1d849b",
     "references.bib": "0896c50aa96ab0c78114c5a2f6b8166470ed2e0d9e18332efa352cdea344e31f",
     "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
   },
-  "zip_sha256": "9b5e3dc051fbe25d672279ca436d5d389a75c7e68d9d967f8d844847bf2abcfb"
+  "zip_sha256": "0ff6fabe1711061bcee7be6e687a6b12a0db0e726e40aa1c17ae9d552d3127c0"
 }

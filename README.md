@@ -20,7 +20,7 @@ All percentage comparisons above use unrounded means. A lower score represents a
 
 ## Rebuild the paper
 
-The tested environment uses Linux x86-64, Python 3.12, CPU PyTorch, TeX Live, Latin Modern and Poppler. The repository supplies `llncs.cls` and `splncs04.bst`. On Debian or Ubuntu the system packages include `texlive-latex-base`, `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`, `lmodern` and `poppler-utils`.
+The tested environment uses Linux x86-64, Python 3.12.14, PyTorch 2.9.1+cpu, TeX Live, Latin Modern and Poppler. The [requirements](requirements.txt) pin NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8 and fontTools 4.61.1. The repository supplies `llncs.cls` and `splncs04.bst`. On Debian or Ubuntu the system packages include `texlive-latex-base`, `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`, `lmodern` and `poppler-utils`.
 
 ```bash
 python3.12 -m venv .venv
@@ -30,7 +30,7 @@ python -m pip install -r requirements.txt
 python reproduce.py --render
 ```
 
-The last command runs the tests, checks the supplied observations and derived values, redraws all five vector figures, builds a source ZIP, extracts it to a fresh temporary directory and compiles that exact project. The build runs pdfLaTeX, BibTeX and two more pdfLaTeX passes. It checks the final log and bibliography, page count, figure bounds, font embedding and absence of raster images. Page and figure PNGs go to `build/proofs/` and final TeX logs to `build/tex/`. Omit `--render` to skip the PNGs. Scripts resolve repository paths from their own location.
+The last command runs the tests, checks the completed training record, supplied observations and derived values, redraws all five vector figures, builds a source ZIP, extracts it to a fresh temporary directory and compiles that exact project. The build runs pdfLaTeX, BibTeX and two more pdfLaTeX passes. It checks the final log and bibliography, page count, figure bounds, font embedding and absence of raster images. Page and figure PNGs go to `build/proofs/` and final TeX logs to `build/tex/`. Omit `--render` to skip the PNGs. Scripts resolve repository paths from their own location.
 
 For a read-only check before rebuilding, run `python build_paper.py --check` with the release toolchain. It verifies the exact ZIP bytes, compiles it separately, checks the PDF byte for byte and compares the release record with the source files, input hashes and derived reports. Before packaging, the builder also compares every marked value and table against the numerical report. It checks that the plotted data, plotter and five PDF files match the same rendering run. The check uses only the Python standard library, TeX and Poppler. Different TeX or compression library versions can change the bytes. Use the full numerical rebuild above to check a different toolchain.
 
@@ -59,6 +59,7 @@ The default command above verifies the stored experiments. The following longer 
 | `python reproduce.py --evaluate --workers 4` | Evaluate the original networks, all factorial configurations, the networks with known initializations and the classical solvers, then redo the analysis and release. |
 | `python reproduce.py --retrain --workers 4` | Train all 40 factorial policies and refit the 15 networks with known initializations first, then run the evaluation and build. |
 | `python reproduce.py --refresh` | Recalculate derived JSON and update tagged values in the manuscript after an experiment has changed. |
+| `python audit_retraining.py` | Check the [completed replay](docs/retraining.md) against the training sources, 55 selected states and all recorded observations. Add `--history` to check the five published stages in a full Git clone. |
 | `python audit_retraining.py --run --workers 2` | Retrain the eight factorial cells and three refit architectures in a fresh directory without copying any weights. Check every selected tensor and the full score arrays. |
 | `python fit_controls.py` | Regenerate initial parameters and check selected tensors and validation costs for all refitted policies. |
 | `python run_extensions.py --verify --exhaustive` | Verify every ordered extension and superset optimum. Score every candidate single insertion in the simulator at each step. |
@@ -74,6 +75,8 @@ The default command above verifies the stored experiments. The following longer 
 | `python inference_audit.py` | Recompute counts, effects, intervals and exact tests directly from the saved layout vectors, using NumPy alone. |
 | `python paper_data.py` | Check numerical consistency, including the raw observation summaries and all marked TeX values, without modifying files. |
 | `python -m unittest discover -s tests -v` | Check search invariants, exact optima, geometry, the estimator and statistical procedures. |
+
+The [source-only replay](docs/retraining.md) reproduced all 40 pooling runs and 15 seeded refits. Five AeroGraph refits matched the corresponding all-mean weights, giving 50 distinct selected states. An ordinary build checks the record without rerunning training. If you deliberately change the training code or observations, use a fresh checkout, regenerate the pooling runs and refits, run `python audit_retraining.py --run --workers 2 --save` against them, then rebuild the evaluations and manuscript. The historical Git checks refer to this release only.
 
 The primary benchmark is defined by the supplied checkpoints. Restore missing files from the release commit to reproduce the original validation checks. `train_v4_models.py` can train replacements from the documented recipe. It records them in `results/train_v4_recovery.json`, leaving the historical log intact. Historical initializations predate the seed-before-construction fix, so a newly trained file can differ from the archived weights. The controlled factorial runs seed initialization and sampling separately using identical settings across the eight variants. The [training replication](docs/refits.md) records initial tensor digests and all nine validation scores for each architecture and seed. Source hashes in [paper_metrics.json](results/paper_metrics.json) identify the inputs used for the release. Timing is machine dependent. After any new run, check effect directions, the interpretation in prose and the final layout. The updater changes marked numbers and table rows only.
 
@@ -106,6 +109,7 @@ The [protocol](docs/protocol.md) gives the seed streams, controls, missing cells
 
 | Entry point | Measured output in `results/` |
 |---|---|
+| `audit_retraining.py` | `wasa_retraining.json` identifies the training code, library versions, parameters and full numerical results matched by each stage of the isolated replay. |
 | `audit_checkpoints.py` | `wasa_validation.json` reports validation costs by seed, model and layout and compares the primary weights with the saved training logs. |
 | `audit_splits.py` and `split_sensitivity.py` | `wasa_splits.json` records input overlaps across sizes and the geometry checks. `wasa_split_sensitivity.json` maps every contrast to its input streams and reports the paired analysis after removing shared seeds. |
 | `fit_controls.py` and `run_refits.py` | `wasa_refit_training.json` has tensor digests, validation scores and selection steps. `wasa_refits.json` contains the winning orders, final scores and insertion histories on the independent cohorts. The weights live under `checkpoints_refit/` and `checkpoints_paired/`. |
@@ -141,6 +145,7 @@ The historical v4 and v5 summaries and all earlier checkpoints remain available.
 
 ### Submission audit and controlled replay
 
+- Repeated 55 training runs from source in a clean directory. Verified exact agreement of the selected parameters, 8,000 greedy costs, 135 refit validation means and 720 selected validation costs. Added a check for all five published stages and protected completed records against interrupted replays.
 - Clarified the sample SD across seed means and the still-air planning step in the wind evaluation. Kept short inequalities and paired test results together in the typeset manuscript.
 - Added a retrospective paired analysis of the 12 relative effects in the abstract and insertion studies. The confidence intervals preserve pairing across policies and stages. The original additive tests and correction families are unchanged.
 - Added direct checks for stale table rows, changed or omitted numerical tags and mismatches between the plotting run and the release files. All five plots must render successfully before any figure is replaced.

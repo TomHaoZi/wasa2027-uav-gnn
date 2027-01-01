@@ -723,6 +723,14 @@
       "val_every": 50,
       "weight_decay": 0.0001
     },
+    "training_replay": {
+      "distinct_selected_parameter_sets": 50,
+      "fits": 55,
+      "greedy_costs": 8000,
+      "refit_validation_means": 135,
+      "selected_refit_costs": 720,
+      "training_sources": 17
+    },
     "training_validation_per_size": 16,
     "uniform_N": [
       30,
@@ -4826,6 +4834,10 @@
       "tex": "21",
       "value": 21
     },
+    "ReplayedFits": {
+      "tex": "55",
+      "value": 55
+    },
     "Resamples": {
       "tex": "10,000",
       "value": 10000
@@ -8046,6 +8058,7 @@
       231
     ],
     "FactorModels": [
+      151,
       301
     ],
     "FailureCap": [
@@ -8414,8 +8427,14 @@
     "RefitLargeAeroGraphvsoriginalinitialP": [
       407
     ],
+    "RefitModels": [
+      151
+    ],
     "RefitSeq2SeqRLClosure": [
       407
+    ],
+    "ReplayedFits": [
+      151
     ],
     "Resamples": [
       155
@@ -8831,6 +8850,7 @@
     "wasa_refit_training.json": "c2a942b6cc19746f39d6958d23379ee685697af83227160ef77912e0e1d56ea8",
     "wasa_refits.json": "4b31ae2f5e4a1ea8678da4832302a38db49aa1f37955d4e77d6bc71356ce277e",
     "wasa_replication.json": "5ddfe6ab06ec26c9acdcc416f5d18010e61760e85b99602ecfa91e98a125f46e",
+    "wasa_retraining.json": "36d23d158bd994e5868410fc9db9f35cdad4d68540f313b92702b903c3785882",
     "wasa_search_control.json": "e7642350747259d7ce1ae4053ec356347c7f69adb38fd4817a4fa9c10aac7bb6",
     "wasa_shifts.json": "882e1a7a39fddbcfd44ca2c8ba5fc64f4e73f6b8e0c0d81af5362dde890e034a",
     "wasa_splits.json": "a15e11eab7f7b3420f82d61211bc7497f555bc1d798fdb853b643017f363b909",
@@ -8870,6 +8890,7 @@
     "sensitivity": "wasa_shifts.summary + wasa_grid_transfer.summary",
     "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
     "stop_time": "wasa_stop_time.summary + wasa_statistics.tests.stop_time",
+    "training_replay": "wasa_retraining.matches + wasa_refit_training.policies",
     "urban": "wasa_urban_validation + wasa_urban_geometry + wasa_statistics.tests.urban + wasa_grid_transfer"
   }
 }

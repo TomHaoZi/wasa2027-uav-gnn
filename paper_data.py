@@ -642,6 +642,7 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
     add("FamilyCount", len(tests), "d")
     add("PrimaryModels", protocol["validation"]["archived"], "d")
     add("RefitModels", protocol["refits"]["policies"], "d")
+    add("ReplayedFits", protocol["training_replay"]["fits"], "d")
     add("RefitMatches", protocol["refits"]["matches_all_mean"], "d")
     for family, prefix in (("refit100", "Small"), ("refit500", "Large")):
         for key, test in tests[family].items():
@@ -1091,6 +1092,37 @@ def refit_provenance(validation, training):
     return rows
 
 
+def replay_counts(record, training):
+    """Check all original observations before counting reproduced training jobs."""
+    from audit_retraining import verify
+    from run_paired_ablation import COUNT, SCALES
+
+    fits = verify(record)
+    matches = record["matches"]
+    if any(record[k] != training[k] for k in ("torch", "numpy")):
+        raise ValueError("training replay and refit versions differ")
+    rows = [item for models in training["policies"].values() for item in models]
+    cases = sum(sum(map(len, row["by_size_J"].values())) for row in rows)
+    greedy = sum(row.get("greedy_tours", 0) for row in matches.values())
+    if (
+        matches["refits"]["selected_validation_cases"] != cases
+        or matches["refits"]["fits"] != len(rows)
+        or greedy != (fits - len(rows)) * COUNT * len(SCALES)
+    ):
+        raise ValueError("training replay has missing observations")
+    weights = [w for row in matches.values() for w in row["named_parameter_sha256"].values()]
+    if len(weights) != fits:
+        raise ValueError("missing parameter digests")
+    return {
+        "fits": fits,
+        "distinct_selected_parameter_sets": len(set(weights)),
+        "greedy_costs": greedy,
+        "refit_validation_means": sum(len(row["validation"]) for row in rows),
+        "selected_refit_costs": cases,
+        "training_sources": len(record["source_sha256"]),
+    }
+
+
 def input_checksums():
     from fit_controls import checkpoint
     from model import POOLING
@@ -1114,6 +1146,7 @@ def input_checksums():
             "disjoint",
             "refits",
             "refit_training",
+            "retraining",
             "insertion",
             "stop_time",
             "shifts",
@@ -1256,6 +1289,11 @@ def refresh(write=False):
     protocol["insertion_threshold_J"] = load("wasa_insertion")["tolerance_J"]
     protocol["quadrature"] = {key: population[key] for key in ("orders", "maximum_target_change")}
     protocol["factorial_checkpoints"] = len(SEEDS) * len(POOLING)
+    protocol["training_replay"] = replay_counts(load("wasa_retraining"), refit_training)
+    if protocol["training_replay"]["fits"] != (
+        protocol["factorial_checkpoints"] + protocol["refits"]["policies"]
+    ):
+        raise ValueError("incomplete replication of seeded training")
     protocol["pooling_codes"] = POOLING
     protocol["paired_family_sizes"] = {name: len(family) for name, family in stats["tests"].items()}
     protocol["paired_family_sizes"]["factorial"] = sum(
@@ -1284,6 +1322,7 @@ def refresh(write=False):
         "sources": {
             "figures": "wasa_figure_data.fig1 through fig5",
             "relative_effects": "wasa_relative_effects.estimates by additive contrast",
+            "training_replay": "wasa_retraining.matches + wasa_refit_training.policies",
             "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
             "refits": "wasa_refit_training + wasa_refits + wasa_statistics.tests.refit100 and refit500",
             "exact_gaps": "wasa_exact_gaps.by_layout_then_seed + wasa_statistics.tests.exact_gaps and exact_bounds",
