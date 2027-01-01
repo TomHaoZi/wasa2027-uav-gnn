@@ -141,6 +141,7 @@ The historical v4 and v5 summaries and all earlier checkpoints remain available.
 
 ### Submission audit and controlled replay
 
+- Clarified the sample SD across seed means and the still-air planning step in the wind evaluation. Kept short inequalities and paired test results together in the typeset manuscript.
 - Added a retrospective paired analysis of the 12 relative effects in the abstract and insertion studies. The confidence intervals preserve pairing across policies and stages. The original additive tests and correction families are unchanged.
 - Added direct checks for stale table rows, changed or omitted numerical tags and mismatches between the plotting run and the release files. All five plots must render successfully before any figure is replaced.
 - Reconciled the older prune–swap and full JPR configurations, fixed coverage predicates and resolved repository paths relative to source files.
