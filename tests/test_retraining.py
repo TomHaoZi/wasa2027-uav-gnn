@@ -1,13 +1,36 @@
 """The training replay must be isolated from the original weights."""
 
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import audit_retraining as audit
+import run_paired_ablation as ablation
 
 
 class RetrainingTests(unittest.TestCase):
+    def test_ablation_startup_creates_missing_result_tree(self):
+        class ReachedWorkers(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "results"
+            weights = output / "checkpoints_paired"
+            self.assertFalse(output.exists())
+            with (
+                patch.object(ablation, "ROOT", output),
+                patch.object(ablation, "WEIGHTS", weights),
+                patch.object(
+                    ablation, "ProcessPoolExecutor", side_effect=ReachedWorkers
+                ),
+                patch("sys.argv", ["run_paired_ablation.py", "--retrain"]),
+                self.assertRaises(ReachedWorkers),
+            ):
+                ablation.main()
+            self.assertTrue(weights.is_dir())
+            self.assertEqual(list(weights.iterdir()), [])
+
     def test_separate_training_programs_and_stage_order(self):
         self.assertTrue(all(Path(f).suffix == ".py" for f in audit.FILES))
         self.assertEqual(audit.STAGES, ("mean", "sum", "uav", "pointer", "refits"))

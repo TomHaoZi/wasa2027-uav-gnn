@@ -77,7 +77,7 @@ def main():
     )
     args = parser.parse_args()
     modes, output = POOLS[args.pooling]
-    WEIGHTS.mkdir(exist_ok=True)
+    WEIGHTS.mkdir(parents=True, exist_ok=True)
     jobs = [(mode, seed, args.retrain) for seed in SEEDS for mode in modes]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = dict(pool.map(evaluate, jobs))
