@@ -31,7 +31,8 @@
   "verified_stages": [
     "mean",
     "sum",
-    "uav"
+    "uav",
+    "pointer"
   ],
   "matches": {
     "mean": {
@@ -84,6 +85,24 @@
         "g2g_uav_sum/2": "e314f842e3cf818ef0e02bebc4346c0bd2f33ee0602d9b0823c83be307e44725",
         "g2g_uav_sum/3": "bed65d882c5cb09e5040e4a060d0b2374774862a13d25064ceee1d004bbd29f6",
         "g2g_uav_sum/4": "c2a6e96c8dc1a6233e5ac8297f351d84e0469f5fd27708e7948dd7782c629e01"
+      },
+      "fits": 10,
+      "greedy_tours": 2000
+    },
+    "pointer": {
+      "file": "wasa_pointer_ablation.json",
+      "json_content_sha256": "4d7126e46388b4720744e594fcfed2ce005459e9a5caefdd8d1d47d9287e6f7f",
+      "named_parameter_sha256": {
+        "pointer_sum/0": "c8783d49194ad22501e78494b7df192872e3747340ee497b477243df41fce979",
+        "pointer_sum/1": "cf473412d68016f981814ee983c763432085592e826871ff46d24e1b8446dc91",
+        "pointer_sum/2": "b7e35bc1cae4856033399623dab8a4a91a47809790930810272703fc8bc98d5a",
+        "pointer_sum/3": "0cf377905129f9102c350477f2a547a58985ca44901f5c5c7f4fcd37a3122526",
+        "pointer_sum/4": "097690343a18417c0383ef6b18d62b39c0ae13f7a7b3076d6c317ea512570b8e",
+        "g2g_pointer_sum/0": "426d373e0196b2f73848cdb3ff085cb546d10531389e29a8f1360ce77d462a21",
+        "g2g_pointer_sum/1": "4f457ec91025d6d361c4deeea888baea1015893463ca7825aea5e7ddd1a2aeb0",
+        "g2g_pointer_sum/2": "ea22a8c70535bf5932c36b304630a152e465af92771186839655e443b10be403",
+        "g2g_pointer_sum/3": "461f30cf296457c37c67c49af45f502ffafe2e095f4106325c6e25b64c08c312",
+        "g2g_pointer_sum/4": "ed9f40f0818c48061c7bb3998f8e7f104636d460a232aa41809417be70992bcd"
       },
       "fits": 10,
       "greedy_tours": 2000
