@@ -32,7 +32,8 @@
     "mean",
     "sum",
     "uav",
-    "pointer"
+    "pointer",
+    "refits"
   ],
   "matches": {
     "mean": {
@@ -106,7 +107,30 @@
       },
       "fits": 10,
       "greedy_tours": 2000
+    },
+    "refits": {
+      "file": "wasa_refit_training.json",
+      "json_content_sha256": "75dd3fa712fd881db60db68706b1502557fb1abc26f87c57bbeb8ac51026b8ab",
+      "named_parameter_sha256": {
+        "AeroGraph/0": "792b61db53f27defd4f7f85aa394821f9c18c52782bd19293b5ef4395b57740a",
+        "AeroGraph/1": "e165a40b6afae03935f9c35fc69c5b85a74d369a3495d136fb95d1ef220a3c6c",
+        "AeroGraph/2": "94c05f5f9552b7d585c5222024104f28f7e0d899b57f0d817f3cf740f4e9c7ee",
+        "AeroGraph/3": "b6f98e57a633786417f70ffaa9bde05b5b4f86f4cc9296623a97be6f8887f307",
+        "AeroGraph/4": "092d541764fb9772a0869fb244887c4fea2f6e054413e2efeb15e8214921cb8e",
+        "GAT-DRL/0": "4e57e3177058cc6d2d723e27357ea97cc996cec40923033c0befd51197fdf35e",
+        "GAT-DRL/1": "6c429e9fb3caac904383da8f561f4fba571b6f5cbaa075ce7423776b0dc144da",
+        "GAT-DRL/2": "5a473e6dffaccfe4f2bebdf74ee37c6b181176d1c30bff127c573a7ba76d405c",
+        "GAT-DRL/3": "48dced92c84bf1bca9acc579746b37d4734283fa945067607f2f17d090aec820",
+        "GAT-DRL/4": "2d3ca644992a4206ba02fc3b4703391dc5d22611329056b20a3e808f9163d7c2",
+        "Seq2Seq-RL/0": "cfbe80ec0937023bb4e1a5d9b136508ae8ff9fd16acc338effc4a8f65e0c428b",
+        "Seq2Seq-RL/1": "847ff94280355c1cd369f037654baf330de0d87db3db37c326b757027990355e",
+        "Seq2Seq-RL/2": "2469d80d3e5d46367aa459828f9bf09d5cf6215f26f9801b0ae601d86f4e5304",
+        "Seq2Seq-RL/3": "c025e17a08790946bbaa1d0d99dd757d9a06f8ee8dab75b9e059aa15faa27729",
+        "Seq2Seq-RL/4": "da972a59107ad0140481a8483844bdef0b1751b350482e5901779bddd784e012"
+      },
+      "fits": 15,
+      "selected_validation_cases": 720
     }
   },
-  "complete": false
+  "complete": true
 }
