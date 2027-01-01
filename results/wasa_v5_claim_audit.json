@@ -1,0 +1,2627 @@
+{
+  "source_commit": "0cfb5a4c1085b76b24a97fb4398e7eb03dd294c9",
+  "checks": 291,
+  "inconsistent": 15,
+  "scope": "Decimal measurements, win counts and specified labels. DQN uses summary.json. Protocol and inference issues are reported in docs/audit.md.",
+  "records": [
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph parameters (thousands)",
+      "printed": "56.6",
+      "measured": 56.576,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph file (KiB)",
+      "printed": "234.3",
+      "measured": 234.3388671875,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "temperature",
+      "printed": "0.5",
+      "measured": 0.5,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "temperature",
+      "printed": "0.75",
+      "measured": 0.75,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "temperature",
+      "printed": "1.0",
+      "measured": 1.0,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "N=30 PS gap vs ILS (%)",
+      "printed": "4.39",
+      "measured": 4.392749433843002,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "N=50 PS gap vs ILS (%)",
+      "printed": "4.21",
+      "measured": 4.204899491970315,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "N=30 ILS / PS time",
+      "printed": "79.6",
+      "measured": 79.6119793298027,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "N=50 ILS / PS time",
+      "printed": "81.8",
+      "measured": 81.85173073269671,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph mean (kJ-eq)",
+      "printed": "182.71",
+      "measured": 182.70662135921924,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph seed SD (kJ-eq)",
+      "printed": "2.45",
+      "measured": 2.445905656182495,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM N=500 (kJ-eq)",
+      "printed": "187.32",
+      "measured": 187.31860607441513,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM saving (%)",
+      "printed": "2.46",
+      "measured": 2.462107108230166,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM p",
+      "printed": "1.4e-8",
+      "measured": 1.3777781244848139e-08,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT energy",
+      "printed": "188.93",
+      "measured": 188.93461445788606,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT saving (%)",
+      "printed": "3.30",
+      "measured": 3.296374841919206,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT p",
+      "printed": "9.4e-10",
+      "measured": 9.347048585220696e-10,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT-DRL / AeroGraph time",
+      "printed": "9.9",
+      "measured": 9.912273935339975,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "Seq energy",
+      "printed": "182.59",
+      "measured": 182.59021859066803,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "Seq2Seq-RL / AeroGraph time",
+      "printed": "6.1",
+      "measured": 6.065746238370799,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "25% loss gain (%)",
+      "printed": "29.3",
+      "measured": 29.260700389105086,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "25% loss p",
+      "printed": "9.5e-5",
+      "measured": 9.488817432548241e-05,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "urban KM saving (%)",
+      "printed": "11.90",
+      "measured": 11.902787990108937,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "urban KM p",
+      "printed": "8.3e-10",
+      "measured": 8.27893173553169e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "minimum makespan saving (%)",
+      "printed": "7.0",
+      "measured": 7.00009533247492,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "maximum makespan saving (%)",
+      "printed": "7.8",
+      "measured": 7.801093172371198,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 44,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "maximum makespan p",
+      "printed": "2.2e-6",
+      "measured": 2.2372707133508124e-06,
+      "rule": "upper_bound",
+      "consistent": false
+    },
+    {
+      "reference": 54,
+      "source": "v4/uniform/500/K16/jpr",
+      "measure": "Seq2Seq-RL PS time (s)",
+      "printed": "12.7",
+      "measured": 12.738719325283077,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 54,
+      "source": "v4/uniform/500/K16/jpr",
+      "measure": "GAT-DRL PS time (s)",
+      "printed": "19.7",
+      "measured": 19.691539987407392,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 56,
+      "source": "v4/footprint",
+      "measure": "AeroGraph parameters (thousands)",
+      "printed": "56.6",
+      "measured": 56.576,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 56,
+      "source": "v4/footprint",
+      "measure": "AeroGraph file (KiB)",
+      "printed": "234.3",
+      "measured": 234.3388671875,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph N=500 (kJ-eq)",
+      "printed": "182.71",
+      "measured": 182.70662135921924,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM saving (%)",
+      "printed": "2.46",
+      "measured": 2.462107108230166,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM p",
+      "printed": "1.38e-8",
+      "measured": 1.3777781244848139e-08,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT saving (%)",
+      "printed": "3.30",
+      "measured": 3.296374841919206,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT p",
+      "printed": "9.35e-10",
+      "measured": 9.347048585220696e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT-DRL / AeroGraph time",
+      "printed": "9.9",
+      "measured": 9.912273935339975,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "Seq2Seq-RL / AeroGraph time",
+      "printed": "6.1",
+      "measured": 6.065746238370799,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "25% loss gain (%)",
+      "printed": "29.3",
+      "measured": 29.260700389105086,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "urban KM saving (%)",
+      "printed": "11.90",
+      "measured": 11.902787990108937,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "urban KM p",
+      "printed": "8.28e-10",
+      "measured": 8.27893173553169e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "minimum makespan saving (%)",
+      "printed": "7.0",
+      "measured": 7.00009533247492,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "maximum makespan saving (%)",
+      "printed": "7.8",
+      "measured": 7.801093172371198,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 60,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "maximum makespan p",
+      "printed": "2.2e-6",
+      "measured": 2.2372707133508124e-06,
+      "rule": "upper_bound",
+      "consistent": false
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph parameters (thousands)",
+      "printed": "56.6",
+      "measured": 56.576,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "AeroGraph N=500 (kJ-eq)",
+      "printed": "182.71",
+      "measured": 182.70662135921924,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM saving (%)",
+      "printed": "2.46",
+      "measured": 2.462107108230166,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "KM p",
+      "printed": "1.38e-8",
+      "measured": 1.3777781244848139e-08,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT saving (%)",
+      "printed": "3.30",
+      "measured": 3.296374841919206,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT p",
+      "printed": "9.35e-10",
+      "measured": 9.347048585220696e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "GAT-DRL / AeroGraph time",
+      "printed": "9.9",
+      "measured": 9.912273935339975,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "Seq2Seq-RL / AeroGraph time",
+      "printed": "6.1",
+      "measured": 6.065746238370799,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "25% loss gain (%)",
+      "printed": "29.3",
+      "measured": 29.260700389105086,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "urban KM saving (%)",
+      "printed": "11.90",
+      "measured": 11.902787990108937,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "urban KM p",
+      "printed": "8.28e-10",
+      "measured": 8.27893173553169e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "minimum makespan saving (%)",
+      "printed": "7.0",
+      "measured": 7.00009533247492,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "maximum makespan saving (%)",
+      "printed": "7.8",
+      "measured": 7.801093172371198,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 388,
+      "source": "v4/footprint, v4/ILS and PS, v4/lifetime, v5/uniform500, v5/urban and v5/fleet",
+      "measure": "maximum makespan p",
+      "printed": "2.2e-6",
+      "measured": 2.2372707133508124e-06,
+      "rule": "upper_bound",
+      "consistent": false
+    },
+    {
+      "reference": 75,
+      "source": "EnvConfig",
+      "measure": "minimum charge",
+      "printed": "0.4",
+      "measured": 0.4,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 75,
+      "source": "EnvConfig",
+      "measure": "maximum charge",
+      "printed": "1.0",
+      "measured": 1.0,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 84,
+      "source": "EnvConfig",
+      "measure": "uplink amplifier (pJ)",
+      "printed": "0.1",
+      "measured": 0.1,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "p0_blade",
+      "printed": "79.86",
+      "measured": 79.86,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "pi_induced",
+      "printed": "88.63",
+      "measured": 88.63,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "v0_hover",
+      "printed": "4.03",
+      "measured": 4.03,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "d0_drag",
+      "printed": "0.6",
+      "measured": 0.6,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "rho_air",
+      "printed": "1.225",
+      "measured": 1.225,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "s_solidity",
+      "printed": "0.05",
+      "measured": 0.05,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "a_rotor",
+      "printed": "0.503",
+      "measured": 0.503,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "p_hover",
+      "printed": "168.49",
+      "measured": 168.49,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 92,
+      "source": "EnvConfig and v4/physics",
+      "measure": "p_fly",
+      "printed": "138.55",
+      "measured": 138.54774973861583,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 155,
+      "source": "jpr.py",
+      "measure": "temperature",
+      "printed": "0.5",
+      "measured": 0.5,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 155,
+      "source": "jpr.py",
+      "measure": "temperature",
+      "printed": "0.75",
+      "measured": 0.75,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 155,
+      "source": "jpr.py",
+      "measure": "temperature",
+      "printed": "1.0",
+      "measured": 1.0,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 160,
+      "source": "jpr.py",
+      "measure": "merge radius multiple",
+      "printed": "1.6",
+      "measured": 1.6,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 186,
+      "source": "v4/uniform, v4/footprint",
+      "measure": "ILS 30 (s)",
+      "printed": "2.37",
+      "measured": 2.3718566129729153,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 186,
+      "source": "v4/uniform, v4/footprint",
+      "measure": "ILS 50 (s)",
+      "printed": "3.88",
+      "measured": 3.8795283744612243,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 186,
+      "source": "v4/uniform, v4/footprint",
+      "measure": "MLP-DQN parameters (thousands)",
+      "printed": "194.6",
+      "measured": 194.61,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 186,
+      "source": "v4/uniform, v4/footprint",
+      "measure": "Seq2Seq-RL parameters (thousands)",
+      "printed": "80.9",
+      "measured": 80.896,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 186,
+      "source": "v4/uniform, v4/footprint",
+      "measure": "GAT-DRL parameters (thousands)",
+      "printed": "56.7",
+      "measured": 56.712,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 225,
+      "source": "summary/uniform_scaling/50, v4/uniform/50",
+      "measure": "MLP-DQN mean (kJ-eq)",
+      "printed": "96.08",
+      "measured": 96.08465432543227,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 225,
+      "source": "summary/uniform_scaling/50, v4/uniform/50",
+      "measure": "MLP-DQN seed SD (kJ-eq)",
+      "printed": "0.38",
+      "measured": 0.38246624443109156,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 225,
+      "source": "summary/uniform_scaling/50, v4/uniform/50",
+      "measure": "50% pruned",
+      "printed": "96.88",
+      "measured": 96.88213142095339,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 225,
+      "source": "summary/uniform_scaling/50, v4/uniform/50",
+      "measure": "90% pruned",
+      "printed": "99.19",
+      "measured": 99.1916440463417,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 225,
+      "source": "summary/uniform_scaling/50, v4/uniform/50",
+      "measure": "AeroGraph raw",
+      "printed": "54.38",
+      "measured": 54.384234994895536,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "raw energy",
+      "printed": "195.33",
+      "measured": 195.33101053555993,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "KM N=500 (kJ-eq)",
+      "printed": "187.32",
+      "measured": 187.31860607441513,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "raw heads",
+      "printed": "85.6",
+      "measured": 85.604,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "KM heads",
+      "printed": "30.0",
+      "measured": 30.0,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Aero heads",
+      "printed": "70.2",
+      "measured": 70.2,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "AeroGraph mean (kJ-eq)",
+      "printed": "182.71",
+      "measured": 182.70662135921924,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "AeroGraph seed SD (kJ-eq)",
+      "printed": "2.45",
+      "measured": 2.445905656182495,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "vs KM wins",
+      "printed": "46",
+      "measured": 46,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "vs KM instances",
+      "printed": "50",
+      "measured": 50,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "KM saving (%)",
+      "printed": "2.46",
+      "measured": 2.462107108230166,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "KM p",
+      "printed": "1.38e-8",
+      "measured": 1.3777781244848139e-08,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "vs GAT wins",
+      "printed": "49",
+      "measured": 49,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "vs GAT instances",
+      "printed": "50",
+      "measured": 50,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "GAT-DRL mean (kJ-eq)",
+      "printed": "188.93",
+      "measured": 188.93461445788606,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "GAT-DRL seed SD (kJ-eq)",
+      "printed": "2.48",
+      "measured": 2.4762250162954613,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "GAT saving (%)",
+      "printed": "3.30",
+      "measured": 3.296374841919206,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "GAT p",
+      "printed": "9.35e-10",
+      "measured": 9.347048585220696e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "GAT-DRL / AeroGraph time",
+      "printed": "9.9",
+      "measured": 9.912273935339975,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Seq2Seq-RL mean (kJ-eq)",
+      "printed": "182.59",
+      "measured": 182.59021859066803,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Seq2Seq-RL seed SD (kJ-eq)",
+      "printed": "3.51",
+      "measured": 3.511943192315377,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Seq p",
+      "printed": "0.85",
+      "measured": 0.8544745296341687,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Seq2Seq-RL / AeroGraph time",
+      "printed": "6.1",
+      "measured": 6.065746238370799,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Aero (s)",
+      "printed": "2.67",
+      "measured": 2.6724969295565972,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 226,
+      "source": "v4/uniform/500/raw and v5/uniform/500",
+      "measure": "Seq (s)",
+      "printed": "16.21",
+      "measured": 16.210688197515438,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform raw_k1",
+      "printed": "74.54",
+      "measured": 74.53748879016142,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform plus_2opt",
+      "printed": "73.88",
+      "measured": 73.88141656343892,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform plus_prune",
+      "printed": "73.04",
+      "measured": 73.03791823202323,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform plus_merge",
+      "printed": "72.30",
+      "measured": 72.29926677227856,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform plus_swap",
+      "printed": "70.90",
+      "measured": 70.89986513518348,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform s16_jpr",
+      "printed": "68.72",
+      "measured": 68.7237515262705,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "uniform saving (%)",
+      "printed": "7.8",
+      "measured": 7.799749305021264,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered raw_k1",
+      "printed": "55.85",
+      "measured": 55.85474922921039,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered plus_2opt",
+      "printed": "55.38",
+      "measured": 55.38481330947879,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered plus_prune",
+      "printed": "55.10",
+      "measured": 55.104557744110075,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered plus_merge",
+      "printed": "54.21",
+      "measured": 54.214289646192825,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered plus_swap",
+      "printed": "53.08",
+      "measured": 53.083952600512525,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered s16_jpr",
+      "printed": "50.48",
+      "measured": 50.48467974702314,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered saving (%)",
+      "printed": "9.6",
+      "measured": 9.614347134833912,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "clustered merge saving",
+      "printed": "0.89",
+      "measured": 0.8902680979172501,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 227,
+      "source": "v5/exp2_jpr_ablation",
+      "measure": "merge / prune saving",
+      "printed": "3",
+      "measured": 3.176629505094709,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "N=30 PS gap vs ILS (%)",
+      "printed": "4.39",
+      "measured": 4.392749433843002,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "N=30 ILS / PS time",
+      "printed": "79.6",
+      "measured": 79.6119793298027,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "N=50 PS gap vs ILS (%)",
+      "printed": "4.21",
+      "measured": 4.204899491970315,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "N=50 ILS / PS time",
+      "printed": "81.8",
+      "measured": 81.85173073269671,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "Greedy+2opt30 (ms)",
+      "printed": "1.0",
+      "measured": 1.044608416268602,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "Greedy+2opt500 (ms)",
+      "printed": "18.3",
+      "measured": 18.252650912618265,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "K-means-Repair+2opt30 (ms)",
+      "printed": "3.5",
+      "measured": 3.5108366154599935,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "K-means-Repair+2opt500 (ms)",
+      "printed": "41.1",
+      "measured": 41.07283050427213,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "K1 30 (ms)",
+      "printed": "9.7",
+      "measured": 9.737190849380568,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "K1 500 (ms)",
+      "printed": "501.8",
+      "measured": 501.81273287325166,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "K16 30 (ms)",
+      "printed": "29.8",
+      "measured": 29.792710003443062,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "K16 500 (s)",
+      "printed": "1.83",
+      "measured": 1.8330846995383034,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "min saving vs KM (%)",
+      "printed": "2.1",
+      "measured": 2.138190247108851,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 228,
+      "source": "v4/uniform/PS",
+      "measure": "max saving vs KM (%)",
+      "printed": "11.9",
+      "measured": 11.862528820550756,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "fnd",
+      "printed": "4.53",
+      "measured": 4.529999999999999,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "fnd SD",
+      "printed": "0.27",
+      "measured": 0.27064737205448736,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "K-means-Repair+2opt gain",
+      "printed": "10.5",
+      "measured": 10.487804878048774,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "K-means-Repair+2opt FND",
+      "printed": "4.10",
+      "measured": 4.1,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "K-means-Repair+2opt p",
+      "printed": "0.24",
+      "measured": 0.23816695275919836,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "GAT-DRL gain",
+      "printed": "21.8",
+      "measured": 21.774193548387085,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "GAT-DRL FND",
+      "printed": "3.72",
+      "measured": 3.7199999999999998,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "GAT-DRL p",
+      "printed": "4.2e-4",
+      "measured": 0.000417607563925251,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "Seq2Seq-RL gain",
+      "printed": "15.9",
+      "measured": 15.856777493606145,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "Seq2Seq-RL FND",
+      "printed": "3.91",
+      "measured": 3.91,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "Seq2Seq-RL p",
+      "printed": "2.0e-3",
+      "measured": 0.002035778024100554,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "tnd10",
+      "printed": "9.95",
+      "measured": 9.95,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "tnd10 SD",
+      "printed": "0.65",
+      "measured": 0.6528782428600298,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "10% gain",
+      "printed": "15.7",
+      "measured": 15.697674418604649,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "10% p",
+      "printed": "1.5e-3",
+      "measured": 0.0014872810808312356,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "tnd25",
+      "printed": "16.61",
+      "measured": 16.610000000000003,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "tnd25 SD",
+      "printed": "0.78",
+      "measured": 0.7805446816166266,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "25% loss gain (%)",
+      "printed": "29.3",
+      "measured": 29.260700389105086,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "KM 25% loss",
+      "printed": "12.85",
+      "measured": 12.85,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "25% loss wins",
+      "printed": "20",
+      "measured": 20,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "25% loss instances",
+      "printed": "20",
+      "measured": 20,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "25% loss p",
+      "printed": "9.5e-5",
+      "measured": 9.488817432548241e-05,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "round 20",
+      "printed": "67.2",
+      "measured": 67.19,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "round 20 p",
+      "printed": "9.5e-5",
+      "measured": 9.542330812821151e-05,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "round 30",
+      "printed": "47.0",
+      "measured": 48.55,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "KM round 30",
+      "printed": "31.9",
+      "measured": 33.35,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "KM heads (single-flight proxy only)",
+      "printed": "16.6",
+      "measured": 16.56,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "Aero raw FND",
+      "printed": "4.02",
+      "measured": 4.0200000000000005,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 247,
+      "source": "v4/lifetime and v4/uniform/100 proxy",
+      "measure": "Aero PS FND",
+      "printed": "4.53",
+      "measured": 4.529999999999999,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "raw head count",
+      "printed": "32.3",
+      "measured": 32.32,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "w25 AeroGraph",
+      "printed": "55.23",
+      "measured": 55.22789677154947,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "w25 K-means-Repair+2opt",
+      "printed": "54.36",
+      "measured": 54.361709530480354,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "R260 AeroGraph",
+      "printed": "79.53",
+      "measured": 79.53030792216873,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "R260 K-means-Repair+2opt",
+      "printed": "78.98",
+      "measured": 78.98126205000705,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "w25 PS heads",
+      "printed": "20.5",
+      "measured": 20.54,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "w200 PS heads",
+      "printed": "31.0",
+      "measured": 31.048000000000002,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "R180 PS heads",
+      "printed": "31.4",
+      "measured": 31.416000000000004,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "R260 PS heads",
+      "printed": "25.8",
+      "measured": 25.828000000000003,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "min saving",
+      "printed": "8.2",
+      "measured": 8.176674546648988,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 276,
+      "source": "v4/sensitivity",
+      "measure": "max saving",
+      "printed": "17.5",
+      "measured": 17.520917297526196,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 Aero",
+      "printed": "36.25",
+      "measured": 36.249302909527685,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 KM",
+      "printed": "36.31",
+      "measured": 36.313502160846866,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 vs KM wins",
+      "printed": "29",
+      "measured": 29,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 vs KM instances",
+      "printed": "50",
+      "measured": 50,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 KM p",
+      "printed": "0.83",
+      "measured": 0.8318167262471776,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 Seq",
+      "printed": "36.74",
+      "measured": 36.736838966928765,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "50 Seq p",
+      "printed": "1.5e-4",
+      "measured": 0.00014839594600795004,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "100 KM",
+      "printed": "48.90",
+      "measured": 48.899047278608464,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "100 Aero",
+      "printed": "50.44",
+      "measured": 50.443304295585605,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "100 Aero excess vs KM (%)",
+      "printed": "3.2",
+      "measured": 3.15805133825727,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "200 KM",
+      "printed": "71.58",
+      "measured": 71.57729707096956,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "200 Aero",
+      "printed": "76.36",
+      "measured": 76.36306986670738,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "200 Aero excess vs KM (%)",
+      "printed": "6.7",
+      "measured": 6.686160265304032,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "GAT-DRL 200",
+      "printed": "76.97",
+      "measured": 76.96639333908182,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "GAT-DRL 200 p",
+      "printed": "2.1e-3",
+      "measured": 0.0021424331410393026,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "GAT-DRL / AeroGraph time",
+      "printed": "5.8",
+      "measured": 5.7676150797844645,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "Seq2Seq-RL 200",
+      "printed": "77.40",
+      "measured": 77.4004404048234,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "Seq2Seq-RL 200 p",
+      "printed": "4.4e-4",
+      "measured": 0.0004417561908513114,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "Seq2Seq-RL / AeroGraph time",
+      "printed": "4.2",
+      "measured": 4.154854294692669,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "pre PS",
+      "printed": "62.55",
+      "measured": 62.54647497801196,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "pre PS time",
+      "printed": "105.0",
+      "measured": 105.01283313380554,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "pre Uni PS",
+      "printed": "62.54",
+      "measured": 62.53984710856523,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "pre saving",
+      "printed": "11.9",
+      "measured": 11.949741058504049,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "pre KM",
+      "printed": "71.03",
+      "measured": 71.03496994775483,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "replan Aero",
+      "printed": "15.9",
+      "measured": 15.860397597309202,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "mid Aero",
+      "printed": "78.17",
+      "measured": 78.17464367181982,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "mid KM",
+      "printed": "80.54",
+      "measured": 80.54029591506972,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "replan KM",
+      "printed": "2.2",
+      "measured": 2.168841982493177,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "replan GAT",
+      "printed": "22.4",
+      "measured": 22.364912391174585,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "mid GAT",
+      "printed": "77.69",
+      "measured": 77.6886581271846,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "minimum burst load",
+      "printed": "0.5",
+      "measured": 0.5,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "maximum burst load",
+      "printed": "6.0",
+      "measured": 6.0,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "wind PS",
+      "printed": "73.92",
+      "measured": 73.92274458866295,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "burst PS",
+      "printed": "63.87",
+      "measured": 63.866041145236096,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "wind saving",
+      "printed": "10.5",
+      "measured": 10.495686812316574,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v5/clustered and v4/robustness",
+      "measure": "burst saving",
+      "printed": "14.6",
+      "measured": 14.633663667521812,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 334,
+      "source": "v4/robustness",
+      "measure": "replan time reduction vs GAT (%)",
+      "printed": "29",
+      "measured": 29.08356929863105,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "AeroGraph mean (kJ-eq)",
+      "printed": "108.39",
+      "measured": 108.38583706611976,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "AeroGraph seed SD (kJ-eq)",
+      "printed": "1.01",
+      "measured": 1.0083094866897626,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "sum mean (kJ-eq)",
+      "printed": "195.46",
+      "measured": 195.45587331580222,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "sum seed SD (kJ-eq)",
+      "printed": "2.92",
+      "measured": 2.9174859857135105,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "sum penalty",
+      "printed": "80.3",
+      "measured": 80.33340758033376,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "no G2G mean (kJ-eq)",
+      "printed": "116.34",
+      "measured": 116.33669463576489,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "no G2G seed SD (kJ-eq)",
+      "printed": "8.09",
+      "measured": 8.09050056419332,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "uniform mean (kJ-eq)",
+      "printed": "110.80",
+      "measured": 110.80146294323339,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "uniform seed SD (kJ-eq)",
+      "printed": "1.88",
+      "measured": 1.878022526347276,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "no scale mean (kJ-eq)",
+      "printed": "109.72",
+      "measured": 109.71690974873364,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "no scale seed SD (kJ-eq)",
+      "printed": "0.57",
+      "measured": 0.5700930659355077,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "K1 PS",
+      "printed": "105.18",
+      "measured": 105.17694018204215,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "K16 PS",
+      "printed": "101.95",
+      "measured": 101.9454405807732,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "AeroGraph parameters (thousands)",
+      "printed": "56.6",
+      "measured": 56.576,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "AeroGraph file (KiB)",
+      "printed": "234.3",
+      "measured": 234.3388671875,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "Seq2Seq-RL parameters (thousands)",
+      "printed": "80.9",
+      "measured": 80.896,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "Seq2Seq-RL file (KiB)",
+      "printed": "327.5",
+      "measured": 327.4619140625,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "MLP-DQN parameters (thousands)",
+      "printed": "194.6",
+      "measured": 194.61,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 337,
+      "source": "v4/ablation, uniform/200 PS and footprint",
+      "measure": "MLP-DQN file (KiB)",
+      "printed": "763.3",
+      "measured": 763.2783203125,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "a",
+      "printed": "9.61",
+      "measured": 9.61,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "b",
+      "printed": "0.16",
+      "measured": 0.16,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "Aero detour",
+      "printed": "21.8",
+      "measured": 21.805433410939365,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "KM detour",
+      "printed": "34.2",
+      "measured": 34.17401138125892,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "AeroGraph mean (kJ-eq)",
+      "printed": "65.93",
+      "measured": 65.9304560594574,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "AeroGraph seed SD (kJ-eq)",
+      "printed": "0.22",
+      "measured": 0.22271707904322735,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "KM",
+      "printed": "74.84",
+      "measured": 74.83830027680682,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "urban KM saving (%)",
+      "printed": "11.90",
+      "measured": 11.902787990108937,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "vs KM wins",
+      "printed": "49",
+      "measured": 49,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "vs KM instances",
+      "printed": "50",
+      "measured": 50,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "urban KM p",
+      "printed": "8.28e-10",
+      "measured": 8.27893173553169e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "ACO",
+      "printed": "83.26",
+      "measured": 83.25944535947542,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "ACO saving",
+      "printed": "20.8",
+      "measured": 20.8132413388049,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "Seq",
+      "printed": "66.59",
+      "measured": 66.58971398094171,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "Seq p",
+      "printed": "1.9e-4",
+      "measured": 0.0001944147264411975,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "Seq2Seq-RL / AeroGraph time",
+      "printed": "2.3",
+      "measured": 2.292087227047846,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "GAT",
+      "printed": "65.97",
+      "measured": 65.96759761676725,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "GAT-DRL / AeroGraph time",
+      "printed": "1.9",
+      "measured": 1.8879259549371958,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "greedy",
+      "printed": "72.06",
+      "measured": 72.05966908916817,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban and RealisticChannelNFZConfig",
+      "measure": "greedy vs KM p",
+      "printed": "1.1e-4",
+      "measured": 0.00010840546945245989,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban",
+      "measure": "AeroGraph time (ms)",
+      "printed": "176",
+      "measured": 176.18696914450265,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 351,
+      "source": "v5/urban",
+      "measure": "GAT-DRL time (ms)",
+      "printed": "333",
+      "measured": 332.6279519696254,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "minimum makespan saving (%)",
+      "printed": "7.0",
+      "measured": 7.00009533247492,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "maximum makespan saving (%)",
+      "printed": "7.8",
+      "measured": 7.801093172371198,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "maximum makespan p",
+      "printed": "2.24e-6",
+      "measured": 2.2372707133508124e-06,
+      "rule": "upper_bound",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "minimum sector time",
+      "printed": "30.4",
+      "measured": 30.391591142397374,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "maximum sector time",
+      "printed": "128.5",
+      "measured": 128.48392331817496,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "minimum ratio",
+      "printed": "1.6",
+      "measured": 1.4057305154064406,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "maximum ratio",
+      "printed": "2.4",
+      "measured": 2.4290832702611103,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "200/2 Aero",
+      "printed": "112.34",
+      "measured": 112.33863799853538,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "200/2 KM",
+      "printed": "114.97",
+      "measured": 114.96666191847889,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "200/2 energy p",
+      "printed": "0.029",
+      "measured": 0.02923938176410583,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "200/2 Aero time",
+      "printed": "249.5",
+      "measured": 249.5231683836143,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "200/2 KM time",
+      "printed": "269.8",
+      "measured": 269.7999783563028,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "300/3 penalty",
+      "printed": "5.6",
+      "measured": 5.644513588578293,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "300/4 penalty",
+      "printed": "6.1",
+      "measured": 6.09835600303632,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "300/4 saving",
+      "printed": "7.0",
+      "measured": 7.00009533247492,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 354,
+      "source": "v5/fleet",
+      "measure": "300/3 saving",
+      "printed": "7.5",
+      "measured": 7.49402426548399,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": 359,
+      "source": "v5/fleet",
+      "measure": "maximum makespan p",
+      "printed": "2.2e-6",
+      "measured": 2.2372707133508124e-06,
+      "rule": "upper_bound",
+      "consistent": false
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "AeroGraph N=500 (kJ-eq)",
+      "printed": "182.7",
+      "measured": 182.70662135921924,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "KM saving (%)",
+      "printed": "2.5",
+      "measured": 2.462107108230166,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "KM p",
+      "printed": "1.4e-8",
+      "measured": 1.3777781244848139e-08,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "GAT / Aero PS",
+      "printed": "10.7",
+      "measured": 10.742296846603473,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "Seq / Aero PS",
+      "printed": "7.0",
+      "measured": 6.949334817148144,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "GAT PS time",
+      "printed": "19.7",
+      "measured": 19.691539987407392,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "Seq PS time",
+      "printed": "12.7",
+      "measured": 12.738719325283077,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 2",
+      "source": "historical plot script, v4 and v5",
+      "measure": "Aero PS time",
+      "printed": "1.83",
+      "measured": 1.8330846995383034,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 3",
+      "source": "historical plot script, v4 and v5",
+      "measure": "ILS seconds",
+      "printed": "3.88",
+      "measured": 3.8795283744612243,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 3",
+      "source": "historical plot script, v4 and v5",
+      "measure": "N=50 PS gap vs ILS (%)",
+      "printed": "4.21",
+      "measured": 4.204899491970315,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": "figure 3",
+      "source": "historical plot script, v4 and v5",
+      "measure": "N=50 ILS / PS time",
+      "printed": "81.8",
+      "measured": 81.85173073269671,
+      "rule": "rounded",
+      "consistent": false
+    },
+    {
+      "reference": "figure 3",
+      "source": "historical plot script, v4 and v5",
+      "measure": "25% loss gain (%)",
+      "printed": "29.3",
+      "measured": 29.260700389105086,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 3",
+      "source": "historical plot script, v4 and v5",
+      "measure": "25% loss p",
+      "printed": "9.5e-5",
+      "measured": 9.488817432548241e-05,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 5",
+      "source": "historical plot script, v4 and v5",
+      "measure": "urban KM saving (%)",
+      "printed": "11.9",
+      "measured": 11.902787990108937,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 5",
+      "source": "historical plot script, v4 and v5",
+      "measure": "urban KM p",
+      "printed": "8.3e-10",
+      "measured": 8.27893173553169e-10,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 5",
+      "source": "historical plot script, v4 and v5",
+      "measure": "300/2",
+      "printed": "7.4",
+      "measured": 7.35103102144119,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 5",
+      "source": "historical plot script, v4 and v5",
+      "measure": "300/4",
+      "printed": "7.0",
+      "measured": 7.00009533247492,
+      "rule": "rounded",
+      "consistent": true
+    },
+    {
+      "reference": "figure 5",
+      "source": "historical plot script, v4 and v5",
+      "measure": "200/4",
+      "printed": "7.8",
+      "measured": 7.801093172371198,
+      "rule": "rounded",
+      "consistent": true
+    }
+  ]
+}

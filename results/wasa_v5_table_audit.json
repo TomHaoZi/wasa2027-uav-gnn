@@ -1,0 +1,4275 @@
+{
+  "revision": "0cfb5a4c1085b76b24a97fb4398e7eb03dd294c9",
+  "numeric_entries": 412,
+  "omitted_cells": 21,
+  "outside_rounding": 9,
+  "cells": [
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/Offline-ILS (Ref.)",
+      "printed": "40.55",
+      "measured": 40.54797664105183,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/Offline-ILS (Ref.)",
+      "printed": "2.37",
+      "measured": 2.3718566129729153,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/Offline-ILS (Ref.)",
+      "printed": "48.48",
+      "measured": 48.479444730909876,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/Offline-ILS (Ref.)",
+      "printed": "3.88",
+      "measured": 3.8795283744612243,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 3,
+      "source": "v4/uniform/100/Offline-ILS (Ref.)",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 4,
+      "source": "v4/uniform/200/Offline-ILS (Ref.)",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 5,
+      "source": "v4/uniform/300/Offline-ILS (Ref.)",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 201,
+      "column": 6,
+      "source": "v4/uniform/500/Offline-ILS (Ref.)",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/Greedy+2opt",
+      "printed": "49.93",
+      "measured": 49.93060555827792,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/Greedy+2opt",
+      "printed": "1.0",
+      "measured": 1.044608416268602,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/Greedy+2opt",
+      "printed": "64.11",
+      "measured": 64.10530995592619,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/Greedy+2opt",
+      "printed": "1.4",
+      "measured": 1.3933193369302899,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/Greedy+2opt",
+      "printed": "95.25",
+      "measured": 95.25195354406152,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/Greedy+2opt",
+      "printed": "3.5",
+      "measured": 3.5073500394355506,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/Greedy+2opt",
+      "printed": "156.04",
+      "measured": 156.03864481276935,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/Greedy+2opt",
+      "printed": "6.5",
+      "measured": 6.523981919744983,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/Greedy+2opt",
+      "printed": "212.28",
+      "measured": 212.27738058474395,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/Greedy+2opt",
+      "printed": "7.4",
+      "measured": 7.427771264920011,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/Greedy+2opt",
+      "printed": "318.79",
+      "measured": 318.7908190949398,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 203,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/Greedy+2opt",
+      "printed": "18.3",
+      "measured": 18.252650912618265,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/ACO-Joint",
+      "printed": "46.44",
+      "measured": 46.44183509661637,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/ACO-Joint",
+      "printed": "110",
+      "measured": 110.47079850453883,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/ACO-Joint",
+      "printed": "59.06",
+      "measured": 59.06283207287642,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/ACO-Joint",
+      "printed": "137",
+      "measured": 137.12793466169387,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/ACO-Joint",
+      "printed": "85.82",
+      "measured": 85.81922294386622,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/ACO-Joint",
+      "printed": "211",
+      "measured": 211.2660503014922,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/ACO-Joint",
+      "printed": "131.92",
+      "measured": 131.9159138167726,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/ACO-Joint",
+      "printed": "361",
+      "measured": 360.62600149656646,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/ACO-Joint",
+      "printed": "177.64",
+      "measured": 177.6425322461158,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/ACO-Joint",
+      "printed": "549",
+      "measured": 548.6987759370822,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 204,
+      "column": 6,
+      "source": "v4/uniform/500/ACO-Joint",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/K-means-Repair+2opt",
+      "printed": "46.88",
+      "measured": 46.88214415838489,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/K-means-Repair+2opt",
+      "printed": "3.5",
+      "measured": 3.5108366154599935,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/K-means-Repair+2opt",
+      "printed": "57.32",
+      "measured": 57.31722952801153,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/K-means-Repair+2opt",
+      "printed": "3.7",
+      "measured": 3.743181839818135,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/K-means-Repair+2opt",
+      "printed": "77.49",
+      "measured": 77.48640105149342,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/K-means-Repair+2opt",
+      "printed": "6.2",
+      "measured": 6.191878638928756,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/K-means-Repair+2opt",
+      "printed": "113.30",
+      "measured": 113.29657544296614,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/K-means-Repair+2opt",
+      "printed": "14.8",
+      "measured": 14.7848948801402,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/K-means-Repair+2opt",
+      "printed": "141.10",
+      "measured": 141.1039847008946,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/K-means-Repair+2opt",
+      "printed": "19.5",
+      "measured": 19.501905943034217,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/K-means-Repair+2opt",
+      "printed": "187.32",
+      "measured": 187.31860607441513,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 205,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/K-means-Repair+2opt",
+      "printed": "41.1",
+      "measured": 41.07283050427213,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/Seq2Seq-RL/K1/raw",
+      "printed": "46.50",
+      "measured": 46.49513777978614,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/Seq2Seq-RL/K1/raw",
+      "printed": "0.17",
+      "measured": 0.1671488211364946,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/Seq2Seq-RL/K1/raw",
+      "printed": "55.92",
+      "measured": 55.91785856237363,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/Seq2Seq-RL/K1/raw",
+      "printed": "0.54",
+      "measured": 0.5377624117695851,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/Seq2Seq-RL/K1/raw",
+      "printed": "76.44",
+      "measured": 76.44464725722892,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/Seq2Seq-RL/K1/raw",
+      "printed": "0.34",
+      "measured": 0.34201263545709754,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/Seq2Seq-RL/K1/raw",
+      "printed": "112.95",
+      "measured": 112.95419690827843,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/Seq2Seq-RL/K1/raw",
+      "printed": "1.12",
+      "measured": 1.119840370218531,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/Seq2Seq-RL/K1/raw",
+      "printed": "144.78",
+      "measured": 144.77967931029295,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/Seq2Seq-RL/K1/raw",
+      "printed": "2.86",
+      "measured": 2.8581568874950314,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/Seq2Seq-RL/K1/raw",
+      "printed": "202.97",
+      "measured": 202.97159052301072,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 207,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/Seq2Seq-RL/K1/raw",
+      "printed": "4.33",
+      "measured": 4.327073726245261,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/GAT-DRL/K1/raw",
+      "printed": "45.23",
+      "measured": 45.23005856835421,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/GAT-DRL/K1/raw",
+      "printed": "0.33",
+      "measured": 0.3280280344336862,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/GAT-DRL/K1/raw",
+      "printed": "54.52",
+      "measured": 54.52366219192893,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/GAT-DRL/K1/raw",
+      "printed": "0.24",
+      "measured": 0.23690417449592022,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/GAT-DRL/K1/raw",
+      "printed": "74.43",
+      "measured": 74.42947496892084,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/GAT-DRL/K1/raw",
+      "printed": "0.35",
+      "measured": 0.3531103731118384,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/GAT-DRL/K1/raw",
+      "printed": "110.64",
+      "measured": 110.64131938484046,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/GAT-DRL/K1/raw",
+      "printed": "1.54",
+      "measured": 1.538370845128583,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/GAT-DRL/K1/raw",
+      "printed": "142.85",
+      "measured": 142.85090516256435,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/GAT-DRL/K1/raw",
+      "printed": "3.08",
+      "measured": 3.076544510177073,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/GAT-DRL/K1/raw",
+      "printed": "203.99",
+      "measured": 203.9887292924839,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 208,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/GAT-DRL/K1/raw",
+      "printed": "6.62",
+      "measured": 6.624289523219087,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 1,
+      "source": "v4/uniform/30/AeroGraph-Uni/K1/raw",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph-Uni/K1/raw",
+      "printed": "54.57",
+      "measured": 54.573510328274786,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph-Uni/K1/raw",
+      "printed": "0.26",
+      "measured": 0.2638697662099861,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph-Uni/K1/raw",
+      "printed": "74.94",
+      "measured": 74.93533872318213,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph-Uni/K1/raw",
+      "printed": "0.72",
+      "measured": 0.7195751372642045,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph-Uni/K1/raw",
+      "printed": "110.80",
+      "measured": 110.80146294323339,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph-Uni/K1/raw",
+      "printed": "1.88",
+      "measured": 1.878022526347276,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 5,
+      "source": "v4/uniform/300/AeroGraph-Uni/K1/raw",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/AeroGraph-Uni/K1/raw",
+      "printed": "202.15",
+      "measured": 202.15370751314325,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 209,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/AeroGraph-Uni/K1/raw",
+      "printed": "4.27",
+      "measured": 4.26802683253386,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/AeroGraph/K1/raw",
+      "printed": "45.24",
+      "measured": 45.23811912926661,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/AeroGraph/K1/raw",
+      "printed": "0.22",
+      "measured": 0.22299247913307355,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph/K1/raw",
+      "printed": "54.38",
+      "measured": 54.384234994895536,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph/K1/raw",
+      "printed": "0.12",
+      "measured": 0.11761238479234466,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph/K1/raw",
+      "printed": "74.54",
+      "measured": 74.53748879016142,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph/K1/raw",
+      "printed": "0.68",
+      "measured": 0.6801589229004057,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph/K1/raw",
+      "printed": "108.39",
+      "measured": 108.38583706611976,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph/K1/raw",
+      "printed": "1.01",
+      "measured": 1.0083094866897626,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/AeroGraph/K1/raw",
+      "printed": "139.03",
+      "measured": 139.02659532949116,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/AeroGraph/K1/raw",
+      "printed": "1.12",
+      "measured": 1.1224802919063535,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/AeroGraph/K1/raw",
+      "printed": "195.33",
+      "measured": 195.33101053555993,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 210,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/AeroGraph/K1/raw",
+      "printed": "3.22",
+      "measured": 3.220012937525863,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/AeroGraph/K1/two_opt",
+      "printed": "44.36",
+      "measured": 44.35602314175135,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/AeroGraph/K1/two_opt",
+      "printed": "0.14",
+      "measured": 0.1372433562690045,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph/K1/two_opt",
+      "printed": "53.47",
+      "measured": 53.473341866084155,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph/K1/two_opt",
+      "printed": "0.24",
+      "measured": 0.24246186454856744,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph/K1/two_opt",
+      "printed": "73.88",
+      "measured": 73.88141656343892,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph/K1/two_opt",
+      "printed": "0.68",
+      "measured": 0.6789913725201707,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph/K1/two_opt",
+      "printed": "107.86",
+      "measured": 107.86281823240982,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph/K1/two_opt",
+      "printed": "0.99",
+      "measured": 0.987083385142805,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/AeroGraph/K1/two_opt",
+      "printed": "138.54",
+      "measured": 138.5382335887855,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/AeroGraph/K1/two_opt",
+      "printed": "1.03",
+      "measured": 1.026627959754738,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/AeroGraph/K1/two_opt",
+      "printed": "194.76",
+      "measured": 194.75790933330512,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 212,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/AeroGraph/K1/two_opt",
+      "printed": "3.20",
+      "measured": 3.197134380350767,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/AeroGraph/K1/jpr",
+      "printed": "43.01",
+      "measured": 43.01044040927499,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/AeroGraph/K1/jpr",
+      "printed": "0.15",
+      "measured": 0.1485059707545837,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph/K1/jpr",
+      "printed": "51.59",
+      "measured": 51.593250136012564,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph/K1/jpr",
+      "printed": "0.16",
+      "measured": 0.15605793500380197,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph/K1/jpr",
+      "printed": "71.32",
+      "measured": 71.31637379329008,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph/K1/jpr",
+      "printed": "0.41",
+      "measured": 0.4100679353097369,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph/K1/jpr",
+      "printed": "105.18",
+      "measured": 105.17694018204215,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph/K1/jpr",
+      "printed": "0.69",
+      "measured": 0.690915704110693,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/AeroGraph/K1/jpr",
+      "printed": "135.86",
+      "measured": 135.85862135215754,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/AeroGraph/K1/jpr",
+      "printed": "0.85",
+      "measured": 0.8484025830521155,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/AeroGraph/K1/jpr",
+      "printed": "190.17",
+      "measured": 190.17361209599792,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 213,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/AeroGraph/K1/jpr",
+      "printed": "2.28",
+      "measured": 2.277302055844857,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/AeroGraph/K16/two_opt",
+      "printed": "43.08",
+      "measured": 43.07938328437727,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/AeroGraph/K16/two_opt",
+      "printed": "0.15",
+      "measured": 0.1547802753475049,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph/K16/two_opt",
+      "printed": "51.68",
+      "measured": 51.6805914693365,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph/K16/two_opt",
+      "printed": "0.15",
+      "measured": 0.15268808945448908,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph/K16/two_opt",
+      "printed": "70.34",
+      "measured": 70.33700853883879,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph/K16/two_opt",
+      "printed": "0.13",
+      "measured": 0.1265451167187384,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph/K16/two_opt",
+      "printed": "103.52",
+      "measured": 103.51569976703121,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph/K16/two_opt",
+      "printed": "0.87",
+      "measured": 0.8674402097856885,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/AeroGraph/K16/two_opt",
+      "printed": "133.00",
+      "measured": 133.00236269425614,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/AeroGraph/K16/two_opt",
+      "printed": "1.09",
+      "measured": 1.092902182224827,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/AeroGraph/K16/two_opt",
+      "printed": "186.01",
+      "measured": 186.0083108513789,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 214,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/AeroGraph/K16/two_opt",
+      "printed": "3.18",
+      "measured": 3.1808118143297404,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/Seq2Seq-RL/K16/jpr",
+      "printed": "42.61",
+      "measured": 42.60894236481121,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/Seq2Seq-RL/K16/jpr",
+      "printed": "57",
+      "measured": 57.17123868293129,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/Seq2Seq-RL/K16/jpr",
+      "printed": "50.91",
+      "measured": 50.90648285610599,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/Seq2Seq-RL/K16/jpr",
+      "printed": "123",
+      "measured": 123.36135362507775,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/Seq2Seq-RL/K16/jpr",
+      "printed": "69.22",
+      "measured": 69.22234549583213,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/Seq2Seq-RL/K16/jpr",
+      "printed": "415",
+      "measured": 414.97028048033826,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/Seq2Seq-RL/K16/jpr",
+      "printed": "102.44",
+      "measured": 102.44286361112165,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/Seq2Seq-RL/K16/jpr",
+      "printed": "1.76",
+      "measured": 1.7603196889478714,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/Seq2Seq-RL/K16/jpr",
+      "printed": "131.42",
+      "measured": 131.42070458547497,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/Seq2Seq-RL/K16/jpr",
+      "printed": "4.04",
+      "measured": 4.037902680878528,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 6,
+      "index": 0,
+      "source": "v5/uniform/500/Seq2Seq-RL/s16_jpr",
+      "printed": "182.59",
+      "measured": 182.59021859066803,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 216,
+      "column": 6,
+      "index": 1,
+      "source": "v5/uniform/500/Seq2Seq-RL/s16_jpr",
+      "printed": "16.2",
+      "measured": 16.210688197515438,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/GAT-DRL/K16/jpr",
+      "printed": "42.37",
+      "measured": 42.368709913909036,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/GAT-DRL/K16/jpr",
+      "printed": "39",
+      "measured": 38.52184491814114,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/GAT-DRL/K16/jpr",
+      "printed": "50.63",
+      "measured": 50.63391905328118,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/GAT-DRL/K16/jpr",
+      "printed": "84",
+      "measured": 84.14003235357814,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/GAT-DRL/K16/jpr",
+      "printed": "68.93",
+      "measured": 68.93333090109616,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/GAT-DRL/K16/jpr",
+      "printed": "306",
+      "measured": 305.51609375840053,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/GAT-DRL/K16/jpr",
+      "printed": "103.41",
+      "measured": 103.40549122594946,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/GAT-DRL/K16/jpr",
+      "printed": "2.28",
+      "measured": 2.2834285549935887,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/GAT-DRL/K16/jpr",
+      "printed": "133.63",
+      "measured": 133.63392827798467,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/GAT-DRL/K16/jpr",
+      "printed": "5.36",
+      "measured": 5.355892979203723,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 6,
+      "index": 0,
+      "source": "v5/uniform/500/GAT-DRL/s16_jpr",
+      "printed": "188.93",
+      "measured": 188.93461445788606,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 217,
+      "column": 6,
+      "index": 1,
+      "source": "v5/uniform/500/GAT-DRL/s16_jpr",
+      "printed": "26.5",
+      "measured": 26.49052165711997,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 1,
+      "source": "v4/uniform/30/AeroGraph-Uni/K16/jpr",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph-Uni/K16/jpr",
+      "printed": "50.62",
+      "measured": 50.61849396228789,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph-Uni/K16/jpr",
+      "printed": "46",
+      "measured": 46.42122163064778,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph-Uni/K16/jpr",
+      "printed": "69.32",
+      "measured": 69.31929634482186,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph-Uni/K16/jpr",
+      "printed": "115",
+      "measured": 114.46999536757357,
+      "within_rounding": false
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph-Uni/K16/jpr",
+      "printed": "102.93",
+      "measured": 102.9349369385469,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph-Uni/K16/jpr",
+      "printed": "339",
+      "measured": 338.7432729995344,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 5,
+      "source": "v4/uniform/300/AeroGraph-Uni/K16/jpr",
+      "omitted": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 6,
+      "index": 0,
+      "source": "v4/uniform/500/AeroGraph-Uni/K16/jpr",
+      "printed": "187.05",
+      "measured": 187.04849415462405,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 218,
+      "column": 6,
+      "index": 1,
+      "source": "v4/uniform/500/AeroGraph-Uni/K16/jpr",
+      "printed": "2.13",
+      "measured": 2.127951496639522,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 1,
+      "index": 0,
+      "source": "v4/uniform/30/AeroGraph/K16/jpr",
+      "printed": "42.33",
+      "measured": 42.329147655386436,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 1,
+      "index": 1,
+      "source": "v4/uniform/30/AeroGraph/K16/jpr",
+      "printed": "30",
+      "measured": 29.792710003443062,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 2,
+      "index": 0,
+      "source": "v4/uniform/50/AeroGraph/K16/jpr",
+      "printed": "50.52",
+      "measured": 50.51795665610994,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 2,
+      "index": 1,
+      "source": "v4/uniform/50/AeroGraph/K16/jpr",
+      "printed": "47",
+      "measured": 47.39702312625013,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 3,
+      "index": 0,
+      "source": "v4/uniform/100/AeroGraph/K16/jpr",
+      "printed": "68.87",
+      "measured": 68.86813802965031,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 3,
+      "index": 1,
+      "source": "v4/uniform/100/AeroGraph/K16/jpr",
+      "printed": "115",
+      "measured": 114.58750053099357,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 4,
+      "index": 0,
+      "source": "v4/uniform/200/AeroGraph/K16/jpr",
+      "printed": "101.95",
+      "measured": 101.9454405807732,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 4,
+      "index": 1,
+      "source": "v4/uniform/200/AeroGraph/K16/jpr",
+      "printed": "339",
+      "measured": 338.7889451482333,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 5,
+      "index": 0,
+      "source": "v4/uniform/300/AeroGraph/K16/jpr",
+      "printed": "131.39",
+      "measured": 131.38694824750658,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 5,
+      "index": 1,
+      "source": "v4/uniform/300/AeroGraph/K16/jpr",
+      "printed": "784",
+      "measured": 784.0014578450937,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 6,
+      "index": 0,
+      "source": "v5/uniform/500/AeroGraph/s16_jpr",
+      "printed": "182.71",
+      "measured": 182.70662135921924,
+      "within_rounding": true
+    },
+    {
+      "table": "scaling",
+      "line": 219,
+      "column": 6,
+      "index": 1,
+      "source": "v5/uniform/500/AeroGraph/s16_jpr",
+      "printed": "2.67",
+      "measured": 2.6724969295565972,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 260,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/Greedy+2opt/fnd",
+      "printed": "2.65",
+      "measured": 2.65,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 260,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/Greedy+2opt/tnd10",
+      "printed": "4.50",
+      "measured": 4.5,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 260,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/Greedy+2opt/tnd25",
+      "printed": "6.90",
+      "measured": 6.9,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 260,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/Greedy+2opt/alive_curve/19",
+      "printed": "26.8",
+      "measured": 26.8,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 260,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/Greedy+2opt/alive_curve/29",
+      "printed": "17.9",
+      "measured": 18.45,
+      "within_rounding": false
+    },
+    {
+      "table": "lifetime",
+      "line": 261,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/ACO-Joint/fnd",
+      "printed": "3.65",
+      "measured": 3.65,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 261,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/ACO-Joint/tnd10",
+      "printed": "7.35",
+      "measured": 7.35,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 261,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/ACO-Joint/tnd25",
+      "printed": "9.95",
+      "measured": 9.95,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 261,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/ACO-Joint/alive_curve/19",
+      "printed": "33.6",
+      "measured": 33.6,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 261,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/ACO-Joint/alive_curve/29",
+      "printed": "18.4",
+      "measured": 19.35,
+      "within_rounding": false
+    },
+    {
+      "table": "lifetime",
+      "line": 262,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/K-means-Repair+2opt/fnd",
+      "printed": "4.10",
+      "measured": 4.1,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 262,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/K-means-Repair+2opt/tnd10",
+      "printed": "8.60",
+      "measured": 8.6,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 262,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/K-means-Repair+2opt/tnd25",
+      "printed": "12.85",
+      "measured": 12.85,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 262,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/K-means-Repair+2opt/alive_curve/19",
+      "printed": "51.2",
+      "measured": 51.2,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 262,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/K-means-Repair+2opt/alive_curve/29",
+      "printed": "31.9",
+      "measured": 33.35,
+      "within_rounding": false
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/Seq2Seq-RL/fnd",
+      "printed": "3.91",
+      "measured": 3.91,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 1,
+      "index": 1,
+      "source": "v4/lifetime/Seq2Seq-RL/fnd",
+      "printed": "0.34",
+      "measured": 0.3380088756231112,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/Seq2Seq-RL/tnd10",
+      "printed": "9.07",
+      "measured": 9.070000000000002,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 2,
+      "index": 1,
+      "source": "v4/lifetime/Seq2Seq-RL/tnd10",
+      "printed": "0.58",
+      "measured": 0.5805170109479998,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/Seq2Seq-RL/tnd25",
+      "printed": "15.26",
+      "measured": 15.26,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 3,
+      "index": 1,
+      "source": "v4/lifetime/Seq2Seq-RL/tnd25",
+      "printed": "0.89",
+      "measured": 0.8905054744357275,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/Seq2Seq-RL/alive_curve/19",
+      "printed": "63.2",
+      "measured": 63.2,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 264,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/Seq2Seq-RL/alive_curve/29",
+      "printed": "42.4",
+      "measured": 43.94,
+      "within_rounding": false
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/GAT-DRL/fnd",
+      "printed": "3.72",
+      "measured": 3.7199999999999998,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 1,
+      "index": 1,
+      "source": "v4/lifetime/GAT-DRL/fnd",
+      "printed": "0.12",
+      "measured": 0.12041594578792303,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/GAT-DRL/tnd10",
+      "printed": "8.81",
+      "measured": 8.809999999999999,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 2,
+      "index": 1,
+      "source": "v4/lifetime/GAT-DRL/tnd10",
+      "printed": "0.28",
+      "measured": 0.27928480087537894,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/GAT-DRL/tnd25",
+      "printed": "15.10",
+      "measured": 15.1,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 3,
+      "index": 1,
+      "source": "v4/lifetime/GAT-DRL/tnd25",
+      "printed": "0.60",
+      "measured": 0.6041522986797282,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/GAT-DRL/alive_curve/19",
+      "printed": "63.7",
+      "measured": 63.74,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 265,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/GAT-DRL/alive_curve/29",
+      "printed": "45.5",
+      "measured": 46.85,
+      "within_rounding": false
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph/fnd",
+      "printed": "4.02",
+      "measured": 4.0200000000000005,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 1,
+      "index": 1,
+      "source": "v4/lifetime/AeroGraph/fnd",
+      "printed": "0.22",
+      "measured": 0.21965882636488804,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph/tnd10",
+      "printed": "9.09",
+      "measured": 9.09,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 2,
+      "index": 1,
+      "source": "v4/lifetime/AeroGraph/tnd10",
+      "printed": "0.63",
+      "measured": 0.6258993529314438,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph/tnd25",
+      "printed": "15.88",
+      "measured": 15.879999999999999,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 3,
+      "index": 1,
+      "source": "v4/lifetime/AeroGraph/tnd25",
+      "printed": "0.55",
+      "measured": 0.5472659317004853,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph/alive_curve/19",
+      "printed": "66.0",
+      "measured": 66.0,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 266,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph/alive_curve/29",
+      "printed": "46.8",
+      "measured": 48.25,
+      "within_rounding": false
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 1,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph+JPR/fnd",
+      "printed": "4.53",
+      "measured": 4.529999999999999,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 1,
+      "index": 1,
+      "source": "v4/lifetime/AeroGraph+JPR/fnd",
+      "printed": "0.27",
+      "measured": 0.27064737205448736,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 2,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph+JPR/tnd10",
+      "printed": "9.95",
+      "measured": 9.95,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 2,
+      "index": 1,
+      "source": "v4/lifetime/AeroGraph+JPR/tnd10",
+      "printed": "0.65",
+      "measured": 0.6528782428600298,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 3,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph+JPR/tnd25",
+      "printed": "16.61",
+      "measured": 16.610000000000003,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 3,
+      "index": 1,
+      "source": "v4/lifetime/AeroGraph+JPR/tnd25",
+      "printed": "0.78",
+      "measured": 0.7805446816166266,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 4,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph+JPR/alive_curve/19",
+      "printed": "67.2",
+      "measured": 67.19,
+      "within_rounding": true
+    },
+    {
+      "table": "lifetime",
+      "line": 267,
+      "column": 5,
+      "index": 0,
+      "source": "v4/lifetime/AeroGraph+JPR/alive_curve/29",
+      "printed": "47.0",
+      "measured": 48.55,
+      "within_rounding": false
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 1,
+      "index": 0,
+      "source": "v4/sensitivity/w25/K-means-Repair+2opt",
+      "printed": "54.36",
+      "measured": 54.361709530480354,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 2,
+      "index": 0,
+      "source": "v4/sensitivity/w25/ACO-Joint",
+      "printed": "52.89",
+      "measured": 52.89175815589319,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 3,
+      "index": 0,
+      "source": "v4/sensitivity/w25/GAT-DRL",
+      "printed": "54.25",
+      "measured": 54.25131240426761,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 4,
+      "index": 0,
+      "source": "v4/sensitivity/w25/AeroGraph",
+      "printed": "55.23",
+      "measured": 55.22789677154947,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 5,
+      "index": 0,
+      "source": "v4/sensitivity/w25/PS",
+      "printed": "47.80",
+      "measured": 47.800691967776196,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 5,
+      "index": 1,
+      "source": "v4/sensitivity/w25/PS",
+      "printed": "0.26",
+      "measured": 0.260329877078776,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 5,
+      "index": 2,
+      "source": "v4/sensitivity/w25/PS",
+      "printed": "-12.1",
+      "measured": -12.069189176299588,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 6,
+      "index": 0,
+      "source": "v4/sensitivity/w25/components",
+      "printed": "38.87",
+      "measured": 38.872271437245466,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 6,
+      "index": 1,
+      "source": "v4/sensitivity/w25/components",
+      "printed": "8.93",
+      "measured": 8.928420530530742,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 7,
+      "index": 0,
+      "source": "v4/sensitivity/w25/head_counts",
+      "printed": "16.6",
+      "measured": 16.6,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 288,
+      "column": 7,
+      "index": 1,
+      "source": "v4/sensitivity/w25/head_counts",
+      "printed": "20.5",
+      "measured": 20.54,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 1,
+      "index": 0,
+      "source": "v4/sensitivity/w50/K-means-Repair+2opt",
+      "printed": "62.19",
+      "measured": 62.18856773139027,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 2,
+      "index": 0,
+      "source": "v4/sensitivity/w50/ACO-Joint",
+      "printed": "64.18",
+      "measured": 64.17793426787055,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 3,
+      "index": 0,
+      "source": "v4/sensitivity/w50/GAT-DRL",
+      "printed": "60.81",
+      "measured": 60.81317557251826,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 4,
+      "index": 0,
+      "source": "v4/sensitivity/w50/AeroGraph",
+      "printed": "61.40",
+      "measured": 61.40455948507987,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 5,
+      "index": 0,
+      "source": "v4/sensitivity/w50/PS",
+      "printed": "56.01",
+      "measured": 56.00987389215422,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 5,
+      "index": 1,
+      "source": "v4/sensitivity/w50/PS",
+      "printed": "0.13",
+      "measured": 0.13150396212147103,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 5,
+      "index": 2,
+      "source": "v4/sensitivity/w50/PS",
+      "printed": "-9.9",
+      "measured": -9.93541749654623,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 6,
+      "index": 0,
+      "source": "v4/sensitivity/w50/components",
+      "printed": "41.63",
+      "measured": 41.63239841112365,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 6,
+      "index": 1,
+      "source": "v4/sensitivity/w50/components",
+      "printed": "14.38",
+      "measured": 14.37747548103056,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 7,
+      "index": 0,
+      "source": "v4/sensitivity/w50/head_counts",
+      "printed": "16.6",
+      "measured": 16.6,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 289,
+      "column": 7,
+      "index": 1,
+      "source": "v4/sensitivity/w50/head_counts",
+      "printed": "24.3",
+      "measured": 24.303999999999995,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 1,
+      "index": 0,
+      "source": "v4/sensitivity/w100/K-means-Repair+2opt",
+      "printed": "77.84",
+      "measured": 77.8422841332101,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 2,
+      "index": 0,
+      "source": "v4/sensitivity/w100/ACO-Joint",
+      "printed": "84.38",
+      "measured": 84.37520146083246,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 3,
+      "index": 0,
+      "source": "v4/sensitivity/w100/GAT-DRL",
+      "printed": "73.94",
+      "measured": 73.93690190901954,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 4,
+      "index": 0,
+      "source": "v4/sensitivity/w100/AeroGraph",
+      "printed": "73.76",
+      "measured": 73.75788491214068,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 5,
+      "index": 0,
+      "source": "v4/sensitivity/w100/PS",
+      "printed": "68.81",
+      "measured": 68.80554007667594,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 5,
+      "index": 1,
+      "source": "v4/sensitivity/w100/PS",
+      "printed": "0.24",
+      "measured": 0.24156333963041574,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 5,
+      "index": 2,
+      "source": "v4/sensitivity/w100/PS",
+      "printed": "-11.6",
+      "measured": -11.609042767899435,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 6,
+      "index": 0,
+      "source": "v4/sensitivity/w100/components",
+      "printed": "45.72",
+      "measured": 45.72224729334547,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 6,
+      "index": 1,
+      "source": "v4/sensitivity/w100/components",
+      "printed": "23.08",
+      "measured": 23.08329278333047,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 7,
+      "index": 0,
+      "source": "v4/sensitivity/w100/head_counts",
+      "printed": "16.6",
+      "measured": 16.6,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 290,
+      "column": 7,
+      "index": 1,
+      "source": "v4/sensitivity/w100/head_counts",
+      "printed": "28.6",
+      "measured": 28.595999999999997,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 1,
+      "index": 0,
+      "source": "v4/sensitivity/w200/K-means-Repair+2opt",
+      "printed": "109.15",
+      "measured": 109.14971693684974,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 2,
+      "index": 0,
+      "source": "v4/sensitivity/w200/ACO-Joint",
+      "printed": "120.55",
+      "measured": 120.55186998093058,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 3,
+      "index": 0,
+      "source": "v4/sensitivity/w200/GAT-DRL",
+      "printed": "100.18",
+      "measured": 100.18435458202214,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 4,
+      "index": 0,
+      "source": "v4/sensitivity/w200/AeroGraph",
+      "printed": "98.46",
+      "measured": 98.4645357662623,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 5,
+      "index": 0,
+      "source": "v4/sensitivity/w200/PS",
+      "printed": "90.03",
+      "measured": 90.02568530186036,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 5,
+      "index": 1,
+      "source": "v4/sensitivity/w200/PS",
+      "printed": "0.32",
+      "measured": 0.31754487863562497,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 5,
+      "index": 2,
+      "source": "v4/sensitivity/w200/PS",
+      "printed": "-17.5",
+      "measured": -17.520917297526196,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 6,
+      "index": 0,
+      "source": "v4/sensitivity/w200/components",
+      "printed": "48.92",
+      "measured": 48.91796733344121,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 6,
+      "index": 1,
+      "source": "v4/sensitivity/w200/components",
+      "printed": "41.11",
+      "measured": 41.10771796841915,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 7,
+      "index": 0,
+      "source": "v4/sensitivity/w200/head_counts",
+      "printed": "16.6",
+      "measured": 16.6,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 291,
+      "column": 7,
+      "index": 1,
+      "source": "v4/sensitivity/w200/head_counts",
+      "printed": "31.0",
+      "measured": 31.048000000000002,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 1,
+      "index": 0,
+      "source": "v4/sensitivity/R180/K-means-Repair+2opt",
+      "printed": "76.16",
+      "measured": 76.1579621785864,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 2,
+      "index": 0,
+      "source": "v4/sensitivity/R180/ACO-Joint",
+      "printed": "78.78",
+      "measured": 78.78296161368793,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 3,
+      "index": 0,
+      "source": "v4/sensitivity/R180/GAT-DRL",
+      "printed": "71.04",
+      "measured": 71.03889675548606,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 4,
+      "index": 0,
+      "source": "v4/sensitivity/R180/AeroGraph",
+      "printed": "71.54",
+      "measured": 71.53934900651917,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 5,
+      "index": 0,
+      "source": "v4/sensitivity/R180/PS",
+      "printed": "66.62",
+      "measured": 66.6204445658205,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 5,
+      "index": 1,
+      "source": "v4/sensitivity/R180/PS",
+      "printed": "0.15",
+      "measured": 0.14781703618586858,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 5,
+      "index": 2,
+      "source": "v4/sensitivity/R180/PS",
+      "printed": "-12.5",
+      "measured": -12.52333615545137,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 6,
+      "index": 0,
+      "source": "v4/sensitivity/R180/components",
+      "printed": "47.86",
+      "measured": 47.86265348662478,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 6,
+      "index": 1,
+      "source": "v4/sensitivity/R180/components",
+      "printed": "18.76",
+      "measured": 18.757791079195734,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 7,
+      "index": 0,
+      "source": "v4/sensitivity/R180/head_counts",
+      "printed": "18.4",
+      "measured": 18.38,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 293,
+      "column": 7,
+      "index": 1,
+      "source": "v4/sensitivity/R180/head_counts",
+      "printed": "31.4",
+      "measured": 31.416000000000004,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 1,
+      "index": 0,
+      "source": "v4/sensitivity/R260/K-means-Repair+2opt",
+      "printed": "78.98",
+      "measured": 78.98126205000705,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 2,
+      "index": 0,
+      "source": "v4/sensitivity/R260/ACO-Joint",
+      "printed": "90.52",
+      "measured": 90.51822815466838,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 3,
+      "index": 0,
+      "source": "v4/sensitivity/R260/GAT-DRL",
+      "printed": "80.65",
+      "measured": 80.65066516248646,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 4,
+      "index": 0,
+      "source": "v4/sensitivity/R260/AeroGraph",
+      "printed": "79.53",
+      "measured": 79.53030792216873,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 5,
+      "index": 0,
+      "source": "v4/sensitivity/R260/PS",
+      "printed": "72.52",
+      "measured": 72.52322129934198,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 5,
+      "index": 1,
+      "source": "v4/sensitivity/R260/PS",
+      "printed": "0.19",
+      "measured": 0.18673444873208084,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 5,
+      "index": 2,
+      "source": "v4/sensitivity/R260/PS",
+      "printed": "-8.2",
+      "measured": -8.176674546648988,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 6,
+      "index": 0,
+      "source": "v4/sensitivity/R260/components",
+      "printed": "43.36",
+      "measured": 43.36390560205158,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 6,
+      "index": 1,
+      "source": "v4/sensitivity/R260/components",
+      "printed": "29.16",
+      "measured": 29.1593156972904,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 7,
+      "index": 0,
+      "source": "v4/sensitivity/R260/head_counts",
+      "printed": "16.0",
+      "measured": 16.04,
+      "within_rounding": true
+    },
+    {
+      "table": "sensitivity",
+      "line": 294,
+      "column": 7,
+      "index": 1,
+      "source": "v4/sensitivity/R260/head_counts",
+      "printed": "25.8",
+      "measured": 25.828000000000003,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/Greedy+2opt",
+      "printed": "45.67",
+      "measured": 45.67477647915269,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/Greedy+2opt",
+      "printed": "69.58",
+      "measured": 69.5792485844548,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/Greedy+2opt",
+      "printed": "111.02",
+      "measured": 111.02131613142254,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/Greedy+2opt",
+      "printed": "84.44",
+      "measured": 84.43804532754594,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 5,
+      "index": 0,
+      "source": "v4/mid/Greedy+2opt",
+      "printed": "93.62",
+      "measured": 93.62262827943191,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 5,
+      "index": 1,
+      "source": "v4/mid/Greedy+2opt",
+      "printed": "0.7",
+      "measured": 0.7199589197989553,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/Greedy+2opt",
+      "printed": "99.29",
+      "measured": 99.28524804398039,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 315,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/Greedy+2opt",
+      "printed": "90.99",
+      "measured": 90.989680975973,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/ACO-Joint",
+      "printed": "38.43",
+      "measured": 38.432651454990285,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/ACO-Joint",
+      "printed": "56.97",
+      "measured": 56.96787776765047,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/ACO-Joint",
+      "printed": "89.60",
+      "measured": 89.6043991358892,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/ACO-Joint",
+      "printed": "75.64",
+      "measured": 75.6382329228497,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 5,
+      "index": 0,
+      "source": "v4/mid/ACO-Joint",
+      "printed": "85.51",
+      "measured": 85.50927223903119,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 5,
+      "index": 1,
+      "source": "v4/mid/ACO-Joint",
+      "printed": "99.7",
+      "measured": 99.72998673911206,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/ACO-Joint",
+      "printed": "90.25",
+      "measured": 90.25231188219288,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 316,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/ACO-Joint",
+      "printed": "79.90",
+      "measured": 79.90109383509363,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/K-means-Repair+2opt",
+      "printed": "36.31",
+      "measured": 36.313502160846866,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/K-means-Repair+2opt",
+      "printed": "48.90",
+      "measured": 48.899047278608464,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/K-means-Repair+2opt",
+      "printed": "71.58",
+      "measured": 71.57729707096956,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/K-means-Repair+2opt",
+      "printed": "71.03",
+      "measured": 71.03496994775483,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 5,
+      "index": 0,
+      "source": "v4/mid/K-means-Repair+2opt",
+      "printed": "80.54",
+      "measured": 80.54029591506972,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 5,
+      "index": 1,
+      "source": "v4/mid/K-means-Repair+2opt",
+      "printed": "2.2",
+      "measured": 2.168841982493177,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/K-means-Repair+2opt",
+      "printed": "82.59",
+      "measured": 82.59126510881418,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 317,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/K-means-Repair+2opt",
+      "printed": "74.81",
+      "measured": 74.81408232923992,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/Seq2Seq-RL",
+      "printed": "41.61",
+      "measured": 41.60592957897616,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/Seq2Seq-RL",
+      "printed": "57.98",
+      "measured": 57.98083716704167,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/Seq2Seq-RL",
+      "printed": "88.69",
+      "measured": 88.69174697968573,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/Seq2Seq-RL",
+      "printed": "68.59",
+      "measured": 68.59420041769951,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 5,
+      "index": 0,
+      "source": "v4/mid/Seq2Seq-RL",
+      "printed": "80.32",
+      "measured": 80.32106823223894,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 5,
+      "index": 1,
+      "source": "v4/mid/Seq2Seq-RL",
+      "printed": "22.6",
+      "measured": 22.567667574388906,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/Seq2Seq-RL",
+      "printed": "82.13",
+      "measured": 82.12613318604092,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 319,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/Seq2Seq-RL",
+      "printed": "72.09",
+      "measured": 72.09451976679419,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/GAT-DRL",
+      "printed": "39.93",
+      "measured": 39.929327238299784,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/GAT-DRL",
+      "printed": "55.87",
+      "measured": 55.87353298847993,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/GAT-DRL",
+      "printed": "85.34",
+      "measured": 85.3407029630721,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/GAT-DRL",
+      "printed": "66.62",
+      "measured": 66.62459228735321,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 5,
+      "index": 0,
+      "source": "v4/mid/GAT-DRL",
+      "printed": "77.69",
+      "measured": 77.6886581271846,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 5,
+      "index": 1,
+      "source": "v4/mid/GAT-DRL",
+      "printed": "22.4",
+      "measured": 22.364912391174585,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/GAT-DRL",
+      "printed": "79.63",
+      "measured": 79.62863134319886,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 320,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/GAT-DRL",
+      "printed": "70.48",
+      "measured": 70.48084783559305,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 1,
+      "index": 0,
+      "source": "v4/clustered/50/AeroGraph-Uni",
+      "printed": "40.74",
+      "measured": 40.74414269516086,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 2,
+      "index": 0,
+      "source": "v4/clustered/100/AeroGraph-Uni",
+      "printed": "57.44",
+      "measured": 57.4428128000855,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 3,
+      "index": 0,
+      "source": "v4/clustered/200/AeroGraph-Uni",
+      "printed": "88.21",
+      "measured": 88.20822989609468,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/AeroGraph-Uni",
+      "printed": "67.29",
+      "measured": 67.28801254976001,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 5,
+      "source": "v4/mid/AeroGraph-Uni",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 6,
+      "source": "v4/wind/AeroGraph-Uni",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 321,
+      "column": 7,
+      "source": "v4/burst/AeroGraph-Uni",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/AeroGraph",
+      "printed": "39.62",
+      "measured": 39.62139270958134,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/AeroGraph",
+      "printed": "55.85",
+      "measured": 55.85474922921039,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/AeroGraph",
+      "printed": "84.08",
+      "measured": 84.08449753283558,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/AeroGraph",
+      "printed": "66.76",
+      "measured": 66.75920707631376,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 5,
+      "index": 0,
+      "source": "v4/mid/AeroGraph",
+      "printed": "78.17",
+      "measured": 78.17464367181982,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 5,
+      "index": 1,
+      "source": "v4/mid/AeroGraph",
+      "printed": "15.9",
+      "measured": 15.860397597309202,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/AeroGraph",
+      "printed": "79.95",
+      "measured": 79.94577245934475,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 322,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/AeroGraph",
+      "printed": "69.62",
+      "measured": 69.61596058043506,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/Seq2Seq-RL",
+      "printed": "36.74",
+      "measured": 36.736838966928765,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/Seq2Seq-RL",
+      "printed": "51.07",
+      "measured": 51.07187026008796,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/Seq2Seq-RL",
+      "printed": "77.40",
+      "measured": 77.4004404048234,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 4,
+      "source": "v4/pre/Seq2Seq-RL-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 5,
+      "source": "v4/mid/Seq2Seq-RL-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 6,
+      "source": "v4/wind/Seq2Seq-RL-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 324,
+      "column": 7,
+      "source": "v4/burst/Seq2Seq-RL-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/GAT-DRL",
+      "printed": "36.34",
+      "measured": 36.34131404427445,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/GAT-DRL",
+      "printed": "50.33",
+      "measured": 50.3264118624697,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/GAT-DRL",
+      "printed": "76.97",
+      "measured": 76.96639333908182,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/GAT-DRL-S16+JPR",
+      "printed": "62.51",
+      "measured": 62.51342239411049,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 5,
+      "source": "v4/mid/GAT-DRL-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/GAT-DRL-S16+JPR",
+      "printed": "73.94",
+      "measured": 73.93612673051585,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 325,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/GAT-DRL-S16+JPR",
+      "printed": "64.08",
+      "measured": 64.07702882964232,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 1,
+      "index": 0,
+      "source": "v4/clustered/50/AeroGraph-Uni",
+      "printed": "36.98",
+      "measured": 36.980201978057984,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 2,
+      "index": 0,
+      "source": "v4/clustered/100/AeroGraph-Uni",
+      "printed": "51.48",
+      "measured": 51.47668982278245,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 3,
+      "index": 0,
+      "source": "v4/clustered/200/AeroGraph-Uni",
+      "printed": "78.35",
+      "measured": 78.34672668678718,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/AeroGraph-Uni-S16+JPR",
+      "printed": "62.54",
+      "measured": 62.53984710856523,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 5,
+      "source": "v4/mid/AeroGraph-Uni-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 6,
+      "source": "v4/wind/AeroGraph-Uni-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 326,
+      "column": 7,
+      "source": "v4/burst/AeroGraph-Uni-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 1,
+      "index": 0,
+      "source": "v5/clustered/50/AeroGraph",
+      "printed": "36.25",
+      "measured": 36.249302909527685,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 2,
+      "index": 0,
+      "source": "v5/clustered/100/AeroGraph",
+      "printed": "50.44",
+      "measured": 50.443304295585605,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 3,
+      "index": 0,
+      "source": "v5/clustered/200/AeroGraph",
+      "printed": "76.36",
+      "measured": 76.36306986670738,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 4,
+      "index": 0,
+      "source": "v4/pre/AeroGraph-S16+JPR",
+      "printed": "62.55",
+      "measured": 62.54647497801196,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 5,
+      "source": "v4/mid/AeroGraph-S16+JPR",
+      "omitted": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 6,
+      "index": 0,
+      "source": "v4/wind/AeroGraph-S16+JPR",
+      "printed": "73.92",
+      "measured": 73.92274458866295,
+      "within_rounding": true
+    },
+    {
+      "table": "robustness",
+      "line": 327,
+      "column": 7,
+      "index": 0,
+      "source": "v4/burst/AeroGraph-S16+JPR",
+      "printed": "63.87",
+      "measured": 63.866041145236096,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 1,
+      "index": 0,
+      "source": "v5/fleet/200/M2/K-means-Repair+2opt",
+      "printed": "114.97",
+      "measured": 114.96666191847889,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 1,
+      "index": 1,
+      "source": "v5/fleet/200/M2/K-means-Repair+2opt",
+      "printed": "269.8",
+      "measured": 269.7999783563028,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 2,
+      "index": 0,
+      "source": "v5/fleet/200/M2/GAT-DRL",
+      "printed": "113.17",
+      "measured": 113.1674182443845,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 2,
+      "index": 1,
+      "source": "v5/fleet/200/M2/GAT-DRL",
+      "printed": "141",
+      "measured": 141.41932903672569,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 3,
+      "index": 0,
+      "source": "v5/fleet/200/M2/Seq2Seq-RL",
+      "printed": "113.01",
+      "measured": 113.01214384599812,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 3,
+      "index": 1,
+      "source": "v5/fleet/200/M2/Seq2Seq-RL",
+      "printed": "171",
+      "measured": 171.06669527245685,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 4,
+      "index": 0,
+      "source": "v5/fleet/200/M2/AeroGraph",
+      "printed": "112.34",
+      "measured": 112.33863799853538,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 4,
+      "index": 1,
+      "source": "v5/fleet/200/M2/AeroGraph",
+      "printed": "249.5",
+      "measured": 249.5231683836143,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 4,
+      "index": 2,
+      "source": "v5/fleet/200/M2/AeroGraph",
+      "printed": "77.9",
+      "measured": 77.9319442998773,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 5,
+      "index": 0,
+      "source": "v5/fleet/200/M2/delta",
+      "printed": "-7.5",
+      "measured": -7.5154972569755305,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 374,
+      "column": 6,
+      "index": 0,
+      "source": "v5/fleet/200/M2/p",
+      "printed": "2.2e-6",
+      "measured": 2.2372707133508124e-06,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 1,
+      "index": 0,
+      "source": "v5/fleet/200/M3/K-means-Repair+2opt",
+      "printed": "123.68",
+      "measured": 123.68126997940502,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 1,
+      "index": 1,
+      "source": "v5/fleet/200/M3/K-means-Repair+2opt",
+      "printed": "226.1",
+      "measured": 226.1322900776753,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 2,
+      "index": 0,
+      "source": "v5/fleet/200/M3/GAT-DRL",
+      "printed": "125.09",
+      "measured": 125.09377571506165,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 2,
+      "index": 1,
+      "source": "v5/fleet/200/M3/GAT-DRL",
+      "printed": "67",
+      "measured": 67.2265080230621,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 3,
+      "index": 0,
+      "source": "v5/fleet/200/M3/Seq2Seq-RL",
+      "printed": "125.73",
+      "measured": 125.73333199265427,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 3,
+      "index": 1,
+      "source": "v5/fleet/200/M3/Seq2Seq-RL",
+      "printed": "89",
+      "measured": 89.04685296855556,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 4,
+      "index": 0,
+      "source": "v5/fleet/200/M3/AeroGraph",
+      "printed": "124.28",
+      "measured": 124.2751891790914,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 4,
+      "index": 1,
+      "source": "v5/fleet/200/M3/AeroGraph",
+      "printed": "209.3",
+      "measured": 209.30668878362275,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 4,
+      "index": 2,
+      "source": "v5/fleet/200/M3/AeroGraph",
+      "printed": "42.8",
+      "measured": 42.77814571668083,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 5,
+      "index": 0,
+      "source": "v5/fleet/200/M3/delta",
+      "printed": "-7.4",
+      "measured": -7.440600936855594,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 375,
+      "column": 6,
+      "index": 0,
+      "source": "v5/fleet/200/M3/p",
+      "printed": "2.0e-6",
+      "measured": 2.021266116144402e-06,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 1,
+      "index": 0,
+      "source": "v5/fleet/200/M4/K-means-Repair+2opt",
+      "printed": "138.59",
+      "measured": 138.58535674895845,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 1,
+      "index": 1,
+      "source": "v5/fleet/200/M4/K-means-Repair+2opt",
+      "printed": "210.3",
+      "measured": 210.3480836174564,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 2,
+      "index": 0,
+      "source": "v5/fleet/200/M4/GAT-DRL",
+      "printed": "139.33",
+      "measured": 139.3278980015242,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 2,
+      "index": 1,
+      "source": "v5/fleet/200/M4/GAT-DRL",
+      "printed": "43",
+      "measured": 42.722387080624074,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 3,
+      "index": 0,
+      "source": "v5/fleet/200/M4/Seq2Seq-RL",
+      "printed": "139.11",
+      "measured": 139.10713299182424,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 3,
+      "index": 1,
+      "source": "v5/fleet/200/M4/Seq2Seq-RL",
+      "printed": "60",
+      "measured": 60.339443165576085,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 4,
+      "index": 0,
+      "source": "v5/fleet/200/M4/AeroGraph",
+      "printed": "139.52",
+      "measured": 139.5247983493327,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 4,
+      "index": 1,
+      "source": "v5/fleet/200/M4/AeroGraph",
+      "printed": "193.9",
+      "measured": 193.93863362816137,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 4,
+      "index": 2,
+      "source": "v5/fleet/200/M4/AeroGraph",
+      "printed": "30.4",
+      "measured": 30.391591142397374,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 5,
+      "index": 0,
+      "source": "v5/fleet/200/M4/delta",
+      "printed": "-7.8",
+      "measured": -7.801093172371193,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 376,
+      "column": 6,
+      "index": 0,
+      "source": "v5/fleet/200/M4/p",
+      "printed": "1.8e-6",
+      "measured": 1.825371456361214e-06,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 1,
+      "index": 0,
+      "source": "v5/fleet/300/M2/K-means-Repair+2opt",
+      "printed": "138.37",
+      "measured": 138.37112478686478,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 1,
+      "index": 1,
+      "source": "v5/fleet/300/M2/K-means-Repair+2opt",
+      "printed": "300.4",
+      "measured": 300.4055093790599,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 2,
+      "index": 0,
+      "source": "v5/fleet/300/M2/GAT-DRL",
+      "printed": "143.45",
+      "measured": 143.4484467206202,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 2,
+      "index": 1,
+      "source": "v5/fleet/300/M2/GAT-DRL",
+      "printed": "284",
+      "measured": 284.4079446140677,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 3,
+      "index": 0,
+      "source": "v5/fleet/300/M2/Seq2Seq-RL",
+      "printed": "141.70",
+      "measured": 141.69543919948876,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 3,
+      "index": 1,
+      "source": "v5/fleet/300/M2/Seq2Seq-RL",
+      "printed": "312",
+      "measured": 312.0981486296902,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 4,
+      "index": 0,
+      "source": "v5/fleet/300/M2/AeroGraph",
+      "printed": "141.44",
+      "measured": 141.43840189262903,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 4,
+      "index": 1,
+      "source": "v5/fleet/300/M2/AeroGraph",
+      "printed": "278.3",
+      "measured": 278.32260719448675,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 4,
+      "index": 2,
+      "source": "v5/fleet/300/M2/AeroGraph",
+      "printed": "128.5",
+      "measured": 128.48392331817496,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 5,
+      "index": 0,
+      "source": "v5/fleet/300/M2/delta",
+      "printed": "-7.4",
+      "measured": -7.351031021441213,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 377,
+      "column": 6,
+      "index": 0,
+      "source": "v5/fleet/300/M2/p",
+      "printed": "1.8e-6",
+      "measured": 1.825371456361214e-06,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 1,
+      "index": 0,
+      "source": "v5/fleet/300/M3/K-means-Repair+2opt",
+      "printed": "144.14",
+      "measured": 144.1357778097027,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 1,
+      "index": 1,
+      "source": "v5/fleet/300/M3/K-means-Repair+2opt",
+      "printed": "243.7",
+      "measured": 243.7216219189253,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 2,
+      "index": 0,
+      "source": "v5/fleet/300/M3/GAT-DRL",
+      "printed": "153.40",
+      "measured": 153.4043110157798,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 2,
+      "index": 1,
+      "source": "v5/fleet/300/M3/GAT-DRL",
+      "printed": "121",
+      "measured": 120.88720574780987,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 3,
+      "index": 0,
+      "source": "v5/fleet/300/M3/Seq2Seq-RL",
+      "printed": "153.47",
+      "measured": 153.46963247236266,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 3,
+      "index": 1,
+      "source": "v5/fleet/300/M3/Seq2Seq-RL",
+      "printed": "152",
+      "measured": 151.77807479437132,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 4,
+      "index": 0,
+      "source": "v5/fleet/300/M3/AeroGraph",
+      "printed": "152.27",
+      "measured": 152.27154137417435,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 4,
+      "index": 1,
+      "source": "v5/fleet/300/M3/AeroGraph",
+      "printed": "225.5",
+      "measured": 225.4570644320899,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 4,
+      "index": 2,
+      "source": "v5/fleet/300/M3/AeroGraph",
+      "printed": "64.5",
+      "measured": 64.47232753465263,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 5,
+      "index": 0,
+      "source": "v5/fleet/300/M3/delta",
+      "printed": "-7.5",
+      "measured": -7.494024265483975,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 378,
+      "column": 6,
+      "index": 0,
+      "source": "v5/fleet/300/M3/p",
+      "printed": "1.8e-6",
+      "measured": 1.825371456361214e-06,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 1,
+      "index": 0,
+      "source": "v5/fleet/300/M4/K-means-Repair+2opt",
+      "printed": "156.50",
+      "measured": 156.4999772851263,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 1,
+      "index": 1,
+      "source": "v5/fleet/300/M4/K-means-Repair+2opt",
+      "printed": "220.6",
+      "measured": 220.55140737113234,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 2,
+      "index": 0,
+      "source": "v5/fleet/300/M4/GAT-DRL",
+      "printed": "166.44",
+      "measured": 166.4398377185614,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 2,
+      "index": 1,
+      "source": "v5/fleet/300/M4/GAT-DRL",
+      "printed": "71",
+      "measured": 71.16076788050121,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 3,
+      "index": 0,
+      "source": "v5/fleet/300/M4/Seq2Seq-RL",
+      "printed": "166.33",
+      "measured": 166.33242538935707,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 3,
+      "index": 1,
+      "source": "v5/fleet/300/M4/Seq2Seq-RL",
+      "printed": "94",
+      "measured": 93.76056099388128,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 4,
+      "index": 0,
+      "source": "v5/fleet/300/M4/AeroGraph",
+      "printed": "166.04",
+      "measured": 166.04390304464428,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 4,
+      "index": 1,
+      "source": "v5/fleet/300/M4/AeroGraph",
+      "printed": "205.1",
+      "measured": 205.11259859803795,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 4,
+      "index": 2,
+      "source": "v5/fleet/300/M4/AeroGraph",
+      "printed": "43.6",
+      "measured": 43.559846475254744,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 5,
+      "index": 0,
+      "source": "v5/fleet/300/M4/delta",
+      "printed": "-7.0",
+      "measured": -7.0000953324749515,
+      "within_rounding": true
+    },
+    {
+      "table": "fleet",
+      "line": 379,
+      "column": 6,
+      "index": 0,
+      "source": "v5/fleet/300/M4/p",
+      "printed": "2.0e-6",
+      "measured": 1.825371456361214e-06,
+      "within_rounding": false
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "by_seed": {
+    "0": {
+      "distinct_train": 14395,
+      "train_draws": 14400,
+      "train_sizes": {
+        "30": 5184,
+        "40": 3968,
+        "50": 5248
+      },
+      "train_test_overlap": 0,
+      "train_validation_overlap": 0,
+      "validation_count": 48,
+      "validation_test_overlap": 0
+    },
+    "1": {
+      "distinct_train": 14397,
+      "train_draws": 14400,
+      "train_sizes": {
+        "30": 4640,
+        "40": 5056,
+        "50": 4704
+      },
+      "train_test_overlap": 0,
+      "train_validation_overlap": 0,
+      "validation_count": 48,
+      "validation_test_overlap": 0
+    },
+    "2": {
+      "distinct_train": 14400,
+      "train_draws": 14400,
+      "train_sizes": {
+        "30": 4928,
+        "40": 4864,
+        "50": 4608
+      },
+      "train_test_overlap": 0,
+      "train_validation_overlap": 0,
+      "validation_count": 48,
+      "validation_test_overlap": 0
+    },
+    "3": {
+      "distinct_train": 14397,
+      "train_draws": 14400,
+      "train_sizes": {
+        "30": 4480,
+        "40": 5664,
+        "50": 4256
+      },
+      "train_test_overlap": 0,
+      "train_validation_overlap": 0,
+      "validation_count": 48,
+      "validation_test_overlap": 0
+    },
+    "4": {
+      "distinct_train": 14400,
+      "train_draws": 14400,
+      "train_sizes": {
+        "30": 4640,
+        "40": 5696,
+        "50": 4064
+      },
+      "train_test_overlap": 0,
+      "train_validation_overlap": 0,
+      "validation_count": 48,
+      "validation_test_overlap": 0
+    }
+  },
+  "cross_size": {
+    "distinct_generator_seeds": 8,
+    "exclude_indices": {
+      "cloud": [
+        42
+      ],
+      "clustered200": [
+        2,
+        20
+      ],
+      "heldout_uniform": [
+        7
+      ],
+      "lifetime": [
+        2
+      ],
+      "mid_mask": [
+        28
+      ],
+      "pre": [
+        16
+      ],
+      "uniform100": [
+        30,
+        39
+      ],
+      "urban_scene": [
+        2,
+        20
+      ]
+    },
+    "hits": [
+      {
+        "generator_seed": 20039,
+        "index": 39,
+        "matching_coordinates": 0,
+        "source_layout": "clustered",
+        "source_size": 30,
+        "split": "training",
+        "target": "uniform100",
+        "target_layout": "uniform",
+        "target_size": 100,
+        "training_seed": 0
+      },
+      {
+        "generator_seed": 160007,
+        "index": 7,
+        "matching_coordinates": 0,
+        "source_layout": "clustered",
+        "source_size": 30,
+        "split": "training",
+        "target": "heldout_uniform",
+        "target_layout": "uniform",
+        "target_size": 100,
+        "training_seed": 1
+      },
+      {
+        "generator_seed": 50020,
+        "index": 20,
+        "matching_coordinates": 0,
+        "source_layout": "clustered",
+        "source_size": 40,
+        "split": "training",
+        "target": "clustered200",
+        "target_layout": "clustered",
+        "target_size": 200,
+        "training_seed": 1
+      },
+      {
+        "generator_seed": 50020,
+        "index": 20,
+        "source_layout": "clustered",
+        "source_size": 40,
+        "split": "training",
+        "target": "urban_scene",
+        "training_seed": 1
+      },
+      {
+        "generator_seed": 20216,
+        "index": 16,
+        "matching_coordinates": 30,
+        "source_layout": "uniform",
+        "source_size": 30,
+        "split": "training",
+        "target": "pre",
+        "target_layout": "uniform",
+        "target_size": 100,
+        "training_seed": 2
+      },
+      {
+        "generator_seed": 20030,
+        "index": 30,
+        "matching_coordinates": 50,
+        "source_layout": "uniform",
+        "source_size": 50,
+        "split": "training",
+        "target": "uniform100",
+        "target_layout": "uniform",
+        "target_size": 100,
+        "training_seed": 3
+      },
+      {
+        "generator_seed": 90042,
+        "index": 42,
+        "matching_coordinates": 39,
+        "source_layout": "uniform",
+        "source_size": 40,
+        "split": "training",
+        "target": "cloud",
+        "target_layout": "uniform",
+        "target_size": 500,
+        "training_seed": 3
+      },
+      {
+        "generator_seed": 50002,
+        "index": 2,
+        "matching_coordinates": 0,
+        "source_layout": "uniform",
+        "source_size": 40,
+        "split": "training",
+        "target": "clustered200",
+        "target_layout": "clustered",
+        "target_size": 200,
+        "training_seed": 3
+      },
+      {
+        "generator_seed": 50002,
+        "index": 2,
+        "matching_coordinates": 40,
+        "source_layout": "uniform",
+        "source_size": 40,
+        "split": "training",
+        "target": "lifetime",
+        "target_layout": "uniform",
+        "target_size": 100,
+        "training_seed": 3
+      },
+      {
+        "generator_seed": 50002,
+        "index": 2,
+        "source_layout": "uniform",
+        "source_size": 40,
+        "split": "training",
+        "target": "urban_scene",
+        "training_seed": 3
+      },
+      {
+        "generator_seed": 77028,
+        "index": 28,
+        "source_layout": "uniform",
+        "source_size": 50,
+        "split": "training",
+        "target": "mid_mask",
+        "training_seed": 4
+      }
+    ],
+    "layout_streams": {
+      "cloud": [
+        500,
+        "uniform",
+        90000,
+        100
+      ],
+      "cloud_disjoint": [
+        500,
+        "uniform",
+        10090000,
+        100
+      ],
+      "clustered100": [
+        100,
+        "clustered",
+        40000,
+        50
+      ],
+      "clustered15": [
+        15,
+        "clustered",
+        81000,
+        50
+      ],
+      "clustered200": [
+        200,
+        "clustered",
+        50000,
+        50
+      ],
+      "clustered50": [
+        50,
+        "clustered",
+        35000,
+        50
+      ],
+      "disjoint_clustered": [
+        100,
+        "clustered",
+        10170000,
+        50
+      ],
+      "disjoint_uniform": [
+        100,
+        "uniform",
+        10160000,
+        50
+      ],
+      "heldout_clustered": [
+        100,
+        "clustered",
+        170000,
+        50
+      ],
+      "heldout_uniform": [
+        100,
+        "uniform",
+        160000,
+        50
+      ],
+      "insertion": [
+        500,
+        "uniform",
+        180000,
+        50
+      ],
+      "lifetime": [
+        100,
+        "uniform",
+        50000,
+        20
+      ],
+      "pre": [
+        100,
+        "uniform",
+        20200,
+        50
+      ],
+      "sensitivity": [
+        100,
+        "uniform",
+        60000,
+        50
+      ],
+      "uniform100": [
+        100,
+        "uniform",
+        20000,
+        50
+      ],
+      "uniform15": [
+        15,
+        "uniform",
+        80000,
+        50
+      ],
+      "uniform200": [
+        200,
+        "uniform",
+        30000,
+        50
+      ],
+      "uniform30": [
+        30,
+        "uniform",
+        13000,
+        50
+      ],
+      "uniform300": [
+        300,
+        "uniform",
+        40000,
+        50
+      ],
+      "uniform50": [
+        50,
+        "uniform",
+        15000,
+        50
+      ],
+      "uniform500": [
+        500,
+        "uniform",
+        60000,
+        50
+      ]
+    },
+    "scope": "Generator identity across sizes, layouts and environmental conditions. Exclude the entire matched unit for every affected method and seed.",
+    "shared_test_seeds": [
+      {
+        "count": 50,
+        "streams": [
+          "clustered100",
+          "uniform300"
+        ]
+      },
+      {
+        "count": 20,
+        "streams": [
+          "clustered200",
+          "lifetime"
+        ]
+      },
+      {
+        "count": 50,
+        "streams": [
+          "uniform500",
+          "sensitivity"
+        ]
+      }
+    ]
+  },
+  "deployment_streams": {
+    "clustered100": [
+      100,
+      "clustered",
+      40000
+    ],
+    "clustered15": [
+      15,
+      "clustered",
+      81000
+    ],
+    "clustered200": [
+      200,
+      "clustered",
+      50000
+    ],
+    "clustered50": [
+      50,
+      "clustered",
+      35000
+    ],
+    "disjoint_clustered": [
+      100,
+      "clustered",
+      10170000
+    ],
+    "disjoint_uniform": [
+      100,
+      "uniform",
+      10160000
+    ],
+    "heldout_clustered": [
+      100,
+      "clustered",
+      170000
+    ],
+    "heldout_uniform": [
+      100,
+      "uniform",
+      160000
+    ],
+    "insertion": [
+      500,
+      "uniform",
+      180000
+    ],
+    "uniform100": [
+      100,
+      "uniform",
+      20000
+    ],
+    "uniform15": [
+      15,
+      "uniform",
+      80000
+    ],
+    "uniform200": [
+      200,
+      "uniform",
+      30000
+    ],
+    "uniform30": [
+      30,
+      "uniform",
+      13000
+    ],
+    "uniform300": [
+      300,
+      "uniform",
+      40000
+    ],
+    "uniform50": [
+      50,
+      "uniform",
+      15000
+    ],
+    "uniform500": [
+      500,
+      "uniform",
+      60000
+    ]
+  },
+  "geometry": {
+    "changed_directed_links": 0,
+    "closest_to_threshold_m": 6.62991747333308e-05,
+    "coincident_position_layouts": 0,
+    "layout_range_checks": 1100
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_geometries": 800,
+  "training": {
+    "batch_size": 32,
+    "lr": 0.0015,
+    "n_choices": [
+      30,
+      40,
+      50
+    ],
+    "num_steps": 450,
+    "use_aug": true,
+    "val_every": 50
+  },
+  "validation_per_size": 16
+}
