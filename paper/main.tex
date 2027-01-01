@@ -372,7 +372,7 @@ The line-of-sight model~\cite{alhourani2014optimal} uses $(\result{LoSA}{9.61},\
 
 Joint paths use a graph of visible segments, common tangents and boundary arcs. Compared with adding detours per disk, the largest length differences are $\result{MaxLegM}{29.68}$~m over \result{UrbanLegs}{252,500} legs and $\result{MaxRouteMM}{0.332}$~mm over \result{Routes}{250} AeroGraph tours.
 
-Using joint paths, AeroGraph costs $\result{JointEnergy}{65.93}$~kJ-eq and beats fixed KM ($\result{JointKMFull}{69.37}$) on $\result{JointWins}{49}/\result{MainLayouts}{50}$ layouts ($p_H=\result{JointPFull}{1.78\times 10^{-14}}$, two tests). It wins $\result{GridurbanWins}{24}/\result{MainLayouts}{50}$ against KM grid ($\result{GridurbanCost}{65.79}$, $p_H=\result{GridurbanP}{1.000}$).
+With joint routing, AeroGraph ($\result{JointEnergy}{65.93}$~kJ-eq) wins $\result{JointWins}{49}/\result{MainLayouts}{50}$ against fixed KM ($\result{JointKMFull}{69.37}$, $p_H=\result{JointPFull}{1.78\times 10^{-14}}$, two tests) and $\result{GridurbanWins}{24}/\result{MainLayouts}{50}$ vs.\ KM grid ($\result{GridurbanCost}{65.79}$, $p_H=\result{GridurbanP}{1.000}$).
 
 \begin{table}[t]
 \centering
@@ -399,12 +399,14 @@ $N$ & $M$ & Grid & GAT & Seq & Aero & Grid & Aero & Saved \\
 \end{table}
 
 \textbf{Multiple aircraft.}
-We split demand into balanced angular sectors. With simultaneous departures, AeroGraph cuts time to last return by $\result{FleetMatchedTimeWorst}{2.1}$--$\result{FleetMatchedTimeBest}{3.7}\%$ over fixed KM (Fig.~\ref{fig:urban}) and by $\result{FleetGridTimeWorst}{4.2}$--$\result{FleetGridTimeBest}{12.7}\%$ over KM grid at $\result{FleetGridCostMin}{7.8}$--$\result{FleetGridCostMax}{13.6}\%$ higher cost (Table~\ref{tab:fleet}, largest $p_H=\result{FleetGridMaxP}{2.24\times 10^{-8}}$ in \result{Testsfleetgrid}{12} tests).
+For balanced angular sectors with simultaneous departures, AeroGraph cuts makespan by $\result{FleetMatchedTimeWorst}{2.1}$--$\result{FleetMatchedTimeBest}{3.7}\%$ vs.\ fixed KM (Fig.~\ref{fig:urban}) and $\result{FleetGridTimeWorst}{4.2}$--$\result{FleetGridTimeBest}{12.7}\%$ vs.\ KM grid. Its cost exceeds the grid's by $\result{FleetGridCostMin}{7.8}$--$\result{FleetGridCostMax}{13.6}\%$ (Table~\ref{tab:fleet}, largest $p_H=\result{FleetGridMaxP}{2.24\times 10^{-8}}$ in \result{Testsfleetgrid}{12} tests).
 
 \section{Discussion and Conclusion}
-Excluding inputs sharing \result{SharedSeeds}{8} generator seeds with training or validation changes \result{RankChanges}{1} of \result{PairCount}{478} signed-rank decisions at $\result{AlphaPct}{5}\%$ after Holm correction. For greedy tours at $\result{QuarterLossPct}{25}\%$ loss, AeroGraph vs.\ GAT-DRL shifts from $p_H=\result{LifeGATOriginalP}{0.040}$ to $\result{LifeGATRestrictedP}{0.078}$.
+Excluding inputs sharing \result{SharedSeeds}{8} generator seeds with training or validation changes \result{RankChanges}{1} of \result{PairCount}{505} signed-rank decisions at $\result{AlphaPct}{5}\%$ after Holm correction. For greedy tours at $\result{QuarterLossPct}{25}\%$ loss, AeroGraph vs.\ GAT-DRL shifts from $p_H=\result{LifeGATOriginalP}{0.040}$ to $\result{LifeGATRestrictedP}{0.078}$.
 
-Pointer averaging limits saturation. Full coverage can still end decoding while extra stops save energy. Varying the cluster count changes the comparison with K-means. Our simulations omit turn limits, interference and aircraft separation.
+At $N=\result{Size500}{500}$, the AeroGraph refit costs $\result{RefitLargeAeroGraphvsoriginalinitialDiff}{3.51}$~kJ-eq more than the original ($p_H=\result{RefitLargeAeroGraphvsoriginalinitialP}{1.01\times 10^{-9}}$). After insertion this gap is $\result{RefitLargeAeroGraphvsoriginalfinalDiff}{0.06}$ ($p_H=\result{RefitLargeAeroGraphvsoriginalfinalP}{0.871}$, \result{Testsrefit500}{15} tests). Insertion closes $\result{RefitAeroGraphClosure}{94.50}\%$, $\result{RefitGATDRLClosure}{96.42}\%$ and $\result{RefitSeq2SeqRLClosure}{92.74}\%$ of the gaps to KM grid for refitted AeroGraph, GAT-DRL and Seq2Seq-RL.
+
+Averaging limits pointer saturation. All three policies can stop too early at full coverage. We omit turn limits, interference and aircraft separation.
 
 \textbf{Code and data.} \url{https://github.com/TomHaoZi/wasa2027-uav-gnn}
 

@@ -676,6 +676,17 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
     add("PrimaryModels", protocol["validation"]["archived"], "d")
     add("RefitModels", protocol["refits"]["policies"], "d")
     add("RefitMatches", protocol["refits"]["matches_all_mean"], "d")
+    for family, prefix in (("refit100", "Small"), ("refit500", "Large")):
+        for key, test in tests[family].items():
+            tag = "Refit" + prefix + re.sub(r"[^a-zA-Z0-9]", "", key)
+            add(tag + "Diff", test["mean"] / 1000)
+            add(tag + "P", test["p_holm"], "sci")
+            add(tag + "Wins", test["negative"], "d")
+    for name, row0 in stats["refits"]["insertion"]["gap_change"].items():
+        tag = "Refit" + name.replace("-", "")
+        if row0["reduction_pct"] is not None:
+            add(tag + "Closure", row0["reduction_pct"])
+        add(tag + "Edits", row0["edits"], ",d")
     split = protocol["split_sensitivity"]
     add("LifeGATOriginalP", tests["life_single"][G + "_tnd25"]["p_holm"], "sci")
     add("LifeGATRestrictedP", protocol["restricted_life_gat"]["p_holm"], "sci")
@@ -1105,6 +1116,7 @@ def input_checksums():
             "extensions",
             "heldout",
             "disjoint",
+            "refits",
             "refit_training",
             "insertion",
             "stop_time",
@@ -1270,7 +1282,7 @@ def refresh(write=False):
         "sources": {
             "figures": "wasa_figure_data.fig1 through fig5",
             "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
-            "refits": "wasa_refit_training",
+            "refits": "wasa_refit_training + wasa_refits + wasa_statistics.tests.refit100 and refit500",
             "exact_gaps": "wasa_exact_gaps.by_layout_then_seed + wasa_statistics.tests.exact_gaps and exact_bounds",
             "extensions": "wasa_extensions.by_layout_then_seed + wasa_statistics.tests.extensions",
             "classical": "wasa_classical.scaling + wasa_classical.lifetime + wasa_fleet_control + joint urban rescoring",

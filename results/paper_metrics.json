@@ -233,7 +233,7 @@
         "uniform": 160000
       }
     },
-    "paired_contrasts": 478,
+    "paired_contrasts": 505,
     "paired_family_sizes": {
       "classical": 20,
       "components": 33,
@@ -268,6 +268,8 @@
       "operators": 10,
       "population": 2,
       "population_disjoint": 2,
+      "refit100": 12,
+      "refit500": 15,
       "scaling": 27,
       "shifts": 10,
       "single": 27,
@@ -504,7 +506,7 @@
       "positive": 13,
       "sign_p_holm": 0.86627197265625,
       "sign_p_holm_all": 1.0,
-      "signed_rank_p_holm_all": 0.6810150146484375,
+      "signed_rank_p_holm_all": 0.75146484375,
       "ties": 1
     },
     "search": {
@@ -605,7 +607,7 @@
         "signed_rank_p_holm_all": 0
       },
       "distinct_generator_seeds": 8,
-      "total_contrasts": 478
+      "total_contrasts": 505
     },
     "standoff_m": [
       20.0,
@@ -962,20 +964,20 @@
       "value": 0.1
     },
     "AllGround": {
-      "tex": "0.029",
-      "value": 0.029428900600665386
+      "tex": "0.032",
+      "value": 0.03194419125029491
     },
     "AllMid": {
-      "tex": "0.242",
-      "value": 0.24155381715219804
+      "tex": "0.266",
+      "value": 0.26595319262211703
     },
     "AllPointer": {
-      "tex": "8.49\\times 10^{-13}",
-      "value": 8.490985692333197e-13
+      "tex": "8.97\\times 10^{-13}",
+      "value": 8.970602038971265e-13
     },
     "AllUAV": {
-      "tex": "0.061",
-      "value": 0.06117018638478733
+      "tex": "0.067",
+      "value": 0.06668101398702042
     },
     "AlphaPct": {
       "tex": "5",
@@ -2670,8 +2672,8 @@
       "value": 20.0
     },
     "FamilyCount": {
-      "tex": "39",
-      "value": 39
+      "tex": "41",
+      "value": 41
     },
     "FirstValidationCount": {
       "tex": "16",
@@ -3966,8 +3968,8 @@
       "value": 88.63
     },
     "PairCount": {
-      "tex": "478",
-      "value": 478
+      "tex": "505",
+      "value": 505
     },
     "Percentall100": {
       "tex": "77.64",
@@ -4333,6 +4335,202 @@
       "tex": "20",
       "value": 20
     },
+    "RefitAeroGraphClosure": {
+      "tex": "94.50",
+      "value": 94.49682825385298
+    },
+    "RefitAeroGraphEdits": {
+      "tex": "29,339",
+      "value": 29339
+    },
+    "RefitGATDRLClosure": {
+      "tex": "96.42",
+      "value": 96.41574351915072
+    },
+    "RefitGATDRLEdits": {
+      "tex": "30,118",
+      "value": 30118
+    },
+    "RefitLargeAeroGraphvsGATDRLfinalDiff": {
+      "tex": "0.44",
+      "value": 0.44495605050251963
+    },
+    "RefitLargeAeroGraphvsGATDRLfinalP": {
+      "tex": "0.032",
+      "value": 0.03169994515498864
+    },
+    "RefitLargeAeroGraphvsGATDRLfinalWins": {
+      "tex": "22",
+      "value": 22
+    },
+    "RefitLargeAeroGraphvsGATDRLinitialDiff": {
+      "tex": "-2.72",
+      "value": -2.7160926980589255
+    },
+    "RefitLargeAeroGraphvsGATDRLinitialP": {
+      "tex": "1.05\\times 10^{-5}",
+      "value": 1.0501449478894642e-05
+    },
+    "RefitLargeAeroGraphvsGATDRLinitialWins": {
+      "tex": "37",
+      "value": 37
+    },
+    "RefitLargeAeroGraphvsSeq2SeqRLfinalDiff": {
+      "tex": "-0.47",
+      "value": -0.47365166041014717
+    },
+    "RefitLargeAeroGraphvsSeq2SeqRLfinalP": {
+      "tex": "0.027",
+      "value": 0.026921838677800736
+    },
+    "RefitLargeAeroGraphvsSeq2SeqRLfinalWins": {
+      "tex": "29",
+      "value": 29
+    },
+    "RefitLargeAeroGraphvsSeq2SeqRLinitialDiff": {
+      "tex": "0.30",
+      "value": 0.2987556676794512
+    },
+    "RefitLargeAeroGraphvsSeq2SeqRLinitialP": {
+      "tex": "0.714",
+      "value": 0.7143741438282483
+    },
+    "RefitLargeAeroGraphvsSeq2SeqRLinitialWins": {
+      "tex": "21",
+      "value": 21
+    },
+    "RefitLargeAeroGraphvsgridchangeDiff": {
+      "tex": "-26.71",
+      "value": -26.705903061579345
+    },
+    "RefitLargeAeroGraphvsgridchangeP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeAeroGraphvsgridchangeWins": {
+      "tex": "50",
+      "value": 50
+    },
+    "RefitLargeAeroGraphvsgridfinalDiff": {
+      "tex": "1.56",
+      "value": 1.5552603605807485
+    },
+    "RefitLargeAeroGraphvsgridfinalP": {
+      "tex": "7.11\\times 10^{-14}",
+      "value": 7.105427357601002e-14
+    },
+    "RefitLargeAeroGraphvsgridfinalWins": {
+      "tex": "2",
+      "value": 2
+    },
+    "RefitLargeAeroGraphvsgridinitialDiff": {
+      "tex": "28.26",
+      "value": 28.261163422160088
+    },
+    "RefitLargeAeroGraphvsgridinitialP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeAeroGraphvsgridinitialWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "RefitLargeAeroGraphvsoriginalfinalDiff": {
+      "tex": "0.06",
+      "value": 0.05940166274636122
+    },
+    "RefitLargeAeroGraphvsoriginalfinalP": {
+      "tex": "0.871",
+      "value": 0.8707939059443142
+    },
+    "RefitLargeAeroGraphvsoriginalfinalWins": {
+      "tex": "28",
+      "value": 28
+    },
+    "RefitLargeAeroGraphvsoriginalinitialDiff": {
+      "tex": "3.51",
+      "value": 3.5147161864713126
+    },
+    "RefitLargeAeroGraphvsoriginalinitialP": {
+      "tex": "1.01\\times 10^{-9}",
+      "value": 1.0103029524088925e-09
+    },
+    "RefitLargeAeroGraphvsoriginalinitialWins": {
+      "tex": "7",
+      "value": 7
+    },
+    "RefitLargeGATDRLvsgridchangeDiff": {
+      "tex": "-29.87",
+      "value": -29.866951810140794
+    },
+    "RefitLargeGATDRLvsgridchangeP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeGATDRLvsgridchangeWins": {
+      "tex": "50",
+      "value": 50
+    },
+    "RefitLargeGATDRLvsgridfinalDiff": {
+      "tex": "1.11",
+      "value": 1.1103043100782288
+    },
+    "RefitLargeGATDRLvsgridfinalP": {
+      "tex": "6.48\\times 10^{-9}",
+      "value": 6.483176662186452e-09
+    },
+    "RefitLargeGATDRLvsgridfinalWins": {
+      "tex": "5",
+      "value": 5
+    },
+    "RefitLargeGATDRLvsgridinitialDiff": {
+      "tex": "30.98",
+      "value": 30.977256120219014
+    },
+    "RefitLargeGATDRLvsgridinitialP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeGATDRLvsgridinitialWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "RefitLargeSeq2SeqRLvsgridchangeDiff": {
+      "tex": "-25.93",
+      "value": -25.93349573348975
+    },
+    "RefitLargeSeq2SeqRLvsgridchangeP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeSeq2SeqRLvsgridchangeWins": {
+      "tex": "50",
+      "value": 50
+    },
+    "RefitLargeSeq2SeqRLvsgridfinalDiff": {
+      "tex": "2.03",
+      "value": 2.0289120209908953
+    },
+    "RefitLargeSeq2SeqRLvsgridfinalP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeSeq2SeqRLvsgridfinalWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "RefitLargeSeq2SeqRLvsgridinitialDiff": {
+      "tex": "27.96",
+      "value": 27.962407754480644
+    },
+    "RefitLargeSeq2SeqRLvsgridinitialP": {
+      "tex": "2.66\\times 10^{-14}",
+      "value": 2.6645352591003757e-14
+    },
+    "RefitLargeSeq2SeqRLvsgridinitialWins": {
+      "tex": "0",
+      "value": 0
+    },
     "RefitMatches": {
       "tex": "5",
       "value": 5
@@ -4340,6 +4538,158 @@
     "RefitModels": {
       "tex": "15",
       "value": 15
+    },
+    "RefitSeq2SeqRLClosure": {
+      "tex": "92.74",
+      "value": 92.74414407083458
+    },
+    "RefitSeq2SeqRLEdits": {
+      "tex": "29,567",
+      "value": 29567
+    },
+    "RefitSmallclusteredGATDRLDiff": {
+      "tex": "-0.29",
+      "value": -0.2890522830246831
+    },
+    "RefitSmallclusteredGATDRLP": {
+      "tex": "0.090",
+      "value": 0.09030548257340065
+    },
+    "RefitSmallclusteredGATDRLWins": {
+      "tex": "35",
+      "value": 35
+    },
+    "RefitSmallclusteredSeq2SeqRLDiff": {
+      "tex": "-0.72",
+      "value": -0.7216273667028613
+    },
+    "RefitSmallclusteredSeq2SeqRLP": {
+      "tex": "6.93\\times 10^{-5}",
+      "value": 6.929023834878478e-05
+    },
+    "RefitSmallclusteredSeq2SeqRLWins": {
+      "tex": "38",
+      "value": 38
+    },
+    "RefitSmallclusteredfixedDiff": {
+      "tex": "4.08",
+      "value": 4.08027700415005
+    },
+    "RefitSmallclusteredfixedP": {
+      "tex": "2.13\\times 10^{-14}",
+      "value": 2.1316282072803006e-14
+    },
+    "RefitSmallclusteredfixedWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "RefitSmallclusteredgridDiff": {
+      "tex": "4.38",
+      "value": 4.375421178098746
+    },
+    "RefitSmallclusteredgridP": {
+      "tex": "2.13\\times 10^{-14}",
+      "value": 2.1316282072803006e-14
+    },
+    "RefitSmallclusteredgridWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "RefitSmallclusteredoriginalDiff": {
+      "tex": "0.05",
+      "value": 0.05407856063569592
+    },
+    "RefitSmallclusteredoriginalP": {
+      "tex": "0.559",
+      "value": 0.559104623193516
+    },
+    "RefitSmallclusteredoriginalWins": {
+      "tex": "26",
+      "value": 26
+    },
+    "RefitSmallinteractionfixedDiff": {
+      "tex": "7.39",
+      "value": 7.387628880926583
+    },
+    "RefitSmallinteractionfixedP": {
+      "tex": "2.13\\times 10^{-14}",
+      "value": 2.1316282072803006e-14
+    },
+    "RefitSmallinteractionfixedWins": {
+      "tex": "0",
+      "value": 0
+    },
+    "RefitSmallinteractiongridDiff": {
+      "tex": "3.86",
+      "value": 3.8641240530847423
+    },
+    "RefitSmallinteractiongridP": {
+      "tex": "9.95\\times 10^{-14}",
+      "value": 9.947598300641403e-14
+    },
+    "RefitSmallinteractiongridWins": {
+      "tex": "2",
+      "value": 2
+    },
+    "RefitSmalluniformGATDRLDiff": {
+      "tex": "-0.30",
+      "value": -0.3009872384174576
+    },
+    "RefitSmalluniformGATDRLP": {
+      "tex": "0.152",
+      "value": 0.15232682421210342
+    },
+    "RefitSmalluniformGATDRLWins": {
+      "tex": "31",
+      "value": 31
+    },
+    "RefitSmalluniformSeq2SeqRLDiff": {
+      "tex": "-0.21",
+      "value": -0.20528951530851305
+    },
+    "RefitSmalluniformSeq2SeqRLP": {
+      "tex": "0.342",
+      "value": 0.3418198260639649
+    },
+    "RefitSmalluniformSeq2SeqRLWins": {
+      "tex": "32",
+      "value": 32
+    },
+    "RefitSmalluniformfixedDiff": {
+      "tex": "-3.31",
+      "value": -3.307351876776533
+    },
+    "RefitSmalluniformfixedP": {
+      "tex": "4.80\\times 10^{-14}",
+      "value": 4.796163466380676e-14
+    },
+    "RefitSmalluniformfixedWins": {
+      "tex": "49",
+      "value": 49
+    },
+    "RefitSmalluniformgridDiff": {
+      "tex": "0.51",
+      "value": 0.5112971250140043
+    },
+    "RefitSmalluniformgridP": {
+      "tex": "0.069",
+      "value": 0.06917812589450278
+    },
+    "RefitSmalluniformgridWins": {
+      "tex": "16",
+      "value": 16
+    },
+    "RefitSmalluniformoriginalDiff": {
+      "tex": "0.23",
+      "value": 0.228864020120069
+    },
+    "RefitSmalluniformoriginalP": {
+      "tex": "0.342",
+      "value": 0.3418198260639649
+    },
+    "RefitSmalluniformoriginalWins": {
+      "tex": "21",
+      "value": 21
     },
     "Resamples": {
       "tex": "10,000",
@@ -5618,6 +5968,14 @@
     "Testspopulationdisjoint": {
       "tex": "2",
       "value": 2
+    },
+    "Testsrefit100": {
+      "tex": "12",
+      "value": 12
+    },
+    "Testsrefit500": {
+      "tex": "15",
+      "value": 15
     },
     "Testsscaling": {
       "tex": "27",
@@ -7844,6 +8202,27 @@
     "RawTNDP": [
       283
     ],
+    "RefitAeroGraphClosure": [
+      407
+    ],
+    "RefitGATDRLClosure": [
+      407
+    ],
+    "RefitLargeAeroGraphvsoriginalfinalDiff": [
+      407
+    ],
+    "RefitLargeAeroGraphvsoriginalfinalP": [
+      407
+    ],
+    "RefitLargeAeroGraphvsoriginalinitialDiff": [
+      407
+    ],
+    "RefitLargeAeroGraphvsoriginalinitialP": [
+      407
+    ],
+    "RefitSeq2SeqRLClosure": [
+      407
+    ],
     "Resamples": [
       155
     ],
@@ -7945,7 +8324,8 @@
       233,
       240,
       296,
-      299
+      299,
+      407
     ],
     "SlopeP500": [
       299
@@ -8042,6 +8422,9 @@
     ],
     "Testsoperators": [
       243
+    ],
+    "Testsrefit500": [
+      407
     ],
     "Testsscaling": [
       195
@@ -8243,6 +8626,7 @@
     "wasa_population.json": "cf6217aa9a4dea9a71fbd9f120b01dfd950cb252ee4148e6f3c670982b3e836d",
     "wasa_population_disjoint.json": "c9d025d436af4655fdbeceed1267060b174ad5b3f80fcb0dbfe51543753c6483",
     "wasa_refit_training.json": "c2a942b6cc19746f39d6958d23379ee685697af83227160ef77912e0e1d56ea8",
+    "wasa_refits.json": "4b31ae2f5e4a1ea8678da4832302a38db49aa1f37955d4e77d6bc71356ce277e",
     "wasa_replication.json": "5ddfe6ab06ec26c9acdcc416f5d18010e61760e85b99602ecfa91e98a125f46e",
     "wasa_search_control.json": "e7642350747259d7ce1ae4053ec356347c7f69adb38fd4817a4fa9c10aac7bb6",
     "wasa_shifts.json": "882e1a7a39fddbcfd44ca2c8ba5fc64f4e73f6b8e0c0d81af5362dde890e034a",
@@ -8276,7 +8660,7 @@
     "normalization": "wasa_statistics.pooling + wasa_statistics.tests.factorial",
     "population": "wasa_population_disjoint.summary + wasa_population_disjoint.tests + wasa_population_disjoint.maximum_target_change",
     "probes": "wasa_message_probe.summary",
-    "refits": "wasa_refit_training",
+    "refits": "wasa_refit_training + wasa_refits + wasa_statistics.tests.refit100 and refit500",
     "robustness": "wasa_statistics.scaling.clustered + wasa_shifts.summary + wasa_search_control.scenes + wasa_statistics.search_controls + wasa_grid_transfer.summary",
     "scaling": "wasa_statistics.scaling.uniform + wasa_search_control.scenes + wasa_statistics.search_controls",
     "sensitivity": "wasa_shifts.summary + wasa_grid_transfer.summary",

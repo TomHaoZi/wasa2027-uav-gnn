@@ -1,6 +1,6 @@
 # Sensitivity to shared input seeds
 
-Of 478 contrasts, 124 lose observations when excluding 8 generator seeds also found in training or validation. The [split audit](audit.md) gives the indices. The [protocol](protocol.md) describes the paired exclusions. The primary estimates are in [the complete tables](paired_results.md).
+Of 505 contrasts, 124 lose observations when excluding 8 generator seeds also found in training or validation. The [split audit](audit.md) gives the indices. The [protocol](protocol.md) describes the paired exclusions. The primary estimates are in [the complete tables](paired_results.md).
 
 The decision threshold is p < 0.05. The first row below compares directions regardless of significance. Other rows identify threshold crossings after each type of multiplicity adjustment. A changed p-value may affect other contrasts in the same Holm procedure.
 

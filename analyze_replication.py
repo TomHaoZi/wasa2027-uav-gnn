@@ -493,6 +493,8 @@ def calculate():
     from run_extensions import verify as verify_extensions
     from run_heldout import summarize as summarize_heldout
     from run_insertion import summarize as summarize_insertion
+    from run_refits import references as refit_references
+    from run_refits import summarize as summarize_refits
     from run_stop_time import measure as measure_stop_time
     from run_survival_grid import summarize as summarize_survival
 
@@ -539,6 +541,13 @@ def calculate():
     if stop_time != load("stop_time"):
         raise ValueError("stop time records differ from the simulated prefixes")
     tests["stop_time"] = stop_time["tests"]
+    refits = load("refits")
+    observed = summarize_refits(
+        refits["by_case_method_seed_layout"], refit_references(), load("refit_training")
+    )
+    if observed != refits:
+        raise ValueError("seeded initialization results differ")
+    tests.update(observed["tests"])
     survival = load("survival_grid")
     observed = summarize_survival(survival["by_seed_and_instance"])
     if observed != survival:
@@ -567,6 +576,7 @@ def calculate():
         "life_grid": survival["summary"],
         "insertion": insertion["summary"],
         "stop_time": stop_time["summary"],
+        "refits": refits["summary"],
         "sensitivity_checks": sensitivity_checks(tests),
         "archived_baselines": archived,
         "urban_single": km_urban,

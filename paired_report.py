@@ -41,6 +41,14 @@ FAMILIES = {
         "Adding stops after refinement",
         "AeroGraph minus KM grid at 500 sensors on fresh layouts, before and after identical insertion searches. Change is the final difference minus the initial one.",
     ),
+    "refit100": (
+        "Training from a known initialization at 100 sensors",
+        "Refitted AeroGraph minus each named comparator on the second replication layouts. Original denotes the archived AeroGraph network. The GAT and Transformer use refitted weights. Interaction is clustered minus uniform.",
+    ),
+    "refit500": (
+        "Training from a known initialization at 500 sensors",
+        "First method minus second, with refitted neural policies except where the archived AeroGraph is labeled original. Initial and final denote JPR and subsequent insertion, respectively. Change is the final gap minus the initial one.",
+    ),
     "stop_time": (
         "Additional hover at every stop",
         "On the 500-sensor insertion layouts, charge all heads the stated setup time. Starting orders are fixed. Initial and final denote AeroGraph minus KM grid before and after insertion. Change is final minus initial. Interaction subtracts the change at zero delay.",
