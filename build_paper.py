@@ -255,6 +255,8 @@ def evidence_digests(root):
         "results/wasa_statistics.json",
         "results/wasa_split_sensitivity.json",
         "results/wasa_archive_checks.json",
+        "results/wasa_relative_effects.json",
+        "docs/relative_effects.md",
         "docs/paired_results.md",
         "docs/split_sensitivity.md",
     ]

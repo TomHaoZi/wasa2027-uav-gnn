@@ -84,6 +84,8 @@ Several suites also share random draws with one another. The 50 clustered 100-se
 
 ## Paired inference
 
+The [relative effect analysis](relative_effects.md) supplements the absolute comparisons with paired percentile intervals for ratios of means. It uses the same matched layouts, draw count and generator seed. Numerator and denominator always use the same resampled indices. The original tests and multiplicity families use additive differences throughout.
+
 [The paired tables](paired_results.md) contain every contrast listed below. The numerical build regenerates them directly from the machine-readable test results.
 
 Each matched comparison first averages signed differences over seeds for a fixed topology. The unit of inference is the topology, with 20, 30 or 50 draws in each full study. A paired set of clouds or a paired set of layouts is one unit for the respective comparisons. Repeated rounds, seeds, candidate proposals and sectors do not increase that sample size. The statistical tests and intervals condition on the supplied policies. The JSON also records one mean difference per seed.

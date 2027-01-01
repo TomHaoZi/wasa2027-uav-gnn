@@ -3,11 +3,13 @@
   "evidence": {
     "report_sha256": {
       "docs/paired_results.md": "17374e7183bc0a88c69d466f34a6f3ef12ddd763e4f71bc370389092c904cbea",
+      "docs/relative_effects.md": "a8293763b4a9f736478892933a6b65dc58c80acff956583857cade986cde98a2",
       "docs/split_sensitivity.md": "1931d057718e5b4ee77421f08d570df97a260b218cb2720ff5540f00cd3bb5be",
-      "results/paper_metrics.json": "a3830fa1227ace777eebf6ddf89f421d07c70d304f4c50a714b99b0ed0e30401",
+      "results/paper_metrics.json": "24998bf3ae28334e525ac69a237f0080daf68e1890a451213f7d4f8af0020aa5",
       "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
       "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
       "results/wasa_figure_render.json": "0d3a968b1fe2ecc453f2a8b945c36230e5aadd15beaf6eac05a978a29ef12b29",
+      "results/wasa_relative_effects.json": "c0b8a6517159f8ff9bca0d45b63e8a0d0308215a45f290a72f3f0bba1ee3fc5c",
       "results/wasa_split_sensitivity.json": "bdac699e781c5f6b25ff8a77eba1f1b7fc27103d6c883d4a4bc45daa4b6e7b77",
       "results/wasa_statistics.json": "1e8d493c21075fc4f6917f80014c675c9dd768881c0aeddddb19c3c5c6ce0181"
     },
@@ -30,7 +32,7 @@
     "Keywords": "UAV routing, Sensor networks, Graph neural networks",
     "Title": "AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks"
   },
-  "numeric_tags": 345,
+  "numeric_tags": 352,
   "pages": 12,
   "passes": [
     "pdflatex",
@@ -55,7 +57,7 @@
     "https://doi.org/10.52202/068431-0637",
     "https://github.com/TomHaoZi/wasa2027-uav-gnn"
   ],
-  "pdf_sha256": "592f786f5ff04fed319a18cc86cf71efdf6b67b697de0eb41b3216b6808746cf",
+  "pdf_sha256": "7c6045b23c151cd64cd5d2ae737ad5a9e8e56b3ea812ee29a1be17da4f13716b",
   "tables": 6,
   "toolchain": {
     "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
@@ -68,9 +70,9 @@
     "figures/fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
     "figures/fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3",
     "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
-    "main.tex": "b44bb24842de691c1eeb19cf3964eb40a2c3feacdd95e436523e14cebf61950f",
+    "main.tex": "051ff1cf034a65c4a6076725d75ff19e5f9ca4724d768f6d2f53d3e71dc408d5",
     "references.bib": "0896c50aa96ab0c78114c5a2f6b8166470ed2e0d9e18332efa352cdea344e31f",
     "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
   },
-  "zip_sha256": "5e57b3b4343a7bec3b28f78e3e5c6e758db2fef1e19e4713a07425131422c520"
+  "zip_sha256": "4e0b764153d7019c462e15f5599e0f3d415300e0d3b29bc13b374d41e9549a41"
 }

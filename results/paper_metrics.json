@@ -458,6 +458,92 @@
       "policies": 15
     },
     "rejection_tolerance_J": 1e-06,
+    "relative_effects": {
+      "control/clustered100": {
+        "ci95_pct": [
+          7.6799174950615505,
+          10.13700776978896
+        ],
+        "effect_pct": 8.915836551285915
+      },
+      "control/uniform100": {
+        "ci95_pct": [
+          -5.248455766936387,
+          -4.368288920407995
+        ],
+        "effect_pct": -4.819163039250749
+      },
+      "count_grid/uniform500_aero": {
+        "ci95_pct": [
+          14.462405200129501,
+          15.41040698718654
+        ],
+        "effect_pct": 14.938769714469476
+      },
+      "factorial/200_pointer": {
+        "ci95_pct": [
+          74.63456313877028,
+          80.92107205386284
+        ],
+        "effect_pct": 77.75804891827082
+      },
+      "insertion/change": {
+        "ci95_pct": [
+          92.8605066665548,
+          95.068161284425
+        ],
+        "effect_pct": 93.95525877477436
+      },
+      "refit500/AeroGraph_vs_grid_change": {
+        "ci95_pct": [
+          93.65227157637561,
+          95.32445512828643
+        ],
+        "effect_pct": 94.49682825385301
+      },
+      "refit500/GAT-DRL_vs_grid_change": {
+        "ci95_pct": [
+          95.49546726704962,
+          97.35287817623261
+        ],
+        "effect_pct": 96.41574351915074
+      },
+      "refit500/Seq2Seq-RL_vs_grid_change": {
+        "ci95_pct": [
+          91.59361227448193,
+          93.84199512974122
+        ],
+        "effect_pct": 92.74414407083458
+      },
+      "stop_time/0.5s_change": {
+        "ci95_pct": [
+          90.64169639114019,
+          93.10637505454041
+        ],
+        "effect_pct": 91.88322084810628
+      },
+      "stop_time/1s_change": {
+        "ci95_pct": [
+          86.14288967396877,
+          88.84952194493644
+        ],
+        "effect_pct": 87.5012380461712
+      },
+      "stop_time/2s_change": {
+        "ci95_pct": [
+          75.27703797512999,
+          78.51198722069883
+        ],
+        "effect_pct": 76.89774617773915
+      },
+      "stop_time/5s_change": {
+        "ci95_pct": [
+          46.17892444716653,
+          50.085036476077384
+        ],
+        "effect_pct": 48.11829112140142
+      }
+    },
     "restricted_fnd": {
       "by_seed": [
         0.0,
@@ -1135,6 +1221,14 @@
     "C100Penalty": {
       "tex": "8.92",
       "value": 8.91583655128595
+    },
+    "C100PenaltyLower": {
+      "tex": "7.68",
+      "value": 7.6799174950615505
+    },
+    "C100PenaltyUpper": {
+      "tex": "10.14",
+      "value": 10.13700776978896
     },
     "C100Saving": {
       "tex": "-8.92",
@@ -3584,6 +3678,14 @@
       "tex": "93.96",
       "value": 93.95525877477438
     },
+    "InsertClosureLower": {
+      "tex": "92.86",
+      "value": 92.8605066665548
+    },
+    "InsertClosureUpper": {
+      "tex": "95.07",
+      "value": 95.068161284425
+    },
     "InsertEps": {
       "tex": "10^{-6}",
       "value": 1e-06
@@ -4124,6 +4226,14 @@
       "tex": "77.76",
       "value": 77.75804891827083
     },
+    "Percentpointer200Lower": {
+      "tex": "74.63",
+      "value": 74.63456313877028
+    },
+    "Percentpointer200Upper": {
+      "tex": "80.92",
+      "value": 80.92107205386284
+    },
     "Percentpointer300": {
       "tex": "74.25",
       "value": 74.2543165558771
@@ -4340,6 +4450,14 @@
       "tex": "94.50",
       "value": 94.49682825385298
     },
+    "RefitAeroGraphClosureLower": {
+      "tex": "93.65",
+      "value": 93.65227157637561
+    },
+    "RefitAeroGraphClosureUpper": {
+      "tex": "95.32",
+      "value": 95.32445512828643
+    },
     "RefitAeroGraphEdits": {
       "tex": "29,339",
       "value": 29339
@@ -4347,6 +4465,14 @@
     "RefitGATDRLClosure": {
       "tex": "96.42",
       "value": 96.41574351915072
+    },
+    "RefitGATDRLClosureLower": {
+      "tex": "95.50",
+      "value": 95.49546726704962
+    },
+    "RefitGATDRLClosureUpper": {
+      "tex": "97.35",
+      "value": 97.35287817623261
     },
     "RefitGATDRLEdits": {
       "tex": "30,118",
@@ -4543,6 +4669,14 @@
     "RefitSeq2SeqRLClosure": {
       "tex": "92.74",
       "value": 92.74414407083458
+    },
+    "RefitSeq2SeqRLClosureLower": {
+      "tex": "91.59",
+      "value": 91.59361227448193
+    },
+    "RefitSeq2SeqRLClosureUpper": {
+      "tex": "93.84",
+      "value": 93.84199512974122
     },
     "RefitSeq2SeqRLEdits": {
       "tex": "29,567",
@@ -5506,6 +5640,14 @@
       "tex": "91.88",
       "value": 91.88322084810629
     },
+    "Stop0p5ClosureLower": {
+      "tex": "90.64",
+      "value": 90.64169639114019
+    },
+    "Stop0p5ClosureUpper": {
+      "tex": "93.11",
+      "value": 93.10637505454041
+    },
     "Stop0p5Seconds": {
       "tex": "0.5",
       "value": 0.5
@@ -5577,6 +5719,14 @@
     "Stop1Closure": {
       "tex": "87.50",
       "value": 87.50123804617124
+    },
+    "Stop1ClosureLower": {
+      "tex": "86.14",
+      "value": 86.14288967396877
+    },
+    "Stop1ClosureUpper": {
+      "tex": "88.85",
+      "value": 88.84952194493644
     },
     "Stop1Seconds": {
       "tex": "1",
@@ -5650,6 +5800,14 @@
       "tex": "76.90",
       "value": 76.89774617773914
     },
+    "Stop2ClosureLower": {
+      "tex": "75.28",
+      "value": 75.27703797512999
+    },
+    "Stop2ClosureUpper": {
+      "tex": "78.51",
+      "value": 78.51198722069883
+    },
     "Stop2Seconds": {
       "tex": "2",
       "value": 2
@@ -5721,6 +5879,14 @@
     "Stop5Closure": {
       "tex": "48.12",
       "value": 48.118291121401406
+    },
+    "Stop5ClosureLower": {
+      "tex": "46.18",
+      "value": 46.17892444716653
+    },
+    "Stop5ClosureUpper": {
+      "tex": "50.09",
+      "value": 50.085036476077384
     },
     "Stop5Seconds": {
       "tex": "5",
@@ -6145,6 +6311,14 @@
     "U100Saving": {
       "tex": "4.82",
       "value": 4.819163039250752
+    },
+    "U100SavingLower": {
+      "tex": "4.37",
+      "value": 4.368288920407995
+    },
+    "U100SavingUpper": {
+      "tex": "5.25",
+      "value": 5.248455766936387
     },
     "U100SignP": {
       "tex": "1.95\\times 10^{-14}",
@@ -7286,6 +7460,14 @@
       "tex": "14.94",
       "value": 14.938769714469476
     },
+    "U500GridPenaltyLower": {
+      "tex": "14.46",
+      "value": 14.462405200129501
+    },
+    "U500GridPenaltyUpper": {
+      "tex": "15.41",
+      "value": 15.41040698718654
+    },
     "U500GridRuns": {
       "tex": "250",
       "value": 250
@@ -7784,9 +7966,11 @@
       149
     ],
     "ConfidencePct": [
+      41,
       190,
       205,
       231,
+      240,
       283
     ],
     "ControlFNDDiff": [
@@ -8017,6 +8201,12 @@
       67
     ],
     "InsertClosure": [
+      41
+    ],
+    "InsertClosureLower": [
+      41
+    ],
+    "InsertClosureUpper": [
       41
     ],
     "InsertEps": [
@@ -8323,6 +8513,7 @@
     ],
     "Size500": [
       41,
+      41,
       165,
       195,
       233,
@@ -8363,6 +8554,12 @@
       240
     ],
     "Stop5Closure": [
+      240
+    ],
+    "Stop5ClosureLower": [
+      240
+    ],
+    "Stop5ClosureUpper": [
       240
     ],
     "Stop5Seconds": [
@@ -8667,6 +8864,7 @@
     "population": "wasa_population_disjoint.summary + wasa_population_disjoint.tests + wasa_population_disjoint.maximum_target_change",
     "probes": "wasa_message_probe.summary",
     "refits": "wasa_refit_training + wasa_refits + wasa_statistics.tests.refit100 and refit500",
+    "relative_effects": "wasa_relative_effects.estimates by additive contrast",
     "robustness": "wasa_statistics.scaling.clustered + wasa_shifts.summary + wasa_search_control.scenes + wasa_statistics.search_controls + wasa_grid_transfer.summary",
     "scaling": "wasa_statistics.scaling.uniform + wasa_search_control.scenes + wasa_statistics.search_controls",
     "sensitivity": "wasa_shifts.summary + wasa_grid_transfer.summary",

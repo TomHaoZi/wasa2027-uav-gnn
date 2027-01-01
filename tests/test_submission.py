@@ -116,11 +116,12 @@ class SubmissionTests(unittest.TestCase):
             results = root / "results"
             results.mkdir()
             (root / "docs").mkdir()
-            for name in ("paired_results", "split_sensitivity"):
+            for name in ("paired_results", "split_sensitivity", "relative_effects"):
                 (root / "docs" / (name + ".md")).write_text("test")
             for name in (
                 "figure_data",
                 "figure_render",
+                "relative_effects",
                 "statistics",
                 "split_sensitivity",
                 "archive_checks",
@@ -133,7 +134,7 @@ class SubmissionTests(unittest.TestCase):
             manifest.write_text(json.dumps({"source_sha256": {sample.name: digest}}))
             original = evidence_digests(root)
             self.assertEqual(original["source_files"], 1)
-            self.assertEqual(len(original["report_sha256"]), 8)
+            self.assertEqual(len(original["report_sha256"]), 10)
             (results / "wasa_statistics.json").write_text('{"changed": true}')
             self.assertNotEqual(original, evidence_digests(root))
             sample.write_text("[1,3]")

@@ -1017,6 +1017,35 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
             for name, _, _ in paired_fleet:
                 item = family[name + "_" + field]
                 add(prefix + key + name.replace("_", "") + "P", item["p_holm"], "sci")
+    # Independently derived ratios must agree before we use their intervals.
+    # The paper reports a positive saving for the uniform 100-sensor case.
+    relative = {
+        "control/uniform100": "U100Saving",
+        "control/clustered100": "C100Penalty",
+        "factorial/200_pointer": "Percentpointer200",
+        "count_grid/uniform500_aero": "U500GridPenalty",
+        "insertion/change": "InsertClosure",
+    }
+    for delay in stats["stop_time"]:
+        if delay != "0":
+            relative["stop_time/" + delay + "s_change"] = (
+                "Stop" + delay.replace(".", "p") + "Closure"
+            )
+    for method in stats["refits"]["insertion"]["gap_change"]:
+        relative["refit500/" + method + "_vs_grid_change"] = (
+            "Refit" + method.replace("-", "") + "Closure"
+        )
+    if relative.keys() != protocol["relative_effects"].keys():
+        raise ValueError("unaccounted percentage estimates")
+    for contrast, tag in relative.items():
+        ratio = protocol["relative_effects"][contrast]
+        if ratio["ci95_pct"] is None:
+            raise ValueError("check percentage denominator for " + contrast)
+        sign = -1 if tag == "U100Saving" else 1
+        close(vals[tag]["value"], sign * ratio["effect_pct"])
+        lower, upper = sorted(sign * v for v in ratio["ci95_pct"])
+        add(tag + "Lower", lower)
+        add(tag + "Upper", upper)
     return tables, vals
 
 
@@ -1142,6 +1171,7 @@ def refresh(write=False):
 
     import inference_audit
     import paired_report
+    import relative_effects
     import split_sensitivity
     from analyze_replication import STATS, calculate, pool_inputs
     from audit_checkpoints import check as check_validation
@@ -1234,6 +1264,11 @@ def refresh(write=False):
     protocol["paired_contrasts"] = sum(protocol["paired_family_sizes"].values())
     split = split_sensitivity.analyze(stats, load("wasa_splits"))
     split["independent_check"] = inference_audit.verify(stats, split)
+    ratios = relative_effects.verify_or_write(stats, split, write)
+    protocol["relative_effects"] = {
+        row["additive_contrast"]: {k: row[k] for k in ("effect_pct", "ci95_pct")}
+        for row in ratios["estimates"].values()
+    }
     protocol["split_sensitivity"] = split["summary"]
     protocol["restricted_life_gat"] = split["tests"]["life_single"][G + "_tnd25"]
     protocol["restricted_fnd"] = split["tests"]["life_matched"]["km_fnd"]
@@ -1248,6 +1283,7 @@ def refresh(write=False):
         "archived_tests_checked": archive["archived_paired_summaries"],
         "sources": {
             "figures": "wasa_figure_data.fig1 through fig5",
+            "relative_effects": "wasa_relative_effects.estimates by additive contrast",
             "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
             "refits": "wasa_refit_training + wasa_refits + wasa_statistics.tests.refit100 and refit500",
             "exact_gaps": "wasa_exact_gaps.by_layout_then_seed + wasa_statistics.tests.exact_gaps and exact_bounds",
