@@ -15,3 +15,28 @@ At constant upload rate, distributing the same traffic over more stops leaves ag
 For a given tour every insertion adds exactly one head. Thus the cost change of each candidate increases by the same $P(0)\tau$. The ranking of candidate and gap pairs is unchanged, including ties. By induction the trajectory with a nonnegative delay follows the same sequence until its first rejection. If the next unpenalized saving is at most $P(0)\tau+10^{-6}$ J-eq, the delayed search terminates. A search that stops cannot access later moves even if one would have had a larger saving.
 
 The prefixes are nested as the delay grows. This argument does not require monotone marginal savings. Testing a subsequence of individually profitable edits or minimizing the cost over all prefixes can give a different answer. The rule certifies termination against single insertions alone. It says nothing about exchanging heads, changing the order or rerunning the initial constructors.
+
+## Measured results
+
+The [observations](../results/wasa_stop_time.json) cover all 2,500 runs, counting the zero-delay check. Each of the 500 original JPR tours is the starting point for each of five delay settings. Every independently optimized order and accepted move agrees with the predicted prefix, including its stopping point. The file stores the number of edits to take from the [reference trajectory](../results/wasa_insertion.json) for each seed, layout and planner. The reference file's SHA-256 digest is recorded with the observations. The simulator checks all accepted moves and each terminal minimum.
+
+The cost columns give AeroGraph minus KM grid, in kJ-eq. Head counts are averages at the end of insertion. The final column measures the fraction of the mean starting gap removed at that setting.
+
+| Extra seconds per head | AeroGraph heads | Grid heads | Initial gap | Final gap | Gap removed |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 185.82 | 184.70 | 24.746 | 1.496 | 93.96% |
+| 0.5 | 126.14 | 114.08 | 25.719 | 2.088 | 91.88% |
+| 1 | 108.19 | 91.26 | 26.692 | 3.336 | 87.50% |
+| 2 | 94.27 | 72.74 | 28.638 | 6.616 | 76.90% |
+| 5 | 81.87 | 60.22 | 34.475 | 17.886 | 48.12% |
+
+The interaction below subtracts the gap change at zero delay from that at the specified delay. Intervals are marginal 95% paired bootstrap intervals for the mean interaction over 50 layouts. The last column uses a two-sided exact signed-rank test adjusted over all 16 contrasts.
+
+| Extra seconds per head | Gap change (kJ-eq) | Interaction (kJ-eq) | Interval (kJ-eq) | Adjusted p |
+|---:|---:|---:|---:|---:|
+| 0.5 | −23.632 | −0.381 | [−0.473, −0.292] | 6.27e−10 |
+| 1 | −23.356 | −0.105 | [−0.255, +0.041] | 0.261 |
+| 2 | −22.022 | +1.229 | [+0.983, +1.467] | 1.27e−11 |
+| 5 | −16.589 | +6.662 | [+6.229, +7.084] | 2.84e−14 |
+
+The fraction removed decreases at each tested setting. The absolute gap reduction need not follow the same pattern. At half a second it grows by 0.381 kJ-eq while the fraction falls. AeroGraph starts with 11.548 more heads on average, so the delay increases the starting gap as well. At five seconds the absolute reduction falls by 6.662 kJ-eq relative to zero delay. KM grid has the lower final mean at every setting. All comparisons apply to the same starting orders, constant upload rate and assumed hover power. Changing the flight dynamics or selecting the starting tours under the penalized objective could change these results.
