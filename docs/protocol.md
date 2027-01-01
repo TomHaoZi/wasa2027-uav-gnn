@@ -107,6 +107,7 @@ The main signed-rank probabilities use Holm adjustment within each family. To as
 | [Independent layout check](heldout.md) | Differences against both K-means variants on two layout types and both interaction contrasts, one six-test family per cohort. |
 | [Refitted policies](refits.md) | Twelve new comparisons at 100 sensors and a separate family of fifteen comparisons at 500 sensors. |
 | [Insertion diagnostic](insertion.md) | Three paired contrasts on fresh 500-sensor deployments, covering the gap before and after insertions and its change. |
+| [Setup time](stop_time.md) | Four positive delays with 16 tests in total. At each delay compare initial and final method gaps, change during insertion and the difference in that change from zero delay. |
 | Search sensitivity | Separate families of 22 cost contrasts (grid against AeroGraph and fixed count), 11 contrasts against pooled restarts, and 33 component contrasts (aircraft, weighted ground and head count for the default 16-start methods). |
 | Head edit study | Five successive contrasts on each of two layouts. A separate family tests reallocation of the merge budget on the same two layouts. |
 | Normalization | Three isolated changes, one joint change and seven factorial contrasts at each of four sizes, 44 tests. |

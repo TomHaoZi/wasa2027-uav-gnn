@@ -54,7 +54,7 @@ def streams(family, key):
         return (family + "_" + first,)
     if family in ("lifetime", "life_single", "life_matched", "life_grid"):
         return ("lifetime",)
-    if family in ("insertion", "refit500"):
+    if family in ("insertion", "refit500", "stop_time"):
         return ("insertion",)
     if family in ("concentration", "population"):
         return ("cloud",)

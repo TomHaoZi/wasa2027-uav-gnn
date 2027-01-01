@@ -233,7 +233,7 @@
         "uniform": 160000
       }
     },
-    "paired_contrasts": 462,
+    "paired_contrasts": 478,
     "paired_family_sizes": {
       "classical": 20,
       "components": 33,
@@ -272,6 +272,7 @@
       "shifts": 10,
       "single": 27,
       "slope": 6,
+      "stop_time": 16,
       "urban": 2
     },
     "pooling_codes": {
@@ -503,7 +504,7 @@
       "positive": 13,
       "sign_p_holm": 0.86627197265625,
       "sign_p_holm_all": 1.0,
-      "signed_rank_p_holm_all": 0.673187255859375,
+      "signed_rank_p_holm_all": 0.6810150146484375,
       "ties": 1
     },
     "search": {
@@ -604,7 +605,7 @@
         "signed_rank_p_holm_all": 0
       },
       "distinct_generator_seeds": 8,
-      "total_contrasts": 462
+      "total_contrasts": 478
     },
     "standoff_m": [
       20.0,
@@ -962,19 +963,19 @@
     },
     "AllGround": {
       "tex": "0.029",
-      "value": 0.029177371535702434
+      "value": 0.029428900600665386
     },
     "AllMid": {
-      "tex": "0.239",
-      "value": 0.23911387960520614
+      "tex": "0.242",
+      "value": 0.24155381715219804
     },
     "AllPointer": {
-      "tex": "8.21\\times 10^{-13}",
-      "value": 8.206768598029157e-13
+      "tex": "8.49\\times 10^{-13}",
+      "value": 8.490985692333197e-13
     },
     "AllUAV": {
       "tex": "0.061",
-      "value": 0.06061910362456402
+      "value": 0.06117018638478733
     },
     "AlphaPct": {
       "tex": "5",
@@ -2669,8 +2670,8 @@
       "value": 20.0
     },
     "FamilyCount": {
-      "tex": "38",
-      "value": 38
+      "tex": "39",
+      "value": 39
     },
     "FirstValidationCount": {
       "tex": "16",
@@ -3924,6 +3925,10 @@
       "tex": "24",
       "value": 24
     },
+    "MergePairMaxP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
     "MergeRadius": {
       "tex": "1.6",
       "value": 1.6
@@ -3961,8 +3966,8 @@
       "value": 88.63
     },
     "PairCount": {
-      "tex": "462",
-      "value": 462
+      "tex": "478",
+      "value": 478
     },
     "Percentall100": {
       "tex": "77.64",
@@ -5146,6 +5151,294 @@
       "tex": "450",
       "value": 450
     },
+    "Stop0p5Closure": {
+      "tex": "91.88",
+      "value": 91.88322084810629
+    },
+    "Stop0p5Seconds": {
+      "tex": "0.5",
+      "value": 0.5
+    },
+    "Stop0p5changeDiff": {
+      "tex": "-23.63",
+      "value": -23.631729025699485
+    },
+    "Stop0p5changeLower": {
+      "tex": "-24.40",
+      "value": -24.401564290149825
+    },
+    "Stop0p5changeP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop0p5changeUpper": {
+      "tex": "-22.86",
+      "value": -22.859620151845036
+    },
+    "Stop0p5finalDiff": {
+      "tex": "2.09",
+      "value": 2.0875794699892958
+    },
+    "Stop0p5finalLower": {
+      "tex": "1.76",
+      "value": 1.7599794118766618
+    },
+    "Stop0p5finalP": {
+      "tex": "3.06\\times 10^{-13}",
+      "value": 3.055333763768431e-13
+    },
+    "Stop0p5finalUpper": {
+      "tex": "2.42",
+      "value": 2.418176401107892
+    },
+    "Stop0p5initialDiff": {
+      "tex": "25.72",
+      "value": 25.719308495688786
+    },
+    "Stop0p5initialLower": {
+      "tex": "24.91",
+      "value": 24.908339990412756
+    },
+    "Stop0p5initialP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop0p5initialUpper": {
+      "tex": "26.49",
+      "value": 26.485984089572913
+    },
+    "Stop0p5interactionDiff": {
+      "tex": "-0.38",
+      "value": -0.381140487845094
+    },
+    "Stop0p5interactionLower": {
+      "tex": "-0.47",
+      "value": -0.472710523621518
+    },
+    "Stop0p5interactionP": {
+      "tex": "6.27\\times 10^{-10}",
+      "value": 6.269118557611364e-10
+    },
+    "Stop0p5interactionUpper": {
+      "tex": "-0.29",
+      "value": -0.29207353726874985
+    },
+    "Stop1Closure": {
+      "tex": "87.50",
+      "value": 87.50123804617124
+    },
+    "Stop1Seconds": {
+      "tex": "1",
+      "value": 1
+    },
+    "Stop1changeDiff": {
+      "tex": "-23.36",
+      "value": -23.355978997613356
+    },
+    "Stop1changeLower": {
+      "tex": "-24.08",
+      "value": -24.083082396895325
+    },
+    "Stop1changeP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop1changeUpper": {
+      "tex": "-22.63",
+      "value": -22.630378224396235
+    },
+    "Stop1finalDiff": {
+      "tex": "3.34",
+      "value": 3.33619075807542
+    },
+    "Stop1finalLower": {
+      "tex": "2.96",
+      "value": 2.9573866742002637
+    },
+    "Stop1finalP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop1finalUpper": {
+      "tex": "3.71",
+      "value": 3.714150229482234
+    },
+    "Stop1initialDiff": {
+      "tex": "26.69",
+      "value": 26.692169755688784
+    },
+    "Stop1initialLower": {
+      "tex": "25.94",
+      "value": 25.93606725398656
+    },
+    "Stop1initialP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop1initialUpper": {
+      "tex": "27.41",
+      "value": 27.406919971509883
+    },
+    "Stop1interactionDiff": {
+      "tex": "-0.11",
+      "value": -0.10539045975896519
+    },
+    "Stop1interactionLower": {
+      "tex": "-0.26",
+      "value": -0.2552938108186954
+    },
+    "Stop1interactionP": {
+      "tex": "0.261",
+      "value": 0.26120880915335754
+    },
+    "Stop1interactionUpper": {
+      "tex": "0.04",
+      "value": 0.04124291083881601
+    },
+    "Stop2Closure": {
+      "tex": "76.90",
+      "value": 76.89774617773914
+    },
+    "Stop2Seconds": {
+      "tex": "2",
+      "value": 2
+    },
+    "Stop2changeDiff": {
+      "tex": "-22.02",
+      "value": -22.021893712813522
+    },
+    "Stop2changeLower": {
+      "tex": "-22.68",
+      "value": -22.677876773586018
+    },
+    "Stop2changeP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop2changeUpper": {
+      "tex": "-21.37",
+      "value": -21.37144568881802
+    },
+    "Stop2finalDiff": {
+      "tex": "6.62",
+      "value": 6.615998562875261
+    },
+    "Stop2finalLower": {
+      "tex": "6.08",
+      "value": 6.083304875698852
+    },
+    "Stop2finalP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop2finalUpper": {
+      "tex": "7.14",
+      "value": 7.135678933401394
+    },
+    "Stop2initialDiff": {
+      "tex": "28.64",
+      "value": 28.637892275688777
+    },
+    "Stop2initialLower": {
+      "tex": "27.89",
+      "value": 27.894136001676376
+    },
+    "Stop2initialP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop2initialUpper": {
+      "tex": "29.35",
+      "value": 29.346480317197077
+    },
+    "Stop2interactionDiff": {
+      "tex": "1.23",
+      "value": 1.228694825040874
+    },
+    "Stop2interactionLower": {
+      "tex": "0.98",
+      "value": 0.9830627966721067
+    },
+    "Stop2interactionP": {
+      "tex": "1.27\\times 10^{-11}",
+      "value": 1.2656542480726785e-11
+    },
+    "Stop2interactionUpper": {
+      "tex": "1.47",
+      "value": 1.4670120859994953
+    },
+    "Stop5Closure": {
+      "tex": "48.12",
+      "value": 48.118291121401406
+    },
+    "Stop5Seconds": {
+      "tex": "5",
+      "value": 5
+    },
+    "Stop5changeDiff": {
+      "tex": "-16.59",
+      "value": -16.58880965601406
+    },
+    "Stop5changeLower": {
+      "tex": "-17.13",
+      "value": -17.129188898115817
+    },
+    "Stop5changeP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop5changeUpper": {
+      "tex": "-16.05",
+      "value": -16.048913647756816
+    },
+    "Stop5finalDiff": {
+      "tex": "17.89",
+      "value": 17.88625017967473
+    },
+    "Stop5finalLower": {
+      "tex": "16.70",
+      "value": 16.70362815278269
+    },
+    "Stop5finalP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop5finalUpper": {
+      "tex": "19.04",
+      "value": 19.039299708059524
+    },
+    "Stop5initialDiff": {
+      "tex": "34.48",
+      "value": 34.47505983568879
+    },
+    "Stop5initialLower": {
+      "tex": "33.26",
+      "value": 33.25583844483415
+    },
+    "Stop5initialP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop5initialUpper": {
+      "tex": "35.64",
+      "value": 35.643074636910086
+    },
+    "Stop5interactionDiff": {
+      "tex": "6.66",
+      "value": 6.661778881840337
+    },
+    "Stop5interactionLower": {
+      "tex": "6.23",
+      "value": 6.2293457409335495
+    },
+    "Stop5interactionP": {
+      "tex": "2.84\\times 10^{-14}",
+      "value": 2.842170943040401e-14
+    },
+    "Stop5interactionUpper": {
+      "tex": "7.08",
+      "value": 7.0837345629952875
+    },
     "SwapCap": {
       "tex": "24",
       "value": 24
@@ -5341,6 +5634,10 @@
     "Testsslope": {
       "tex": "6",
       "value": 6
+    },
+    "Testsstoptime": {
+      "tex": "16",
+      "value": 16
     },
     "Testsurban": {
       "tex": "2",
@@ -6983,13 +7280,13 @@
       149
     ],
     "AeroReplan": [
-      361
+      358
     ],
     "AirAmp": [
       62
     ],
     "AlphaPct": [
-      408
+      405
     ],
     "Altitude": [
       58
@@ -6998,7 +7295,7 @@
       67
     ],
     "Bandwidth": [
-      374
+      371
     ],
     "Batch": [
       149
@@ -7014,13 +7311,13 @@
       115
     ],
     "BurstChance": [
-      363
+      360
     ],
     "BurstHigh": [
-      363
+      360
     ],
     "BurstLow": [
-      363
+      360
     ],
     "C100Penalty": [
       41
@@ -7032,31 +7329,31 @@
       229
     ],
     "C15Extaeroafter": [
-      240
+      238
     ],
     "C15Extaerogreedy": [
-      240
+      238
     ],
     "C15Extaeroorder": [
-      240
+      238
     ],
     "C15Extaeroretained": [
-      240
+      238
     ],
     "C15Extgridafter": [
-      240
+      238
     ],
     "C15ExtgridafterP": [
-      240
+      238
     ],
     "C15Extkmeansafter": [
-      240
+      238
     ],
     "C15ExtkmeansafterP": [
-      240
+      238
     ],
     "C15ExtkmeansafterSignP": [
-      240
+      238
     ],
     "C15aeroGap": [
       227
@@ -7080,40 +7377,37 @@
       227
     ],
     "C200P": [
-      359
+      356
     ],
     "C200Penalty": [
-      359
+      356
     ],
     "CExtraTrials": [
-      246
+      243
     ],
     "CFullTrials": [
-      246
+      243
     ],
     "CMerge": [
-      245
+      243
     ],
     "CMergeMatched": [
-      246
+      243
     ],
     "CMergeMatchedP": [
-      246
-    ],
-    "CMergeP": [
-      245
+      243
     ],
     "CandidateWeight": [
       129
     ],
     "CellEps": [
-      256
+      253
     ],
     "CellFloor": [
-      256
+      253
     ],
     "CellJ": [
-      256
+      253
     ],
     "ChargeHigh": [
       56
@@ -7122,7 +7416,7 @@
       56
     ],
     "Clearance": [
-      374
+      371
     ],
     "Clip": [
       125
@@ -7133,26 +7427,26 @@
     "ConfidencePct": [
       190,
       205,
-      233,
-      286
+      231,
+      283
     ],
     "ControlFNDDiff": [
-      286
+      283
     ],
     "ControlFNDP": [
-      286
+      283
     ],
     "ControlTNDDiff": [
-      286
+      283
     ],
     "ControlTNDLower": [
-      286
+      283
     ],
     "ControlTNDP": [
-      286
+      283
     ],
     "ControlTNDUpper": [
-      286
+      283
     ],
     "CostDivisor": [
       73
@@ -7161,61 +7455,61 @@
       129
     ],
     "DisjointCgridDiff": [
-      233
+      231
     ],
     "DisjointUgridDiff": [
-      233
+      231
     ],
     "DisjointUgridLower": [
-      233
+      231
     ],
     "DisjointUgridP": [
-      233
+      231
     ],
     "DisjointUgridUpper": [
-      233
+      231
     ],
     "DisjointgridDiff": [
-      233
+      231
     ],
     "DisjointgridP": [
-      233
+      231
     ],
     "DiskRadius": [
-      374
+      371
     ],
     "Drag": [
       67
     ],
     "EarlyLossPct": [
-      266
+      263
     ],
     "Electronics": [
       62
     ],
     "Errorcenter50": [
-      299
+      296
     ],
     "Errorcenter500": [
-      299
+      296
     ],
     "Errorcorner50": [
-      299
+      296
     ],
     "Errorcorner500": [
-      299
+      296
     ],
     "Expanded": [
       231
     ],
     "FactorModels": [
-      304
+      301
     ],
     "FailureCap": [
       149
     ],
     "FailurePct": [
-      361
+      358
     ],
     "FirstValidationCount": [
       149
@@ -7224,28 +7518,28 @@
       201
     ],
     "FleetGridCostMax": [
-      405
+      402
     ],
     "FleetGridCostMin": [
-      405
+      402
     ],
     "FleetGridMaxP": [
-      405
+      402
     ],
     "FleetGridTimeBest": [
-      405
+      402
     ],
     "FleetGridTimeWorst": [
-      405
+      402
     ],
     "FleetLayouts": [
-      382
+      379
     ],
     "FleetMatchedTimeBest": [
-      405
+      402
     ],
     "FleetMatchedTimeWorst": [
-      405
+      402
     ],
     "FloorEps": [
       90,
@@ -7269,12 +7563,12 @@
       201,
       205,
       231,
-      251,
-      260,
-      288,
-      309,
-      335,
-      369
+      248,
+      257,
+      285,
+      306,
+      332,
+      366
     ],
     "GATHolm": [
       195
@@ -7289,7 +7583,7 @@
       195
     ],
     "GHz": [
-      374
+      371
     ],
     "Gap30": [
       195
@@ -7310,52 +7604,52 @@
       201
     ],
     "GridburstP": [
-      363
+      360
     ],
     "GridburstSaving": [
-      363
+      360
     ],
     "GridurbanCost": [
-      378
+      375
     ],
     "GridurbanP": [
-      378
+      375
     ],
     "GridurbanWins": [
-      378
+      375
     ],
     "Gridw200P": [
-      330
+      327
     ],
     "Gridw200Penalty": [
-      330
+      327
     ],
     "Gridw25P": [
-      330
+      327
     ],
     "Gridw25Saving": [
-      330
+      327
     ],
     "GridwindP": [
-      363
+      360
     ],
     "GroundAmp": [
       62
     ],
     "Headsw200": [
-      330
+      327
     ],
     "Headsw25": [
-      330
+      327
     ],
     "Holmlocal200": [
-      305
+      302
     ],
     "Holmpointer200": [
-      305
+      302
     ],
     "Holmuav200": [
-      305
+      302
     ],
     "Hover": [
       67
@@ -7367,63 +7661,63 @@
       41
     ],
     "InsertEps": [
-      238
+      236
     ],
     "InsertaeroinitialHeads": [
-      242
+      240
     ],
     "InsertchangeP": [
-      242
+      240
     ],
     "InsertfinalDiff": [
-      242
+      240
     ],
     "InsertgridinitialHeads": [
-      242
+      240
     ],
     "InsertinitialDiff": [
-      242
+      240
     ],
     "JointEnergy": [
-      378
+      375
     ],
     "JointKMFull": [
-      378
+      375
     ],
     "JointPFull": [
-      378
+      375
     ],
     "JointWins": [
-      378
+      375
     ],
     "KMReplan": [
-      361
+      358
     ],
     "LifeEarly": [
-      260,
-      266
+      257,
+      263
     ],
     "LifeGATOriginalP": [
-      408
+      405
     ],
     "LifeGATRestrictedP": [
-      408
+      405
     ],
     "LifeLate": [
-      260,
-      266
+      257,
+      263
     ],
     "LifeLayouts": [
-      256
+      253
     ],
     "LoSA": [
-      374
+      371
     ],
     "LoSB": [
-      374
+      371
     ],
     "LoSLoss": [
-      374
+      371
     ],
     "LogReference": [
       86
@@ -7431,51 +7725,54 @@
     "MainLayouts": [
       155,
       195,
+      231,
       233,
-      235,
-      242,
-      330,
-      378
+      240,
+      327,
+      375
     ],
     "Margin": [
       115
     ],
     "MaxErrorP": [
-      299
+      296
     ],
     "MaxLegM": [
-      376
+      373
     ],
     "MaxRouteMM": [
-      376
+      373
     ],
     "MaxTiesum500": [
-      302
+      299
     ],
     "MaxTrainingN": [
       41
     ],
     "MergeCap": [
       142,
-      246
+      243
+    ],
+    "MergePairMaxP": [
+      243
     ],
     "MergeRadius": [
       129
     ],
     "MessagePairs": [
-      299
+      296
     ],
     "NLoSLoss": [
-      374
+      371
     ],
     "NoiseAbs": [
-      374
+      371
     ],
     "NormalHigh": [
-      363
+      360
     ],
     "NormalLow": [
-      363
+      360
     ],
     "PBlade": [
       67
@@ -7484,17 +7781,17 @@
       67
     ],
     "PairCount": [
-      408
+      405
     ],
     "Percentlocal200": [
-      305
+      302
     ],
     "Percentpointer200": [
       41,
-      305
+      302
     ],
     "Percentuav200": [
-      305
+      302
     ],
     "PrimaryModels": [
       151
@@ -7503,55 +7800,55 @@
       142
     ],
     "QuadDiff": [
-      299
+      296
     ],
     "QuarterLossPct": [
-      266,
-      286,
-      288,
-      408
+      263,
+      283,
+      285,
+      405
     ],
     "Radius": [
       56
     ],
     "RangeMax": [
-      330
+      327
     ],
     "RangeMin": [
-      330
+      327
     ],
     "RankChanges": [
-      408
+      405
     ],
     "Rate": [
       73
     ],
     "Ratiomean30": [
-      302
+      299
     ],
     "Ratiomean500": [
-      302
+      299
     ],
     "Ratiosum30": [
-      302
+      299
     ],
     "Ratiosum500": [
-      302
+      299
     ],
     "RawCH": [
       195
     ],
     "RawTNDDiff": [
-      286
+      283
     ],
     "RawTNDP": [
-      286
+      283
     ],
     "Resamples": [
       155
     ],
     "RestrictedFND": [
-      286
+      283
     ],
     "Rho": [
       67
@@ -7560,10 +7857,10 @@
       201
     ],
     "Rounds": [
-      256
+      253
     ],
     "Routes": [
-      376
+      373
     ],
     "SDHotspot": [
       149
@@ -7581,56 +7878,56 @@
       197
     ],
     "Shadow": [
-      374
+      371
     ],
     "SharedSeeds": [
-      408
+      405
     ],
     "ShiftPmid": [
-      361
+      358
     ],
     "Shiftmid": [
-      361
+      358
     ],
     "Side": [
       56
     ],
     "Sixteenfixedtnd25Diff": [
-      288
+      285
     ],
     "Sixteengridtnd25Abs": [
-      288
+      285
     ],
     "Sixteengridtnd25P": [
-      288
+      285
     ],
     "Size100": [
       41,
       165,
       229,
-      245,
-      251,
-      256,
-      309,
-      335,
-      343,
-      369
+      243,
+      248,
+      253,
+      306,
+      332,
+      340,
+      366
     ],
     "Size15": [
       227,
-      240
+      238
     ],
     "Size200": [
       41,
       165,
-      305,
-      343,
-      359
+      302,
+      340,
+      356
     ],
     "Size30": [
       165,
       195,
-      302
+      299
     ],
     "Size300": [
       165
@@ -7638,26 +7935,26 @@
     "Size50": [
       165,
       195,
-      299,
-      343
+      296,
+      340
     ],
     "Size500": [
       41,
       165,
       195,
-      235,
-      242,
-      299,
-      302
+      233,
+      240,
+      296,
+      299
     ],
     "SlopeP500": [
-      302
+      299
     ],
     "Slopemean500": [
-      302
+      299
     ],
     "Slopesum500": [
-      302
+      299
     ],
     "Solidity": [
       67
@@ -7666,13 +7963,31 @@
       62
     ],
     "StandoffHigh": [
-      374
+      371
     ],
     "StandoffLow": [
-      374
+      371
     ],
     "Steps": [
       149
+    ],
+    "Stop2Closure": [
+      240
+    ],
+    "Stop2Seconds": [
+      240
+    ],
+    "Stop5Closure": [
+      240
+    ],
+    "Stop5Seconds": [
+      240
+    ],
+    "Stop5interactionDiff": [
+      240
+    ],
+    "Stop5interactionP": [
+      240
     ],
     "SwapCap": [
       142
@@ -7699,37 +8014,40 @@
       231
     ],
     "Testsdisjoint": [
-      233
+      231
     ],
     "Testsexactbounds": [
       227
     ],
     "Testsextensions": [
-      240
+      238
     ],
     "Testsfactorial": [
-      305
+      302
     ],
     "Testsfleetgrid": [
-      405
+      402
     ],
     "Testsgridtransfer": [
-      330
+      327
     ],
     "Testsinsertion": [
       205
     ],
     "Testslifegrid": [
-      288
+      285
     ],
     "Testslifematched": [
-      286
+      283
     ],
     "Testsoperators": [
-      245
+      243
     ],
     "Testsscaling": [
       195
+    ],
+    "Testsstoptime": [
+      240
     ],
     "Tip": [
       67
@@ -7744,7 +8062,7 @@
       129
     ],
     "Tx": [
-      374
+      371
     ],
     "U100Delta": [
       229
@@ -7774,19 +8092,19 @@
       227
     ],
     "U500AirSaving": [
-      235
+      233
     ],
     "U500GridAtLimit": [
-      235
+      233
     ],
     "U500GridGroundGap": [
-      235
+      233
     ],
     "U500GridLargest": [
-      235
+      233
     ],
     "U500GridP": [
-      235
+      233
     ],
     "U500GridPenalty": [
       41
@@ -7795,28 +8113,25 @@
       197
     ],
     "U500Wins": [
-      235
+      233
     ],
     "UExtraTrials": [
-      246
+      243
     ],
     "UFullTrials": [
-      246
+      243
     ],
     "UMerge": [
-      245
+      243
     ],
     "UMergeMatched": [
-      246
+      243
     ],
     "UMergeMatchedP": [
-      246
-    ],
-    "UMergeP": [
-      245
+      243
     ],
     "UrbanLegs": [
-      376
+      373
     ],
     "ValPeriod": [
       149
@@ -7828,16 +8143,16 @@
       129
     ],
     "WeightMax": [
-      330
+      327
     ],
     "WeightMin": [
-      330
+      327
     ],
     "Width": [
       88
     ],
     "Wind": [
-      363
+      360
     ]
   },
   "source_sha256": {
@@ -7932,6 +8247,7 @@
     "wasa_search_control.json": "e7642350747259d7ce1ae4053ec356347c7f69adb38fd4817a4fa9c10aac7bb6",
     "wasa_shifts.json": "882e1a7a39fddbcfd44ca2c8ba5fc64f4e73f6b8e0c0d81af5362dde890e034a",
     "wasa_splits.json": "a15e11eab7f7b3420f82d61211bc7497f555bc1d798fdb853b643017f363b909",
+    "wasa_stop_time.json": "a7f6b8478fa025868310e784586bc1d781e670a3e343781ef4f8a2d14f8a4436",
     "wasa_survival_grid.json": "8c21d8c31fdf6be8283d2f2886e08a76029012e653599115d4ec69c29f005f9d",
     "wasa_uav_ablation.json": "b09d233f45a7e40a229707cbebb5c0273334f555b1058aba6d618fbf8758a970",
     "wasa_urban_geometry.json": "904a35b9c86b6b998c5b340c4ac5ed15c19c75438f0f59586e3b6af40e938df7",
@@ -7965,6 +8281,7 @@
     "scaling": "wasa_statistics.scaling.uniform + wasa_search_control.scenes + wasa_statistics.search_controls",
     "sensitivity": "wasa_shifts.summary + wasa_grid_transfer.summary",
     "split_sensitivity": "wasa_splits.cross_size + wasa_split_sensitivity.summary",
+    "stop_time": "wasa_stop_time.summary + wasa_statistics.tests.stop_time",
     "urban": "wasa_urban_validation + wasa_urban_geometry + wasa_statistics.tests.urban + wasa_grid_transfer"
   }
 }

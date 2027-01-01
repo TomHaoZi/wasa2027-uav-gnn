@@ -41,6 +41,10 @@ FAMILIES = {
         "Adding stops after refinement",
         "AeroGraph minus KM grid at 500 sensors on fresh layouts, before and after identical insertion searches. Change is the final difference minus the initial one.",
     ),
+    "stop_time": (
+        "Additional hover at every stop",
+        "On the 500-sensor insertion layouts, charge all heads the stated setup time. Starting orders are fixed. Initial and final denote AeroGraph minus KM grid before and after insertion. Change is final minus initial. Interaction subtracts the change at zero delay.",
+    ),
     "expanded": (
         "Additional restarts",
         "AeroGraph with 16 starts minus the best of five fixed-count K-means runs on each layout. Omitting one policy keeps the 80-start reference fixed.",

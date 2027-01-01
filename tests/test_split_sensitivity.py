@@ -37,6 +37,7 @@ class ExclusionTests(unittest.TestCase):
         counts = {
             "uniform100": 50,
             "uniform300": 50,
+            "insertion": 50,
             "heldout_clustered": 50,
             "heldout_uniform": 50,
             "cloud": 100,
@@ -49,6 +50,7 @@ class ExclusionTests(unittest.TestCase):
                 "urban_scene": [10, 12],
                 "mid_mask": [0],
                 "uniform300": [5, 35],
+                "insertion": [1, 49],
                 "heldout_uniform": [2],
                 "heldout_clustered": [11],
                 "cloud": [1, 2, 3, 99],
@@ -63,6 +65,8 @@ class ExclusionTests(unittest.TestCase):
             ("operators", "uniform_plus_swap", 50, [2, 10]),
             ("heldout", "interaction_grid", 50, [2, 11]),
             ("population", "corner", 50, [0, 1, 49]),
+            ("stop_time", "2s_interaction", 50, [1, 49]),
+            ("refit500", "AeroGraph_vs_grid_initial", 50, [1, 49]),
             ("concentration_disjoint", "center", 50, []),
         ):
             with self.subTest(family=name, key=key):

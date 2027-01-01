@@ -493,6 +493,7 @@ def calculate():
     from run_extensions import verify as verify_extensions
     from run_heldout import summarize as summarize_heldout
     from run_insertion import summarize as summarize_insertion
+    from run_stop_time import measure as measure_stop_time
     from run_survival_grid import summarize as summarize_survival
 
     replay, ctrl, urban = (load(x) for x in ("replication", "search_control", "urban_validation"))
@@ -534,6 +535,10 @@ def calculate():
     if observed != insertion:
         raise ValueError("insertion results differ")
     tests["insertion"] = observed["tests"]
+    stop_time = measure_stop_time(search=False)
+    if stop_time != load("stop_time"):
+        raise ValueError("stop time records differ from the simulated prefixes")
+    tests["stop_time"] = stop_time["tests"]
     survival = load("survival_grid")
     observed = summarize_survival(survival["by_seed_and_instance"])
     if observed != survival:
@@ -561,6 +566,7 @@ def calculate():
         **cohorts,
         "life_grid": survival["summary"],
         "insertion": insertion["summary"],
+        "stop_time": stop_time["summary"],
         "sensitivity_checks": sensitivity_checks(tests),
         "archived_baselines": archived,
         "urban_single": km_urban,

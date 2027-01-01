@@ -78,6 +78,7 @@ def main():
             "run_count_control",
             "run_heldout",
             "run_insertion",
+            "run_stop_time",
             "run_refits",
             "run_lifetime_control",
             "run_survival_grid",

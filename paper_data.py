@@ -757,6 +757,7 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
             add(name + str(i), stages[stage][W] / 1000)
         add(name + "Merge", (stages["plus_prune"][W] - stages["plus_merge"][W]) / 1000)
         add(name + "MergeP", tests["operators"][key + "_plus_merge"]["p_holm"], "sci")
+    add("MergePairMaxP", max(vals[k + "MergeP"]["value"] for k in ("U", "C")), "sci")
     for n, b in clusters.items():
         stat = tests["scaling"]["clustered" + n + "_km"]
         add("ClusP" + n, stat["p_holm"], "sci")
@@ -891,6 +892,19 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
             for side, value in zip(("Lower", "Upper"), entry["ci95"]):
                 add(prefix + ref + side, value / 1000)
         add(prefix + "MaxP", max(t["p_holm"] for t in tests[cohort].values()), "sci")
+    for key, row in stats["stop_time"].items():
+        if row["seconds"] == 0:
+            continue
+        prefix = "Stop" + key.replace(".", "p")
+        add(prefix + "Seconds", row["seconds"], "g")
+        if row["gap_reduction_pct"] is not None:
+            add(prefix + "Closure", row["gap_reduction_pct"])
+        for label in ("initial", "final", "change", "interaction"):
+            test = tests["stop_time"][key + "s_" + label]
+            add(prefix + label + "P", test["p_holm"], "sci")
+            add(prefix + label + "Diff", test["mean"] / 1000)
+            for side, value in zip(("Lower", "Upper"), test["ci95"], strict=True):
+                add(prefix + label + side, value / 1000)
     change = tests["insertion"]
     add("InsertClosure", 100 * (1 - change["final"]["mean"] / change["initial"]["mean"]))
     for key, item in tests["insertion"].items():
@@ -1093,6 +1107,7 @@ def input_checksums():
             "disjoint",
             "refit_training",
             "insertion",
+            "stop_time",
             "shifts",
             "lifetime_control",
             "survival_grid",
@@ -1267,6 +1282,7 @@ def refresh(write=False):
             "control": "wasa_search_control.scenes + wasa_statistics.tests.control + wasa_insertion",
             "probes": "wasa_message_probe.summary",
             "insertion": "wasa_insertion.summary + wasa_statistics.tests.insertion",
+            "stop_time": "wasa_stop_time.summary + wasa_statistics.tests.stop_time",
             "first_replication": "wasa_heldout.summary + wasa_statistics.tests.heldout",
             "independent_layouts": "wasa_disjoint.summary + wasa_statistics.tests.disjoint",
             "merge": "wasa_merge_control + wasa_statistics.tests.merge_control",

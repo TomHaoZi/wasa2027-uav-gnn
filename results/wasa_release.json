@@ -2,15 +2,15 @@
   "bibliography_entries": 22,
   "evidence": {
     "report_sha256": {
-      "docs/paired_results.md": "8c4f4cc0120c29c94003d1499426d5f6794c5b395b86f82da8c583a636fcebd0",
-      "docs/split_sensitivity.md": "a4f80d53dbcf8114dafe4f6ecc43542818ae998cf887c546fe9ae8a0f1709f4d",
-      "results/paper_metrics.json": "5986dcc59a4b0363445a41f260564b39d3eef54a0226fca343d616e747d1f8ea",
+      "docs/paired_results.md": "95264e2eec83be00e1975ffe3320b07d2e66ee474ec67cb21f393372dfcda727",
+      "docs/split_sensitivity.md": "923012402cdee46f3045a2eb787a4bae6054be3a5a86635a5d5e36429947e86a",
+      "results/paper_metrics.json": "ad28dab125505c89158cef02c762bc18d8865829af849c5362fcd20ee2ae2e95",
       "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
       "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
-      "results/wasa_split_sensitivity.json": "daca0321a053ea2a9db0644cd4c7881fc3230a9c13607a2adf79cbd97ad150b0",
-      "results/wasa_statistics.json": "21694eb85769ae1a3a6371f92521720d2114d9859ff4789c8586a578bb37cd83"
+      "results/wasa_split_sensitivity.json": "8edce90258afd004dd25622f93b269f88a2da998c6c6f2245b82d08a930be4c7",
+      "results/wasa_statistics.json": "c523aa49b5eac45ab39b258d397aaa4b43f9ba9a16dee8edfd559097070b70ca"
     },
-    "source_files": 102
+    "source_files": 103
   },
   "figures": 5,
   "final_diagnostics": {
@@ -29,7 +29,7 @@
     "Keywords": "UAV routing, Sensor networks, Graph neural networks",
     "Title": "AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks"
   },
-  "numeric_tags": 329,
+  "numeric_tags": 336,
   "pages": 12,
   "passes": [
     "pdflatex",
@@ -54,7 +54,7 @@
     "https://doi.org/10.52202/068431-0637",
     "https://github.com/TomHaoZi/wasa2027-uav-gnn"
   ],
-  "pdf_sha256": "88dd6db9cfdb6813b876b864a99a7a0d60618c49d59bedd57779b374e3e639a9",
+  "pdf_sha256": "2f95bc3450bfab3eb9e6837d57f0c6c3971173ca7a6ce26376ea72758c22ae67",
   "tables": 6,
   "toolchain": {
     "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
@@ -67,9 +67,9 @@
     "figures/fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
     "figures/fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3",
     "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
-    "main.tex": "6a3ded22a14f918f22cdf6726891d75a6803893af05d1c56f82d48640f4c9f33",
+    "main.tex": "c0bd2fd95559e6dd92d4a61ff8efb7875c6188440adee53022d9fad55779b43e",
     "references.bib": "0896c50aa96ab0c78114c5a2f6b8166470ed2e0d9e18332efa352cdea344e31f",
     "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
   },
-  "zip_sha256": "5a47bd3d18976398212ec130533745fa67c12c6183ddf84e55c9c4c29ba6ed11"
+  "zip_sha256": "749bf1cc7b5c1441ea6dfa980a7c2a1c0487a3feb6b05a6befaec2165599ae28"
 }
