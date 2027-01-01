@@ -29,7 +29,8 @@
     "train_utils.py": "0279e7f6f3b6486db165a05612fa083a89188f5833bfe1e548231aa45475ac83"
   },
   "verified_stages": [
-    "mean"
+    "mean",
+    "sum"
   ],
   "matches": {
     "mean": {
@@ -46,6 +47,24 @@
         "g2g_sum/2": "a5db15b41c67644cf7debc9dda0bee706de9a4c43d77e2bac763be50a6a457e8",
         "g2g_sum/3": "f0ec075d12abdb3ad6b0361b1d2abc48d890d0c1d7fdad237eb6a2f85209b221",
         "g2g_sum/4": "112ef08e32ce8095b67e37c6b85194a0f594d72bf20432aec13afd2a489f4735"
+      },
+      "fits": 10,
+      "greedy_tours": 2000
+    },
+    "sum": {
+      "file": "wasa_context_ablation.json",
+      "json_content_sha256": "34ad7f8a98fd2905a85b1e2d3aefdc12e493bdf94f137b416a5780bc3c50f0be",
+      "named_parameter_sha256": {
+        "context_sum/0": "bb8baed825297ee23070a95e7f50bd3c17e4eb83be9bbeebacdaeea165f9ff74",
+        "context_sum/1": "4d31f359cd1cf30ba4a7eab795d06911ea74bb6f594b9b8a0dd2e3004916f0c6",
+        "context_sum/2": "967b6c93ad1e57917513f79550aac2000992bcc9abb160834734a76396996814",
+        "context_sum/3": "8442bdef2d11f1a111e5bedd333824177309aa5f84daec2847fa748a2312df17",
+        "context_sum/4": "0e1678f1af63dd5da4219e0a599150b0d606aadf397acbb8e8e03128a0d563d2",
+        "sum/0": "f85f90209f668a1c550088c567732f87444e464b21cdf91f43f490f552b6da02",
+        "sum/1": "e706a497ae8606c14064607a354cee63f5da5da9e5d328f3edb9614cbdf44452",
+        "sum/2": "a9e1c4bb5a2dfe54d8518c788924e845ddff21b96653e30e9261c8948639fbad",
+        "sum/3": "f455ecc8d5cedcf61e2fe0c985c214cfd3cd4397c992644be94261443d6082e0",
+        "sum/4": "98f499c885640614c5e78ad0785e0aa8ac7fce90ad24410686dc2d17cee87145"
       },
       "fits": 10,
       "greedy_tours": 2000
