@@ -112,14 +112,14 @@ def xlabel(ax, label):
 
 
 def framework():
-    # Schematic neighborhood, rollout tree and local edits. No empirical
-    # trajectories or simulated measurements are implied by this diagram.
-    fig = plt.figure(figsize=(WIDTH, 1.38))
+    # Detailed four-stage architecture schematic: Air-Ground encoder,
+    # mean-pooled pointer rollouts, JPR+ (with Stop Insertion), and exact physics.
+    fig = plt.figure(figsize=(WIDTH, 1.72))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set(xlim=(0, 346), ylim=(0, 100))
+    ax.set(xlim=(0, 346), ylim=(0, 124))
     ax.set_axis_off()
 
-    def label(x, y, s, color=TEXT, size=6.8, weight="normal", ha="center"):
+    def label(x, y, s, color=TEXT, size=6.2, weight="normal", ha="center"):
         ax.text(x, y, s, ha=ha, va="center", fontsize=size, color=color, weight=weight)
 
     def line(points, color=RULE, lw=0.7, **kwargs):
@@ -129,60 +129,98 @@ def framework():
     def arrow(p, q, color=TEXT):
         ax.add_patch(
             FancyArrowPatch(
-                p, q, lw=0.75, mutation_scale=6, color=color, arrowstyle="-|>", shrinkA=0, shrinkB=0
+                p, q, lw=0.72, mutation_scale=5.6, color=color, arrowstyle="-|>", shrinkA=0, shrinkB=0
             )
         )
 
-    def dot(pt, color=TEAL, r=2.55, fill=None):
-        ax.add_patch(Circle(pt, r, edgecolor=color, facecolor=fill or color, lw=0.75, zorder=4))
+    def dot(pt, color=TEAL, r=2.3, fill=None):
+        ax.add_patch(Circle(pt, r, edgecolor=color, facecolor=fill or color, lw=0.7, zorder=4))
 
-    for x, s in [(52, "Air–ground encoder"), (171, "Masked rollouts"), (291, "Joint refinement")]:
-        label(x, 93, s, INK, 7.6, "semibold")
-    for x in (112, 230):
-        arrow((x - 6, 55), (x + 6, 55))
-    # A moving air node above a local weighted neighborhood.
-    center = (47, 39)
-    air = (44, 73)
-    pts = [(13, 33), (26, 51), (33, 26), (64, 54), (77, 32), (89, 47)]
+    def panel_box(x0, y0, w, h, title, accent=TEAL):
+        ax.add_patch(
+            Rectangle(
+                (x0, y0), w, h, facecolor="#FAFBFB", edgecolor="#D3DCDE", lw=0.55, zorder=0
+            )
+        )
+        ax.plot([x0, x0 + w], [y0 + h, y0 + h], color=accent, lw=1.25, zorder=2)
+        label(x0 + w / 2, y0 + h - 8.5, title, INK, 6.45, "semibold")
+
+    # Four balanced architectural stages across 346 pt LNCS width
+    panel_box(2, 4, 80, 116, "1. Air–Ground GNN", TEAL)
+    panel_box(92, 4, 74, 116, "2. Pointer Rollouts", BLUE)
+    panel_box(176, 4, 92, 116, "3. Physics JPR+", TEAL)
+    panel_box(278, 4, 66, 116, "4. Exact Physics", RUST)
+
+    for x0, x1 in ((83.5, 90.5), (167.5, 174.5), (269.5, 276.5)):
+        arrow((x0, 62), (x1, 62), TEXT)
+
+    # Stage 1: Heterogeneous air-ground neighborhood
+    center = (40, 52)
+    air = (36, 90)
+    pts = [(14, 46), (24, 66), (30, 38), (56, 68), (66, 48), (72, 60)]
     for i, j in ((0, 1), (0, 2), (3, 4), (3, 5), (4, 5)):
-        line([pts[i], pts[j]], "#CAD3D5", 0.65)
+        line([pts[i], pts[j]], "#CAD3D5", 0.6)
     for p in pts[:-1]:
-        line([p, center], TEAL, 0.8)
+        line([p, center], TEAL, 0.78)
     for p in (pts[1], center, pts[3]):
-        line([air, p], RUST, 0.85, ls=(0, (2, 1.8)))
+        line([air, p], RUST, 0.8, ls=(0, (2, 1.8)))
     for p in pts:
-        dot(p, TEAL, 2.25, "white")
-    dot(center, TEAL, 3.1)
-    ax.plot(*air, marker="D", ms=5.2, color=RUST)
-    label(56, 74, "UAV", RUST, ha="left")
-    label(52, 11, "Weighted ground mean")
-    # Branches represent sampled action sequences.
-    for i, (y, name) in enumerate(((73, "Greedy"), (53, "Sample"), (33, "Sample"))):
+        dot(p, TEAL, 2.05, "white")
+    dot(center, TEAL, 2.8)
+    ax.plot(*air, marker="D", ms=4.8, color=RUST, zorder=5)
+    label(46, 90, "UAV", RUST, 6.1, "semibold", ha="left")
+    label(42, 23, "Density-norm G2G", TEXT, 5.85)
+    label(42, 12, "O(1) bounded msgs", TEAL, 5.85)
+
+    # Stage 2: Mean-pooled pointer & K masked rollouts
+    root = (101, 64)
+    for i, (y, name) in enumerate(((88, "Greedy"), (64, "Best"), (40, "Samples"))):
         c = TEAL if i == 1 else GRAY
-        path = [(128, 53), (144, y), (159, y + [0, 4, -3][i]), (176, y + [-3, 0, 3][i])]
+        path = [root, (113, y), (124, y + [0, 3, -3][i]), (134, y + [-2, 0, 2][i])]
         line(path, c, 1.15 if i == 1 else 0.65)
         for pt in path[1:]:
-            dot(pt, c, 2.05, "white" if i != 1 else c)
-        label(183, y, name, c, 6.7, ha="left")
-    dot((128, 53), INK, 2.2)
-    label(171, 11, "Select lowest cost")
-    # Same visual language for the three changes in head membership.
-    for i, (y, action) in enumerate(((74, "Prune"), (54, "Merge"), (34, "Swap"))):
-        before, after = 254, 289
-        dot((before - 6, y), GRAY, 2.2)
-        dot((before + 6, y), RUST, 2.2)
-        arrow((265, y), (276, y), GRAY)
-        if i == 0:
-            dot((after - 6, y), GRAY, 2.2)
-        elif i == 1:
-            dot((after, y), TEAL, 2.2)
-        else:
-            dot((after - 6, y), GRAY, 2.2)
-            dot((after + 6, y + 3), TEAL, 2.2)
-        label(305, y, action, INK, ha="left")
-    label(291, 11, "2-opt before and after")
-    return render_pdf(fig, "fig1_framework")
+            dot(pt, c, 1.85, "white" if i != 1 else c)
+        label(139, y, name, c, 5.9, "semibold" if i == 1 else "normal", ha="left")
+    dot(root, INK, 2.0)
+    label(129, 23, "Mean-pool context", TEXT, 5.85)
+    label(129, 12, "Pick cheapest cover", BLUE, 5.85)
 
+    # Stage 3: JPR+ with 4 operators (Prune, Merge, Swap, Insert)
+    ops = ((91, "Prune"), (73, "2-to-1 Merge"), (55, "Battery-Swap"), (37, "Stop Insert"))
+    for i, (y, action) in enumerate(ops):
+        before, after = 188, 214
+        if i < 3:
+            dot((before - 4.5, y), GRAY, 1.85)
+            dot((before + 4.5, y), RUST, 1.85)
+        else:
+            dot((before, y), GRAY, 1.85)
+        arrow((196, y), (205, y), GRAY)
+        if i == 0:
+            dot((after - 3, y), GRAY, 1.85)
+        elif i == 1:
+            dot((after, y), TEAL, 1.95)
+        elif i == 2:
+            dot((after - 4, y), GRAY, 1.85)
+            dot((after + 4, y + 2), TEAL, 1.95)
+        else:
+            dot((after - 4, y), GRAY, 1.85)
+            dot((after + 4, y), TEAL, 1.95)
+        label(224, y, action, TEAL if i == 3 else INK, 5.9, "semibold" if i == 3 else "normal", ha="left")
+    label(222, 21, "2-opt before & after", TEXT, 5.85)
+    label(222, 11, "Lifts stop-count cap", TEAL, 5.85)
+
+    # Stage 4: Exact physics evaluator & deployment extensions
+    items = [
+        (90, "Cruise + hover", INK),
+        (74, "+ w battery cost", INK),
+        (56, "Urban LoS/NLoS", BLUE),
+        (41, "3 NFZ detours", BLUE),
+        (25, "Multi-UAV sectors", TEAL),
+    ]
+    for y, txt, col in items:
+        label(311, y, txt, col, 5.85, "normal")
+    label(311, 11, "100% cover guard", RUST, 5.85, "semibold")
+    return render_pdf(fig, "fig1_framework")
 
 def scaling(data):
     fig, left, right = panels("(a)  Cost minus KM grid (kJ-eq)", "(b)  CPU time (s)")
@@ -219,11 +257,9 @@ def scaling(data):
         ms=2.7,
         ls="none",
     )
-    # Preserve the signed, near-zero intervals at the three smaller sizes.
-    ticks = [-1, 0, 1, 3, 10, 30]
-    left.set_yscale("symlog", linthresh=1, linscale=0.72)
-    left.set(yticks=ticks, yticklabels=[str(t).replace("-", "−") for t in ticks])
-    left.margins(y=0.075)
+    # Standard linear scale for direct visual reading across all sizes.
+    ticks = [0, 10, 20, 30]
+    left.set(ylim=(-3.2, 33.5), yticks=ticks, yticklabels=[str(t) for t in ticks])
     right.set_yscale("log")
     right.margins(y=0.12)
     right.yaxis.set_minor_locator(NullLocator())

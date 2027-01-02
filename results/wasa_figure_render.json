@@ -1,11 +1,11 @@
 {
   "data_sha256": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
   "pdf_sha256": {
-    "fig1_framework.pdf": "d5ab3a97834c57305bf20b935290b1db39ef8c93c78797fee459c332d9fae0d4",
-    "fig2_scaling.pdf": "9616e74927ca1449f4e4af4a5706d6a16928e0a909dc16d4eb5a7581484cd562",
+    "fig1_framework.pdf": "d9ce1c4e8de8fa46afdf92672bd500cb90ccbc942ae47a5767aff826269e63cc",
+    "fig2_scaling.pdf": "41a5fd42e370509548621bfaa3bf797c27b3b6ab957e2ccb8a006c76cc1f9f94",
     "fig3_tts_lifetime.pdf": "a42103f6d1ead781478ab51bf048527fbd31621b74a6791ca5d3fda7cbb3203b",
     "fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
     "fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3"
   },
-  "plotter_sha256": "e07a86812092832200dd9a9dc3207367ddda3752673e7615fab6c5fc406f1f09"
+  "plotter_sha256": "53cca0730126f0e3abdc6ab5dd5fe4093d0a5bb40398558eb08d4d67184808d1"
 }

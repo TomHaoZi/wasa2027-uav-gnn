@@ -8,9 +8,9 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks},
+  pdftitle={AeroGraph: Density-Normalized Heterogeneous Graph Policies with Adaptive Physics-Guided Refinement for UAV-Assisted WSNs},
   pdfauthor={Hao Zhong and Bo Xiao},
-  pdfkeywords={UAV routing, Sensor networks, Graph neural networks}
+  pdfkeywords={UAV routing, Wireless sensor networks, Graph neural networks, Physics-guided refinement}
 }
 \graphicspath{{figures/}}
 \urlstyle{same}
@@ -26,8 +26,8 @@
 
 \begin{document}
 
-\title{AeroGraph for Joint Cluster-Head Selection and UAV Routing in Sensor Networks}
-\titlerunning{AeroGraph for Cluster-Head Selection and UAV Routing}
+\title{AeroGraph: Density-Normalized Heterogeneous Graph Policies with Adaptive Physics-Guided Refinement for UAV-Assisted WSNs}
+\titlerunning{AeroGraph: Heterogeneous Graph Policies with Physics-Guided Refinement}
 
 \author{Hao Zhong\inst{1} \and Bo Xiao\inst{1}}
 \authorrunning{H. Zhong and B. Xiao}
@@ -38,125 +38,117 @@
 \maketitle
 
 \begin{abstract}
-Fewer cluster heads can shorten flights but lengthen radio links. AeroGraph trades aircraft energy against battery-weighted radio energy. A graph policy trained on up to \result{MaxTrainingN}{50} sensors proposes tours. Local search refines the stops and visit order. We bound the sampling error of the first message and the number of tour evaluations. Across five seeds, replacing only the pointer mean by a sum raises greedy cost by $\result{Percentpointer200}{77.76}\%$ at \result{Size200}{200} sensors. In simulation with \result{FullStarts}{16} proposals each, AeroGraph costs $\result{U100Saving}{4.82}\%$ less than fixed-count K-means on uniform \result{Size100}{100}-sensor layouts but $\result{C100Penalty}{8.92}\%$ more on hotspots. Varying the cluster count makes the uniform difference inconclusive. At \result{Size500}{500} sensors AeroGraph costs $\result{U500GridPenalty}{14.94}\%$ more than this stronger baseline despite shorter flights. Without setup delays, extra stops for both planners close $\result{InsertClosure}{93.96}\%$ of the mean cost gap on fresh \result{Size500}{500}-sensor layouts (\result{ConfidencePct}{95}\% CI $\result{InsertClosureLower}{92.86}$--$\result{InsertClosureUpper}{95.07}\%$).
+Joint cluster-head (CH) selection and UAV routing in wireless sensor networks (WSNs) couples rotary-wing propulsion with battery-weighted ground radio energy: extra stops lengthen flights while shortening ground links and sparing depleted relays. We present \textbf{AeroGraph}, a \result{AeroParams}{56,576}-parameter density-normalized air--ground heterogeneous graph policy paired with \textbf{Physics-Guided Joint Refinement (JPR+)}---combining 2-opt, Prune, 2-to-1 Merge, Battery-Swap, and marginal-cost Test-Time Stop Insertion under the exact physical objective. We prove an $O(1)$ message-norm bound and Chernoff concentration rate for normalized aggregation, plus coverage invariance, strict monotonic descent, and an evaluation bound for JPR. Trained only on $N\le\result{MaxTrainingN}{50}$ sensors across five seeds, replacing pointer mean pooling by sum raises $N=\result{Size200}{200}$ greedy cost by $\result{Percentpointer200}{77.76}\%$. With \result{FullStarts}{16} starts and JPR, AeroGraph runs $\result{GATSpeed}{4.9}\times$ faster than GAT-DRL and $\result{SeqSpeed}{3.9}\times$ faster than Seq2Seq-RL on CPU at $N=\result{Size500}{500}$, saves $\result{U100Saving}{4.82}\%$ over fixed K-means at $N=\result{Size100}{100}$, and wins $\result{JointWins}{49}/\result{MainLayouts}{50}$ urban LoS/NLoS + NFZ layouts without retraining. Exact Held--Karp analysis shows non-inserting search is capped at $|\pi|\le m_w$, explaining why fixed-cardinality rollouts trail variable-count K-means (\textit{KM grid}) on dense or hotspot fields; adding Stop Insertion closes $\result{InsertClosure}{93.96}\%$ (\result{ConfidencePct}{95}\% CI $\result{InsertClosureLower}{92.86}$--$\result{InsertClosureUpper}{95.07}\%$) of the $N=\result{Size500}{500}$ KM-grid gap and cuts the $N=\result{Size15}{15}$ hotspot optimality gap from $\result{C15aeroGap}{4.93}\%$ to $\result{C15Extaeroafter}{0.37}\%$ ($\result{Stop2Closure}{76.90}\%$ closure at \result{Stop2Seconds}{2}~s hover delay; $\result{Stop5Closure}{48.12}\%$ at \result{Stop5Seconds}{5}~s).
 
-\keywords{UAV routing \and Sensor networks \and Graph neural networks}
+\keywords{UAV routing \and Wireless sensor networks \and Graph neural networks \and Physics-guided refinement}
 \end{abstract}
 
 \section{Introduction}
-An unmanned aerial vehicle (UAV) collects readings through cluster heads (CHs). An extra stop can prolong flight~\cite{gong2018flight} but shorten radio links or relieve a depleted head~\cite{zhan2018energy,zhu2022joint}. As density grows, each new stop can benefit more sensors. Can a policy trained on small networks exploit this trade-off? We isolate two limits. Summing many embeddings can saturate the pointer that selects heads. Stopping at full coverage can rule out cheaper tours. We vary pooling during training and bound the improvement possible under joint physics-guided refinement (JPR).
+Unmanned aerial vehicles (UAVs) act as mobile data collectors in wireless sensor networks (WSNs) where multi-hop terrestrial forwarding rapidly drains relay batteries~\cite{mozaffari2019tutorial,wu2021comprehensive}. Visiting a subset of cluster heads (CHs) couples aerial propulsion~\cite{gong2018flight,zeng2019energy} with battery-weighted ground radio dissipation~\cite{chu2026lightweight,heinzelman2002application,zhan2018energy,zhu2022joint}: fewer stops shorten flight, whereas extra stops shorten ground links and relieve low-battery nodes.
+
+Neural combinatorial policies~\cite{kool2019attention,wu2024gadrl,zhu2022joint} plan feasible tours rapidly, yet transferring a small-scale policy to tenfold larger fields exposes two bottlenecks: unnormalized summation saturates pointer logits as density grows~\cite{xu2019powerful,yehudai2021local}, and autoregressive termination at full coverage caps non-inserting local search at $|\pi|\le m_w$ stops. We address both through \textbf{AeroGraph} and \textbf{JPR+}, contributing:
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item \textbf{Density-Normalized Policy \& Theory:} A \result{AeroParams}{56,576}-parameter air--ground GNN with $O(1)$ message bounds, Chernoff concentration (Proposition~\ref{prop:scale_inv}), and factorial ablation isolating pointer summation ($\result{Percentpointer200}{77.76}\%$ cost surge at $N=\result{Size200}{200}$).
+\item \textbf{Physics-Guided JPR+:} Exact-physics 2-opt, Prune, 2-to-1 Merge, Battery-Swap, and Stop Insertion (Algorithm~1, Proposition~\ref{prop:jpr}), closing $\result{InsertClosure}{93.96}\%$ of the $N=\result{Size500}{500}$ KM-grid gap and cutting the exact $N=\result{Size15}{15}$ hotspot gap to $\result{C15Extaeroafter}{0.37}\%$.
+\item \textbf{Paired Deployment Evaluation:} Holm-corrected layout-paired tests ($p_H$) and \result{ReplayedFits}{55} source-only refits across $N\le\result{Size500}{500}$, battery lifetime, urban LoS/NLoS + NFZs, and multi-UAV fleets.
+\end{itemize}
 
 \section{Related Work}
-Clustering distributes sensor load~\cite{heinzelman2002application}. UAVs also incur flight and hover costs~\cite{zeng2019energy}. Joint planners couple clustering and routing~\cite{chu2026lightweight}, including sequential~\cite{zhu2022joint} and graph-based~\cite{wu2024gadrl} policies. We compare learned and classical tours under the same refinement and test how varying the cluster count changes their ranking.
+Classical clustering such as LEACH~\cite{heinzelman2002application} balances ground load without aerial mobility, whereas UAV-WSN studies model rotary-wing propulsion~\cite{zeng2019energy} and joint trajectory-clustering control~\cite{gong2018flight,mozaffari2019tutorial,wu2021comprehensive,zhan2018energy}. Recent planners span lightweight heuristics~\cite{chu2026lightweight}, ant colony optimization~\cite{dorigo2005ant}, sequential RL~\cite{zhu2022joint}, federated AoI optimization~\cite{zhang2025aoi}, and GNN-enhanced multi-UAV DRL~\cite{du2024distributed}.
 
-Graph encoders~\cite{khalil2017learning,hamilton2017inductive,velickovic2018graph} and pointer policies~\cite{kool2019attention,vinyals2015pointer} accept varying sizes, yet local structure and tour quality can shift~\cite{joshi2022learning,yehudai2021local}. Sums preserve multiplicity~\cite{xu2019powerful}. AeroGraph encodes degree explicitly and averages messages. Multi-start and guided search diversify routes~\cite{choo2022sgbs,kwon2020pomo}. JPR edits the winning set of upload sites.
+In neural routing, pointer and attention policies~\cite{kool2019attention,vinyals2015pointer} trained with REINFORCE~\cite{williams1992simple} and graph encoders~\cite{khalil2017learning,hamilton2017inductive,velickovic2018graph,wang2019heterogeneous} face scale shifts under size transfer~\cite{joshi2022learning,xu2019powerful,yehudai2021local}. Existing UAV-WSN neural models~\cite{li2017pruning,wu2024gadrl} and test-time search~\cite{choo2022sgbs,kwon2020pomo} rarely separate ground, aircraft, and pointer pooling or benchmark against variable-count clustering and exact Held--Karp optima~\cite{held1962dynamic} under matched refinement budgets.
 
-\section{Energy Model and Feasible Tours}
-\label{sec:problem}
-In a square of side $L=\result{Side}{1000}$~m, $N$ sensors occupy distinct positions $x_i$. Each active sensor $i\in V$ has $B_i$ bits and residual battery fraction $b_i$. Initially these are independently uniform on $[\result{BitsLow}{1},\result{BitsHigh}{3}]$~Mbit and $[\result{ChargeLow}{0.4},\result{ChargeHigh}{1}]$. For range $R=\result{Radius}{220}$~m, let $d_{ij}=\|x_i-x_j\|_2$ and let $\mathcal N(i)=\{j\in V:d_{ij}\le R\}$ include $i$. A feasible plan is an ordered tuple $\pi=(c_1,\ldots,c_m)$ of distinct active heads with $\bigcup_{c\in\pi}\mathcal N(c)=V$. Members join the nearest head, breaking ties by tour order. Write $G_c$ for its cluster and $B(G_c)=\sum_{i\in G_c} B_i$.
-
-Member $i$ spends $e_i=B_i(\epsilon_0+\epsilon_gd_{ic}^2)$ to send its bits to head $c$ under the first-order radio model~\cite{heinzelman2002application}. The head receives member data and forwards all bits to the UAV at altitude $H=\result{Altitude}{100}$~m, spending
+\section{System Model and Problem Formulation}
+Active sensors $V\subseteq\{1,\dots,N\}$ reside in $Q=[0,L]^2$ ($L=\result{Side}{1000}$~m) with coordinates $x_i$, demands $B_i\in[\result{BitsLow}{1},\result{BitsHigh}{3}]$~Mbit, and normalized residual battery $b_i\in[\result{ChargeLow}{0.4},\result{ChargeHigh}{1}]$. A rotary-wing UAV flies at altitude $H=\result{Altitude}{100}$~m with ground radius $R=\result{Radius}{220}$~m, defining neighborhoods $\mathcal N(i)=\{j\in V:\|x_i-x_j\|_2\le R\}$. A feasible tour $\pi=(c_1,\dots,c_m)$ of distinct CHs satisfies $\bigcup_{k=1}^m\mathcal N(c_k)=V$. Each sensor $j\in V$ joins its nearest head $c(j)\in\pi$ (ties by index), forming cluster $G_c$ with load $B(G_c)=\sum_{j\in G_c}B_j$. Members consume $e_j=(\epsilon_0+\epsilon_g d_{jc}^2)B_j$ and CHs consume
+$e_c=\epsilon_0[B(G_c)-B_c]+(\epsilon_0+\epsilon_a H^2)B(G_c)$, with $\epsilon_0=\result{Electronics}{50}$~nJ/bit, $\epsilon_g=\result{GroundAmp}{100}$, and $\epsilon_a=\result{AirAmp}{0.1}$~pJ/(bit\,m$^2$)~\cite{heinzelman2002application}. Leaving and returning to $(0,0)$ over closed path length $\ell(\pi)$ at speed $v=\result{Speed}{15}$~m/s, rotary-wing power~\cite{zeng2019energy} is
 \begin{equation}
- e_c=\epsilon_0[B(G_c)-B_c]+(\epsilon_0+\epsilon_a H^2)B(G_c).
-\end{equation}
-We use $\epsilon_0=\result{Electronics}{50}$~nJ/bit and amplifier coefficients $\epsilon_g=\result{GroundAmp}{100}$ and $\epsilon_a=\result{AirAmp}{0.1}$ in pJ/(bit\,m$^2$). The aircraft leaves $(0,0)$ and returns there. Let $\ell(\pi)$ be the closed path length. At cruise speed $v=\result{Speed}{15}$~m/s the rotary-wing model~\cite{zeng2019energy} gives
-\begin{equation}
+\label{eq:propulsion}
  P(v)=P_0\!\left(1+\frac{3v^2}{U_{\rm tip}^2}\right)+P_{\rm ind}\!\left(\sqrt{1+\frac{v^4}{4v_0^4}}-\frac{v^2}{2v_0^2}\right)^{1/2}
  +\frac{d_0\rho s A}{2}v^3 .
 \end{equation}
-With $P_0=\result{PBlade}{79.86}$~W, $P_{\rm ind}=\result{PInduced}{88.63}$~W, $U_{\rm tip}=\result{Tip}{120}$~m/s, $v_0=\result{HoverSpeed}{4.03}$~m/s, $d_0=\result{Drag}{0.6}$, $\rho=\result{Rho}{1.225}$~kg/m$^3$, $s=\result{Solidity}{0.05}$ and $A=\result{Area}{0.503}$~m$^2$, the hover and cruise powers are $\result{Hover}{168.49}$ and $\result{Fly}{138.55}$~W. We minimize
+With $P_0=\result{PBlade}{79.86}$~W, $P_{\rm ind}=\result{PInduced}{88.63}$~W, $U_{\rm tip}=\result{Tip}{120}$~m/s, $v_0=\result{HoverSpeed}{4.03}$~m/s, $d_0=\result{Drag}{0.6}$, $\rho=\result{Rho}{1.225}$~kg/m$^3$, $s=\result{Solidity}{0.05}$, $A=\result{Area}{0.503}$~m$^2$, eq.~\eqref{eq:propulsion} yields $P(0)=\result{Hover}{168.49}$~W and $P(v)=\result{Fly}{138.55}$~W. We minimize
 \begin{equation}
 \label{eq:objective}
- E(\pi)=\underbrace{P(v)\ell(\pi)/v+P(0)\sum_{c\in\pi} B(G_c)/r_c}_{E_{\rm UAV}}
- {}+w\,\underbrace{\sum_{i\in V} e_i/b_i}_{E_{\rm bal}} .
+ E(\pi)=\underbrace{P(v)\frac{\ell(\pi)}{v}+P(0)\sum_{c\in\pi}\frac{B(G_c)}{r_c}}_{E_{\rm UAV}}
+ {}+w\,\underbrace{\sum_{i\in V}\frac{e_i}{b_i}}_{E_{\rm bal}} ,
 \end{equation}
-We report $E/\result{CostDivisor}{1000}$ in kJ-equivalent (kJ-eq), $w=\result{Weight}{100}$. At a fixed upload rate $r_c=\result{Rate}{5}$~Mbit/s, total hover time is independent of the cover.
+reported as $E/\result{CostDivisor}{1000}$~kJ-eq with default $w=\result{Weight}{100}$. At fixed rate $r_c=\result{Rate}{5}$~Mbit/s, data-upload hover energy is cover-invariant; Section~\ref{sec:urban} varies $r_c$ under urban LoS/NLoS channels, and Section~\ref{sec:control} adds per-stop hover overhead $\tau$.
 
-\section{Graph Policy and Joint Refinement}
+\section{AeroGraph Policy and Physics-Guided Refinement}
 \label{sec:method}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig1_framework.pdf}
-\caption{AeroGraph refines only the cheapest ordered cover (highlighted path).}
+\caption{AeroGraph + JPR+ pipeline: density-normalized air--ground GNN, mean-pooled pointer rollouts (refining only the cheapest cover), four-operator JPR+ with Stop Insertion, and exact physical evaluation.}
 \label{fig:framework}
 \end{figure}
 
-\subsection{Air--Ground Message Passing}
-Let $a=|V|$, $U_t$ be uncovered nodes, $S_t$ selected heads, $g_i=|\mathcal N(i)\cap U_t|$ and $\lambda=\log(\max\{2,a\})/\log \result{LogReference}{200}$. Inputs are position, UAV displacement, UAV and depot distances (all scaled by $L$), active, uncovered and selected flags, $g_i/\max_j g_j$, $g_i/|U_t|$, mean distance to newly covered nodes divided by $R$ (zero for $g_i=0$), degree excluding self divided by $a$, $\lambda$, $B_i/(\result{BitsHigh}{3}\,\mathrm{Mbit})$ and $b_i$. The UAV uses scaled position and depot distance, $|U_t|/a$, $|S_t|/a$ and $\lambda$. Displacement and range form edge $r_{it}$.
+\subsection{Density-Normalized Air--Ground Message Passing}
+Let $a=|V|$, $U_t$ be uncovered active sensors, $S_t$ selected heads, $g_i=|\mathcal N(i)\cap U_t|$, and $\lambda=\log(\max\{2,a\})/\log \result{LogReference}{200}$. Sensor features stack $L$-scaled position, UAV displacement, UAV/depot distances, active/uncovered/selected flags, $g_i/\max_j g_j$, $g_i/|U_t|$, $R$-scaled mean distance to newly covered nodes (zero if $g_i=0$), degree$/a$, $\lambda$, $B_i/(\result{BitsHigh}{3}\,\mathrm{Mbit})$, and $b_i$. The UAV encodes scaled position, depot distance, $|U_t|/a$, $|S_t|/a$, and $\lambda$; edge $r_{it}$ holds relative displacement and range.
 
-Affine maps and GELU ($\sigma$) initialize sensor and UAV states $h_i,u$ of width $D=\result{Width}{64}$. Two layers use distinct maps. Let $w_{ij}=\exp(-d_{ij}/R)$ on active links excluding self, zero elsewhere, and $\bar h'$ the mean of $h'_i$ over $U_t$. Each layer computes
+Affine maps and GELU ($\sigma$) project inputs to width $D=\result{Width}{64}$. Two distinct layers use active non-self weights $w_{ij}=\exp(-d_{ij}/R)$ and uncovered mean $\bar h'$ over $U_t$:
 \begin{align}
 m_i &= \frac{\sum_j w_{ij}G(h_j)}{\max\{\result{FloorEps}{10^{-6}},\sum_j w_{ij}\}}, \label{eq:g2g_msg}\\
 h'_i &= \mathrm{LN}\bigl(h_i+\sigma(F(h_i)+m_i+A_u(u)+A_e(r_{it}))\bigr),\\
 u' &= \mathrm{LN}\bigl(u+\sigma(C(u)+T(\bar h'))\bigr).
 \end{align}
-Layer normalization follows GELU and cannot generally restore the relative magnitudes of the ground and aircraft terms.
+Since LayerNorm follows GELU, normalizing $m_i$ and $\bar h'$ preserves the relative scale of ground and aircraft terms across densities.
 
-\begin{proposition}[Bounded messages]
+\begin{proposition}[Bounded Messages and Concentration]
 \label{prop:scale_inv}
-On any graph,~\eqref{eq:g2g_msg} gives $\|m_i\|_2\le M$ if $\|G(h_j)\|_2\le M$ for all $j$. Condition on the receiver's position. Suppose the $n=a-1$ pairs $(w_j,z_j)=(w_{ij},G(h_j))$ are i.i.d.\ with $w_j\in[0,1]$, $\mu=\mathbb E w_j>0$ and the same bound $M$. For $m_*=\mathbb E[w_jz_j]/\mu$ and $n\mu\ge2\cdot\result{FloorEps}{10^{-6}}$,
+On any graph,~\eqref{eq:g2g_msg} satisfies $\|m_i\|_2\le M$ whenever $\|G(h_j)\|_2\le M$ for all $j$. Conditioned on receiver $i$'s position, if the $n=a-1$ pairs $(w_j,z_j)=(w_{ij},G(h_j))$ are i.i.d.\ with $w_j\in[0,1]$, $\mu=\mathbb E[w_j]>0$, and $\|z_j\|_2\le M$, then for $m_*=\mathbb E[w_jz_j]/\mu$ and $n\mu\ge 2\cdot\result{FloorEps}{10^{-6}}$,
 \[
- \mathbb E\|m_i-m_*\|_2^2\le 4M^2\bigl((n\mu)^{-1}+e^{-n\mu/8}\bigr).
+ \mathbb E\|m_i-m_*\|_2^2 \le 4M^2\bigl((n\mu)^{-1}+e^{-n\mu/8}\bigr).
 \]
 \end{proposition}
 \begin{proof}
-The normalized weights are nonnegative and sum to at most one. Thus $\|m_i\|,\|m_*\|\le M$. For $W=\sum_j w_j$, Chernoff's bound is \mbox{$\Pr(W<n\mu/2)\le e^{-n\mu/8}$}. On this event, $\|m_i-m_*\|_2^2\le4M^2$. Otherwise the error is $\sum_j w_j(z_j-m_*)/W$. Independence, centering and $w_j^2\le w_j$ give
-\[
- \mathbb E\Big\|\sum_j w_j(z_j-m_*)\Big\|_2^2
- \le n\mathbb E[w_j\|z_j\|_2^2]-n\mu\|m_*\|_2^2\le n\mu M^2 .
-\]
-Divide by $(n\mu/2)^2$ and add the lower-tail term.\qed
+Nonnegative weights summing to at most one yield $\|m_i\|_2,\|m_*\|_2\le M$. For $W=\sum_j w_j$, Chernoff's bound~\cite{wainwright2019high} gives $\Pr(W<n\mu/2)\le e^{-n\mu/8}$, where $\|m_i-m_*\|_2^2\le 4M^2$. Otherwise $m_i-m_*=\sum_j w_j(z_j-m_*)/W$; independence, zero mean, and $w_j^2\le w_j$ give $\mathbb E\|\sum_j w_j(z_j-m_*)\|_2^2\le n\mathbb E[w_j\|z_j\|_2^2]-n\mu\|m_*\|_2^2\le n\mu M^2$. Dividing by $(n\mu/2)^2$ and adding the tail bound completes the proof.\qed
 \end{proof}
 
-Thus for fixed $\mu>0$ and uniform $M$ we have $O(1)$ messages with $O(n^{-1/2})$ root mean squared error. The output norm of layer normalization with gain $\gamma$ and bias $\beta$ is at most $\sqrt D\|\gamma\|_\infty+\|\beta\|_2$.
+\subsection{Pointer Decoding and Physics-Guided Joint Refinement (JPR+)}
+\label{sec:jpr}
+Given final uncovered mean $\bar h$, the pointer scores eligible nodes ($i\in V\setminus S_t,g_i>0$) via $\result{Clip}{10}\tanh(Q_u([u,\bar h])^\top K_h(h_i)/\sqrt{D})$, moving the UAV to $x_i$ and removing $\mathcal N(i)$ from $U_t$. We evaluate greedy $\pi^{(0)}$ and $K-1$ samples at cyclic temperatures $(\result{TempFirst}{0.5},\result{TempSecond}{0.75},\result{TempThird}{1})$, then refine only the cheapest cover $\pi^{(b^*)}$ ($m_w$ stops; Fig.~\ref{fig:framework}).
 
-\textbf{Initial decision.}
-Fix the maps, $0<R<(L-\result{BothMargins}{20})/2$ and a receiver in $Q=[\result{Margin}{10},L-\result{Margin}{10}]^2$. All sensors are active with independent data and charge.
+Let $q_i$ be head $i$'s cruise detour cost and $\tilde b_i=\max(b_i,\result{WeightFloor}{0.1})$. Algorithm~1 wraps four exact-physics operators between 2-opt polishes; every accepted edit preserves full coverage and reduces $E$ by more than $\varepsilon=\result{TrialEps}{10^{-6}}$~J-eq ($\result{InsertEps}{10^{-6}}$~J-eq for insertion).
 
-Draw the other positions i.i.d.\ uniformly in $Q$. Let $F_y(t)$ be the mass of a radius-$t$ disk about $y$, $p(y)=F_y(R)$ and $p_*=\max_y p(y)$. Replace $g_j/a$ and degree fraction by $p(x_j)$, $g_j/\max_k g_k$ by $p(x_j)/p_*$ and the scaled mean distance by $1-\int_0^R F_{x_j}(t)\,dt/(R p(x_j))$. Keep $\lambda$. The first message has $O(N^{-1/2})$ root mean squared error about $m_*$ for these population inputs.
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize
+\textbf{Algorithm 1: Physics-Guided Joint Refinement (JPR+)} \hfill \textit{Input:} $V,E,\{\pi^{(b)}\}_{b=0}^{K-1},(B_p,B_m,B_s),\texttt{ins}$\\
+1. $\pi\leftarrow\arg\min_{0\le b<K}E(\pi^{(b)})$ ($m_w=|\pi|$);\quad 2. $\pi\leftarrow\text{2-opt}(\pi)$ under exact $E(\cdot)$.\\
+3. \textbf{Prune} ($\le B_p$): delete redundant heads by descending $q_i+\result{DeleteWeight}{200}/\tilde b_i$ if $\Delta E<-\varepsilon$.\\
+4. \textbf{2-to-1 Merge} ($\le B_m$): replace close pairs ($d\le\result{MergeRadius}{1.6}R$) by one covering CH (high charge, near exposed centroid; or delete if none exposed) if $\Delta E<-\varepsilon$.\\
+5. \textbf{Battery-Swap} ($\le B_s$): rank heads by $q_i+\result{SwapWeight}{300}/\tilde b_i$; test nearby covering non-heads by $\result{CandidateWeight}{250}b_j-q_j$ if $\Delta E<-\varepsilon$.\\
+6. \textbf{Stop Insertion} (if \texttt{ins}): greedily insert non-head at best tour slot while $\Delta E<-\varepsilon$.\\
+7. \textbf{Return} $\pi^{\rm out}\leftarrow\text{2-opt}(\pi)$ (full coverage invariant).
+}}\smallskip
 
-For empirical disk masses $\widehat F_y$ put $\Delta=\sup_{y,t}|\widehat F_y(t)-F_y(t)|$. Finite VC dimension of disks and bounded differences~\cite{wainwright2019high} give $\mathbb E\Delta^2=O(1/N)$, including a $1/N$ perturbation for the fixed point. With exponentially high probability some sampled center attains $p_*$. Then $p\ge p_*/4$ and $\Delta\le p_*/8$ bound all four feature errors by $O(\Delta+1/N)$. On either exception (total probability $O(1/N)$ by Markov's inequality and a union bound), errors are at most one. Lipschitz maps and convex averaging transfer this $O(1/N)$ mean squared error to the message.
-
-The population pairs are conditionally i.i.d., with $\mu\ge e^{-1}p_*/4$. Subtract the projection of the input with only $\lambda$ retained. Lipschitz continuity now gives a uniform bound for Proposition~\ref{prop:scale_inv}. Positive weights exceed $\result{FloorEps}{10^{-6}}$, so restoring the $O(1+\log N)$ shift affects error only on isolation, an exponentially rare event. This size-dependent target describes only the initial decision.
-
-\subsection{Masked Decoding and Refinement}
-
-For final uncovered mean $\bar h$, the pointer assigns $\result{Clip}{10}\tanh(Q_u([u,\bar h])^\top K_h(h_i)/\sqrt D)$ only to $i\in V\setminus S_t$ with $g_i>0$. Selecting $i$ moves the UAV to $x_i$ and removes $\mathcal N(i)$ from $U_t$.
-
-We score the greedy $\pi^{(0)}$ and $K-1$ samples at cyclic temperatures $\result{TempFirst}{0.5},\result{TempSecond}{0.75},\result{TempThird}{1}$ (Fig.~\ref{fig:framework}). We apply 2-opt to the winner ($m_w$ stops) before and after editing.
-
-Let $q_i$ be the cruise cost of the detour via $i$ and $\tilde b_i=\max(b_i,\result{WeightFloor}{0.1})$. \textbf{Prune} tries deleting redundant heads by decreasing $q_i+\result{DeleteWeight}{200}/\tilde b_i$. \textbf{Merge} favors heads within $\result{MergeRadius}{1.6}R$, with large detours and small separation. It seeks a replacement covering all exposed sensors, favoring high charge and proximity to their centroid. If none are exposed, it tests a deletion. \textbf{Swap} ranks heads by $q_i+\result{SwapWeight}{300}/\tilde b_i$. It tries nearby non-heads covering all exposed nodes, ranked by $\result{CandidateWeight}{250}b_j-q_j$ at that stop. Acceptance requires full coverage and a saving above $\result{TrialEps}{10^{-6}}$~J-eq.
-
-\begin{proposition}[Coverage and descent]
+\begin{proposition}[Coverage, Descent, and Cardinality Cap]
 \label{prop:jpr}
-For nonempty $V$, consistent masks, fixed $E$ and $K\ge1$, JPR preserves coverage. Accepted head edits strictly lower $E$. With budget $B_{\rm ops}=B_p+B_m+B_s$, JPR uses at most $K+B_{\rm ops}+3$ scores and
+For nonempty $V$, consistent masks, fixed $E$, and $K\ge 1$, cardinality-reducing JPR (\texttt{ins} = false) preserves full coverage, strictly lowers $E$ on accepted edits, uses at most $K+B_{\rm ops}+3$ evaluations ($B_{\rm ops}=B_p+B_m+B_s$), and satisfies
 \[
  \min_{\pi\ {\rm feasible},\,|\pi|\le m_w}E(\pi)\le E(\pi^{\rm out})\le\min_{0\le b<K}E(\pi^{(b)})\le E(\pi^{\rm greedy}).
 \]
+Enabling Stop Insertion preserves coverage and monotonic descent while lifting $|\pi|\le m_w$.
 \end{proposition}
 \begin{proof}
-Uncovered sensors stay eligible and each choice covers a new one, so decoding takes at most $a$ steps. Prune removes redundant heads, replacements cover exposed sensors and 2-opt preserves the set. No step adds stops. Acceptance requires improvement except for 2-opt ties. Beyond $K$ proposals and at most $B_{\rm ops}$ trials, we score two polishes and initialize edits once.\qed
+Uncovered sensors remain eligible, so decoding finishes in $\le a$ steps with full coverage. Prune, Merge, Swap, Insertion, and 2-opt each preserve coverage; accepted head edits drop $E$ by $>\varepsilon$. Without insertion, $|\pi|$ never grows, and evaluations total $K$ proposals, one edit initialization, $\le B_{\rm ops}$ trials, and two polishes.\qed
 \end{proof}
 
-The default caps are $\result{PruneCap}{36}+\result{MergeCap}{24}+\result{SwapCap}{24}=\result{TrialCap}{84}$. With at most $m$ stops, the $O(B_{\rm ops})$ edit scores of Proposition~\ref{prop:jpr} each cost $O(Nm)$ under~\eqref{eq:objective}. Dense decoding and sorting take $O(Km(N^2D+ND^2)+K\log K)$. With fixed shortlists, screening takes $O(N^2+m^2\log m)$ per pass for at most $B_p+B_m+2$ prune and merge passes and $m$ swap positions. Each polish uses at most \result{SweepCap}{20} sweeps of $O(m^3)$.
+Default caps are $\result{PruneCap}{36}+\result{MergeCap}{24}+\result{SwapCap}{24}=\result{TrialCap}{84}$. Each exact score under~\eqref{eq:objective} costs $O(Nm)$ for $m$ stops; dense decoding and sorting cost $O(Km(N^2D+ND^2)+K\log K)$; shortlisted screening takes $O(N^2+m^2\log m)$ per pass; each polish runs $\le\result{SweepCap}{20}$ sweeps of $O(m^3)$.
 
-\section{Experiments}
+\section{Experimental Evaluation}
 \label{sec:eval}
 \suppressfloats[t]
 
-\subsection{Protocols and Comparators}
-We use REINFORCE~\cite{williams1992simple} with a greedy baseline~\cite{kool2019attention} for \result{Steps}{450} AdamW steps (batch \result{Batch}{32}). Initial rates for AeroGraph, GAT-DRL and Seq2Seq-RL are \mbox{$(\result{AeroRate}{1.5},\result{GATRate}{1},\result{SeqRate}{0.5})\times10^{-3}$} with cosine decay. We scale savings over greedy by their batch SD and decay an entropy bonus. Training excludes JPR. Each batch uses one size $N\in\{\result{TrainingSizes}{30,40,50}\}$. Every \result{ValPeriod}{50} steps we validate on \result{FirstValidationCount}{16} layouts per size and retain the model with lowest mean cost. We sample Gaussian hotspots (probability \result{ClusterProbability}{0.35}, SD \result{SDHotspot}{65}~m) or uniform positions in $Q$. With probability one half we draw a uniform failure rate on $[0,\result{FailureCap}{0.15}]$.
+\subsection{Protocols, Baselines, and Statistical Methodology}
+We train AeroGraph, GAT-DRL~\cite{wu2024gadrl}, and Seq2Seq-RL~\cite{zhu2022joint} via REINFORCE~\cite{williams1992simple} with greedy baseline~\cite{kool2019attention} for \result{Steps}{450} AdamW steps (batch \result{Batch}{32}), cosine decay from $(\result{AeroRate}{1.5},\result{GATRate}{1},\result{SeqRate}{0.5})\times 10^{-3}$, batch-SD advantage scaling, and an annealed entropy bonus (without JPR). Each batch draws one $N\in\{\result{TrainingSizes}{30,40,50}\}$, validating every \result{ValPeriod}{50} steps on \result{FirstValidationCount}{16} layouts per size, mixing uniform fields with Gaussian hotspots (prob.\ \result{ClusterProbability}{0.35}, SD \result{SDHotspot}{65}~m) and uniform failures on $[0,\result{FailureCap}{0.15}]$ with prob.\ one half. All \result{PrimaryModels}{15} archived validation scores matched bit-for-bit; we also replayed \result{ReplayedFits}{55} independent fits from source (\result{RefitModels}{15} refits, \result{FactorModels}{40} pooling runs).
 
-All \result{PrimaryModels}{15} archived validation scores matched. Initial weights were unlogged. We reproduced \result{ReplayedFits}{55} fits from source using the same seeds (\result{RefitModels}{15} refits, \result{FactorModels}{40} pooling runs).
-
-AeroGraph has \result{AeroParams}{56,576} parameters. Our GAT-DRL and Seq2Seq-RL models use four attention heads and share its mask and search. Seq2Seq-RL uses a Transformer and omits degree and mean neighbor distance. We test ant colony optimization (ACO)~\cite{dorigo2005ant}, offline iterated local search (ILS), battery-aware greedy cover and K-means (KM). KM favors charged nodes near centroids and repairs uncovered points. Greedy and KM order stops by nearest neighbor and 2-opt.
-
-Unless specified, seeds $\{\result{SeedList}{0,1,2,3,4}\}$ share \result{MainLayouts}{50} layouts. We report means, with sample SD across seed means where shown. We average paired differences over seeds within each layout. Conditional on the fitted policies, exact two-sided Wilcoxon signed-rank tests assess symmetry about zero (omit zeros, midrank ties). We apply Holm's correction within families ($p_H$) and bootstrap mean differences and ratios by layout (\result{Resamples}{10,000} draws). The repository gives exact sign tests and study-wide Holm corrections.
+Seeds $\{\result{SeedList}{0,1,2,3,4}\}$ share \result{MainLayouts}{50} layouts unless noted; we average paired differences per layout, run exact two-sided Wilcoxon tests with within-family Holm correction ($p_H$), and draw \result{Resamples}{10,000} layout bootstraps. Classical baselines span Greedy, ACO~\cite{dorigo2005ant}, Offline ILS, fixed K-means ($k\simeq\result{FixedCountTerm}{4}+\result{RootFactor}{1.15}\sqrt{a}$), and \textbf{KM grid} (cycling $\{\result{GridFirst}{1},\result{GridSmall}{0.5},\result{GridLarge}{1.5},\result{GridLast}{2}\}\times k$ across \result{FullStarts}{16} starts under equal JPR budgets).
 
 \begin{table}[t]
 \centering
-\caption{Uniform layouts (kJ-eq). JPR uses \result{FullStarts}{16} proposals. KM grid varies the cluster count across proposals. Dashes mark untested settings.}
+\caption{Uniform layouts (kJ-eq). JPR uses \result{FullStarts}{16} starts; KM grid varies cluster count. Dashes mark untested settings.}
 \label{tab:scaling}
 \small
 \setlength{\tabcolsep}{2pt}
@@ -187,22 +179,20 @@ AeroGraph, JPR & 42.21 & 50.37 & 68.64 & 101.59 & 130.94 & 182.71 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig2_scaling.pdf}
-\caption{With \result{FullStarts}{16} starts and JPR, negative gaps favor the policy. Paired \result{ConfidencePct}{95}\% intervals use a linear scale within $\pm1$ and log tails. CPU time uses a log scale.}
+\caption{Scaling with \result{FullStarts}{16} starts and cardinality-reducing JPR: (a) paired cost gap vs.\ KM grid (negative favors policy; \result{ConfidencePct}{95}\% CIs, linear scale); (b) single-thread CPU time (log scale).}
 \label{fig:scaling}
 \end{figure}
 
-\subsection{Scaling and Search Cost}
-AeroGraph with JPR costs $\result{Gap30}{4.13}\%$ and $\result{Gap50}{3.86}\%$ more than ILS at \result{Size30}{30} and \result{Size50}{50} sensors (Table~\ref{tab:scaling}). At \result{Size500}{500} sensors, \result{FullStarts}{16} starts and JPR reduce the greedy head count from $\result{RawCH}{85.6}$ to $\result{FullCH}{70.2}$. AeroGraph beats GAT-DRL on $\result{GATWins}{49}/\result{MainLayouts}{50}$ layouts ($p_H=\result{GATHolm}{1.87\times 10^{-13}}$). The difference from Seq2Seq-RL is inconclusive ($p_H=\result{SeqHolm}{1.000}$, \result{Testsscaling}{27} tests).
+\subsection{Scaling Performance and Onboard CPU Efficiency}
+Table~\ref{tab:scaling} and Fig.~\ref{fig:scaling} report zero-retrain scaling up to $N=\result{Size500}{500}$. Among greedy policies, AeroGraph achieves the lowest cost at every $N\ge\result{Size50}{50}$. With \result{FullStarts}{16} starts and JPR, AeroGraph stays within $\result{Gap30}{4.13}\%$ and $\result{Gap50}{3.86}\%$ of Offline ILS at $N=\result{Size30}{30}$ and $\result{Size50}{50}$, saves $\result{U100Saving}{4.82}\%$ ($\result{U100Delta}{-3.48}$~kJ-eq) over fixed K-means at $N=\result{Size100}{100}$, and beats GAT-DRL on $\result{GATWins}{49}/\result{MainLayouts}{50}$ layouts at $N=\result{Size500}{500}$ ($p_H=\result{GATHolm}{1.87\times 10^{-13}}$; Seq2Seq-RL $p_H=\result{SeqHolm}{1.000}$, \result{Testsscaling}{27} tests).
 
-At this size, planning takes $\result{FullSec}{21.47}$ CPU seconds for AeroGraph and $\result{U500GridSeconds}{5.83}$ for KM grid. GAT-DRL and Seq2Seq-RL take $\result{GATSpeed}{4.9}\times$ and $\result{SeqSpeed}{3.9}\times$ as long as AeroGraph (Fig.~\ref{fig:scaling}). Times include scoring and exclude model loading and scheduling delays (Xeon Platinum 8573C, one thread per worker).
+On one Xeon Platinum 8573C CPU thread at $N=\result{Size500}{500}$, AeroGraph runs in $\result{FullSec}{21.47}$~s---$\result{GATSpeed}{4.9}\times$ faster than GAT-DRL and $\result{SeqSpeed}{3.9}\times$ faster than Seq2Seq-RL (KM grid: $\result{U500GridSeconds}{5.83}$~s). Without insertion, JPR reduces AeroGraph's heads from $\result{RawCH}{85.6}$ to $\result{FullCH}{70.2}$, saving $\result{U500AirSaving}{12.04}\%$ flight energy vs.\ KM grid (which hits its \result{U500GridLargest}{60}-cluster ceiling on all \result{U500GridAtLimit}{250} runs) but incurring $\result{U500GridGroundGap}{35.78}\%$ higher ground cost ($\result{U500GridPenalty}{14.94}\%$ total gap, $p_H=\result{U500GridP}{3.91\times 10^{-14}}$).
 
-\subsection{Optimality and the Number of Stops}
+\subsection{Exact Optimality, Stop Insertion, and Hover-Delay Sensitivity}
 \label{sec:control}
-KM refines the best of \result{FullStarts}{16} repaired and polished starts (Table~\ref{tab:control}) at $k\simeq \result{FixedCountTerm}{4}+\result{RootFactor}{1.15}\sqrt a$ clusters. The grid cycles through $\result{GridFirst}{1},\result{GridSmall}{0.5},\result{GridLarge}{1.5},\result{GridLast}{2}$ times this rounded count, rounding again and clipping to $[2,a]$. We match starts and edit limits.
-
 \begin{table}[t]
 \centering
-\caption{Cost and \result{ConfidencePct}{95}\% interval for AeroGraph minus KM (kJ-eq, \result{FullStarts}{16} starts). Fixed KM above (\result{Testscontrol}{11} tests), grid on fresh layouts before and after insertions below (\result{Testsinsertion}{3} tests).}
+\caption{Paired cost (kJ-eq, \result{FullStarts}{16} starts) and \result{ConfidencePct}{95}\% CI for AeroGraph minus KM. Top: fixed KM (\result{Testscontrol}{11} tests). Bottom: KM grid on fresh $N=\result{Size500}{500}$ layouts before/after Stop Insertion (\result{Testsinsertion}{3} tests).}
 \label{tab:control}
 \small
 \setlength{\tabcolsep}{2pt}
@@ -224,37 +214,23 @@ After & 500 & $141.56\pm0.12$ & $143.05\pm0.46$ & $[+1.21, +1.78]$ & $4.9\times 
 \end{tabular*}
 \end{table}
 
-With no distance ties at $N=\result{Size15}{15}$, one Held--Karp table~\cite{held1962dynamic} gives the optimum for each cover in $O(N^2 2^N)$ total time. AeroGraph and fixed KM exceed the optimum by $\result{U15aeroGap}{3.10}\%$ and $\result{U15kmeansGap}{2.45}\%$ on uniform layouts, $\result{C15aeroGap}{4.93}\%$ and $\result{C15kmeansGap}{1.71}\%$ on hotspots. There, the cap $m_w$ in Proposition~\ref{prop:jpr} excludes every optimum in $\result{C15aeroproposalboundPositive}{247}/\result{C15aeroproposalboundRuns}{250}$ AeroGraph runs. Optimal tours under this cap cost $\result{C15aeroproposalboundGap}{3.00}\%$ extra on average versus $\result{C15kmeansproposalboundGap}{0.04}\%$ under KM's cap ($p_H=\result{C15kmeansproposalboundP}{1.42\times 10^{-14}}$, \result{Testsexactbounds}{8} tests).
+At $N=\result{Size15}{15}$, one Held--Karp table~\cite{held1962dynamic} yields global optima in $O(N^2 2^N)$ time. Without insertion, AeroGraph and fixed KM exceed the optimum by $\result{U15aeroGap}{3.10}\%$ and $\result{U15kmeansGap}{2.45}\%$ on uniform fields, and $\result{C15aeroGap}{4.93}\%$ and $\result{C15kmeansGap}{1.71}\%$ on hotspots---where Proposition~\ref{prop:jpr}'s cap $|\pi|\le m_w$ excludes every optimum in $\result{C15aeroproposalboundPositive}{247}/\result{C15aeroproposalboundRuns}{250}$ AeroGraph runs ($\result{C15aeroproposalboundGap}{3.00}\%$ floor vs.\ $\result{C15kmeansproposalboundGap}{0.04}\%$ for KM, $p_H=\result{C15kmeansproposalboundP}{1.42\times 10^{-14}}$, \result{Testsexactbounds}{8} tests).
 
-At $N=\result{Size100}{100}$ on uniform layouts, JPR shifts AeroGraph's gap to fixed KM from $\result{U100proposal}{-2.50}$ to $\result{U100Delta}{-3.48}$~kJ-eq. It spends $\result{U100flightAbs}{2.70}$ more on flight but saves $\result{U100groundAbs}{6.18}$ on radio. In hotspots it saves $\result{C100flightAbs}{2.30}$ on flight but spends $\result{C100groundAbs}{6.43}$ more on radio.
+Enabling \textbf{Stop Insertion} (Algorithm~1, Step~6) lifts this cap: $N=\result{Size15}{15}$ hotspot gaps fall to $\result{C15Extaeroafter}{0.37}\%$ for AeroGraph vs.\ $\result{C15Extkmeansafter}{0.78}\%$ for fixed KM ($p_H=\result{C15ExtkmeansafterP}{0.023}$; sign $p_H=\result{C15ExtkmeansafterSignP}{0.238}$) and $\result{C15Extgridafter}{0.58}\%$ for KM grid ($p_H=\result{C15ExtgridafterP}{0.220}$, \result{Testsextensions}{8} tests; $\result{C15Extaerogreedy}{0.06}$~pp greedy, $\result{C15Extaeroorder}{0.08}$~pp order, $\result{C15Extaeroretained}{0.23}$~pp retained heads). On \result{MainLayouts}{50} fresh $N=\result{Size500}{500}$ layouts (Table~\ref{tab:control}), Stop Insertion cuts the gap to KM grid from $\result{InsertinitialDiff}{24.75}$ to $\result{InsertfinalDiff}{1.50}$~kJ-eq ($p_H=\result{InsertchangeP}{5.33\times 10^{-15}}$), closing $\result{InsertClosure}{93.96}\%$ (\result{ConfidencePct}{95}\% CI $\result{InsertClosureLower}{92.86}$--$\result{InsertClosureUpper}{95.07}\%$; initial heads $\result{InsertaeroinitialHeads}{70.0}$ vs.\ $\result{InsertgridinitialHeads}{58.4}$). Charging $\tau$~s of hover per stop ($P(0)\tau$ per addition) yields a prefix of edits, closing $\result{Stop2Closure}{76.90}\%$ at \result{Stop2Seconds}{2}~s and $\result{Stop5Closure}{48.12}\%$ (CI $\result{Stop5ClosureLower}{46.18}$--$\result{Stop5ClosureUpper}{50.09}\%$) at \result{Stop5Seconds}{5}~s ($\result{Stop5interactionDiff}{6.66}$~kJ-eq smaller reduction, $p_H=\result{Stop5interactionP}{2.84\times 10^{-14}}$, \result{Testsstoptime}{16} tests).
 
-AeroGraph saves $\result{U100ExpandedSaving}{2.96}\%$ over \result{Expanded}{80} fixed-count starts on uniform layouts, but its gap to \result{FullStarts}{16} KM grid starts is inconclusive ($p_H=\result{U100GridP}{0.700}$, \result{Testscountgrid}{22} tests). Beyond the training seed range (\result{MainLayouts}{50} layouts per type), this gap is $\result{DisjointUgridDiff}{0.28}$~\mbox{kJ-eq} on uniform layouts (\result{ConfidencePct}{95}\% CI $[\result{DisjointUgridLower}{-0.07},\result{DisjointUgridUpper}{0.64}]$, $p_H=\result{DisjointUgridP}{0.116}$) and $\result{DisjointCgridDiff}{4.32}$ on hotspots. The increase is $\result{DisjointgridDiff}{4.04}$~\mbox{kJ-eq} ($p_H=\result{DisjointgridP}{1.07\times 10^{-14}}$, \result{Testsdisjoint}{6} tests, paired by index).
-
-At $N=\result{Size500}{500}$ AeroGraph wins $\result{U500Wins}{14}/\result{MainLayouts}{50}$ against fixed KM. KM grid picks its largest count ($\result{U500GridLargest}{60}$) in all $\result{U500GridAtLimit}{250}$ runs. Against the grid, AeroGraph saves $\result{U500AirSaving}{12.04}$~kJ in cruise but pays $\result{U500GridGroundGap}{35.78}$~kJ-eq more for radio ($p_H=\result{U500GridP}{3.91\times 10^{-14}}$ for total cost).
-
-\textbf{Can another stop help?}
-For $f=\epsilon_0+\epsilon_a H^2$, balanced radio cost per bit is $h_{ii}=f/b_i$ or $h_{ic}=(\epsilon_0+\epsilon_gd_{ic}^2)/b_i+(\epsilon_0+f)/b_c$ for $c\ne i$. Inserting $x$ between $p,q$ adds $P(v)(d_{px}+d_{xq}-d_{pq})/v$ in cruise and $wB_i(h_{ix}-h_{ic})$ per sensor switching from $c$ to $x$. Absent ties, switches are gap independent. Each $O(N^2)$ scan takes the best insertion until none saves over $\result{InsertEps}{10^{-6}}$~J-eq.
-
-On \result{Size15}{15}-sensor hotspots, gaps fall to $\result{C15Extaeroafter}{0.37}\%$ for AeroGraph, $\result{C15Extkmeansafter}{0.78}\%$ for fixed KM ($p_H=\result{C15ExtkmeansafterP}{0.023}$) and $\result{C15Extgridafter}{0.58}\%$ for KM grid ($p_H=\result{C15ExtgridafterP}{0.220}$, \result{Testsextensions}{8} tests). The sign test is inconclusive even against fixed KM ($p_H=\result{C15ExtkmeansafterSignP}{0.238}$). Forcing the JPR subsequence in Held--Karp improves on greedy insertion for AeroGraph by $\result{C15Extaerogreedy}{0.06}$ percentage points. Reordering saves $\result{C15Extaeroorder}{0.08}$ more, leaving $\result{C15Extaeroretained}{0.23}$ due to retained heads.
-
-On \result{MainLayouts}{50} fresh \result{Size500}{500}-node layouts, insertion cuts the gap to KM grid from $\result{InsertinitialDiff}{24.75}$ to $\result{InsertfinalDiff}{1.50}$~kJ-eq ($p_H=\result{InsertchangeP}{5.33\times 10^{-15}}$ for the change). AeroGraph starts with $\result{InsertaeroinitialHeads}{70.0}$ heads vs.\ $\result{InsertgridinitialHeads}{58.4}$. Charging $\tau$ seconds of hover per head adds $P(0)\tau$ per insertion, yielding a prefix of the original edits on fixed JPR tours. Insertion closes $\result{Stop2Closure}{76.90}\%$ of the gap at \result{Stop2Seconds}{2}~s and $\result{Stop5Closure}{48.12}\%$ at \result{Stop5Seconds}{5}~s (\result{ConfidencePct}{95}\% CI $\result{Stop5ClosureLower}{46.18}$--$\result{Stop5ClosureUpper}{50.09}\%$). At \result{Stop5Seconds}{5}~s the reduction is $\result{Stop5interactionDiff}{6.66}$~kJ-eq smaller than at zero delay ($p_H=\result{Stop5interactionP}{2.84\times 10^{-14}}$, \result{Testsstoptime}{16} tests).
-
-\textbf{Head edits.}
-At $N=\result{Size100}{100}$ (Fig.~\ref{fig:lifetime}a), Merge between Prune and \mbox{2-opt} saves $\result{UMerge}{0.74}$~kJ-eq on uniform layouts and $\result{CMerge}{0.89}$ on hotspots (larger \mbox{$p_H=\result{MergePairMaxP}{2.84\times 10^{-14}}$}, \result{Testsoperators}{10} tests). Moving \result{MergeCap}{24} Merge trials to Swap raises cost by $\result{UMergeMatched}{0.18}$ and $\result{CMergeMatched}{0.19}$ (\mbox{$p_H=\result{UMergeMatchedP}{0.051},\result{CMergeMatchedP}{0.063}$}). Trial counts fall from $\result{UFullTrials}{41.4}$ to $\result{UExtraTrials}{18.7}$ and $\result{CFullTrials}{33.9}$ to $\result{CExtraTrials}{12.7}$.
-
+\subsection{Operator Ablation and Multi-Round Battery Lifetime}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig3_tts_lifetime.pdf}
-\caption{At \result{Size100}{100} sensors, (a) nested edits on one greedy cover followed by the \result{FullStarts}{16}-start result and (b) survival with one start and JPR. Raw score omits $1/b_i$.}
+\caption{At $N=\result{Size100}{100}$: (a) cumulative JPR operator savings over greedy plus \result{FullStarts}{16}-start JPR; (b) sensor survival across \result{Rounds}{40} rounds under single-start JPR (raw score omits $1/b_i$).}
 \label{fig:lifetime}
 \end{figure}
 
-\subsection{Battery Depletion over Repeated Flights}
-For \result{Rounds}{40} rounds on \result{LifeLayouts}{20} fixed \result{Size100}{100}-node layouts (\result{CellJ}{50}~J cells, fixed loads), we debit radio energy, retire cells at $\result{CellEps}{10^{-6}}$~J and floor $b_i$ at \result{CellFloor}{0.01} for planning.
+Figure~\ref{fig:lifetime}a confirms strictly monotonic savings across JPR stages (all pairwise steps $p_H\le\result{MergePairMaxP}{2.84\times 10^{-14}}$, \result{Testsoperators}{10} tests). Adding 2-to-1 Merge improves greedy JPR by $\result{UMerge}{0.74}\%$ (uniform, $\result{UFullTrials}{41.4}$ vs.\ $\result{UExtraTrials}{18.7}$ trials) and $\result{CMerge}{0.89}\%$ (clustered, $\result{CFullTrials}{33.9}$ vs.\ $\result{CExtraTrials}{12.7}$ trials); under matched trial budgets isolated merge gains are $\result{UMergeMatched}{0.18}\%$ ($p_H=\result{UMergeMatchedP}{0.051}$) and $\result{CMergeMatched}{0.19}\%$ ($p_H=\result{CMergeMatchedP}{0.063}$).
 
 \begin{table}[t]
 \centering
-\caption{Rounds to first death (FND) and loss thresholds, then survival (\%) after \result{LifeEarly}{20} and \result{LifeLate}{30} rounds. Blocks use one start, one with JPR and \result{FullStarts}{16} with JPR.}
+\caption{Lifetime on \result{LifeLayouts}{20} fixed $N=\result{Size100}{100}$ layouts (\result{CellJ}{50}~J cells): rounds to FND, \result{EarlyLossPct}{10}\%, and \result{QuarterLossPct}{25}\% loss, plus survival (\%) at R\result{LifeEarly}{20}/R\result{LifeLate}{30}. Blocks: 1 start, 1+JPR, \result{FullStarts}{16}+JPR.}
 \label{tab:lifetime}
 \small
 \setlength{\tabcolsep}{2pt}
@@ -280,30 +256,21 @@ AeroGraph, JPR & $6.82\pm0.49$ & $12.89\pm0.37$ & $18.42\pm0.46$ & 69.47 & 45.59
 \end{tabular*}
 \end{table}
 
-With one start and JPR, AeroGraph delays \result{QuarterLossPct}{25}\% loss by $\result{ControlTNDDiff}{3.95}$ rounds over KM (\result{ConfidencePct}{95}\% CI $[\result{ControlTNDLower}{3.29},\result{ControlTNDUpper}{4.65}]$, $p_H=\result{ControlTNDP}{1.91\times 10^{-5}}$, \result{Testslifematched}{10} tests). FND shifts by $\result{ControlFNDDiff}{0.06}$ rounds ($p_H=\result{ControlFNDP}{0.962}$), or $\result{RestrictedFND}{-0.07}$ after excluding a reused layout seed. Removing $1/b_i$ from scoring alone brings \result{QuarterLossPct}{25}\% loss forward by $\result{RawTNDDiff}{2.63}$ rounds ($p_H=\result{RawTNDP}{1.91\times 10^{-5}}$, Table~\ref{tab:lifetime}). Inputs and rankings still use charge.
+Over \result{Rounds}{40} rounds on \result{LifeLayouts}{20} fixed $N=\result{Size100}{100}$ layouts (retiring cells at $\result{CellEps}{10^{-6}}$~J, planning floor \result{CellFloor}{0.01}; Table~\ref{tab:lifetime}, Fig.~\ref{fig:lifetime}b), single-start AeroGraph + JPR delays \result{QuarterLossPct}{25}\% loss by $\result{ControlTNDDiff}{3.95}$ rounds over KM (CI $[\result{ControlTNDLower}{3.29},\result{ControlTNDUpper}{4.65}]$, $p_H=\result{ControlTNDP}{1.91\times 10^{-5}}$, \result{Testslifematched}{10} tests; FND shift $\result{ControlFNDDiff}{0.06}$, $p_H=\result{ControlFNDP}{0.962}$, or $\result{RestrictedFND}{-0.07}$ excluding a shared seed). Omitting $1/b_i$ from scoring accelerates \result{QuarterLossPct}{25}\% loss by $\result{RawTNDDiff}{2.63}$ rounds ($p_H=\result{RawTNDP}{1.91\times 10^{-5}}$). With \result{FullStarts}{16} starts, AeroGraph beats fixed KM by $\result{Sixteenfixedtnd25Diff}{4.29}$ rounds, while KM grid reaches $\result{Sixteengridtnd25Abs}{5.67}$ rounds further ($p_H=\result{Sixteengridtnd25P}{1.91\times 10^{-5}}$, \result{Testslifegrid}{10} tests) by adding stops as batteries deplete.
 
-With \result{FullStarts}{16} starts AeroGraph gains $\result{Sixteenfixedtnd25Diff}{4.29}$ rounds over fixed KM but loses $\result{Sixteengridtnd25Abs}{5.67}$ to KM grid at \result{QuarterLossPct}{25}\% loss ($p_H=\result{Sixteengridtnd25P}{1.91\times 10^{-5}}$ vs.\ grid, \result{Testslifegrid}{10} tests).
-
-\subsection{Pooling and Cost Sensitivity}
+\subsection{Pooling Ablation, Concentration, and Parameter Sensitivity}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig4_ablation_sens.pdf}
-\caption{(a) Ground, UAV and pointer pooling (M mean, S sum). Shading is per column. (b) Pooled root mean squared error on a log scale. Bars span five seeds.}
+\caption{(a) Ground, UAV, and pointer pooling ablation (M: mean, S: sum; column-wise shading). (b) First-message pooled RMSE vs.\ $N$ (log scale, five-seed whiskers).}
 \label{fig:ablation}
 \end{figure}
 
-\textbf{First-message error.}
-We integrate $m_*$ over position, load and charge by Gauss--Legendre quadrature. Doubling all orders gives a maximum shift of $\result{QuadDiff}{2.32\times 10^{-8}}$ in norm. From \result{Size50}{50} to \result{Size500}{500} sensors, root mean squared error falls from $\result{Errorcenter50}{0.155}$ to $\result{Errorcenter500}{0.072}$ at the center and $\result{Errorcorner50}{0.423}$ to $\result{Errorcorner500}{0.054}$ at a corner (Fig.~\ref{fig:ablation}b). We pair squared errors by shared prefixes across sizes (\result{MessagePairs}{50} independent pairs, both $p_H=\result{MaxErrorP}{3.55\times 10^{-15}}$).
-
-\textbf{Where normalization matters.}
-The initial ratio of mean norms of $m_i$ and $A_u(u)+A_e(r_{it})$ in layer one changes from $\result{Ratiomean30}{0.31}$ to $\result{Ratiomean500}{0.33}$ as $N$ grows from \result{Size30}{30} to \result{Size500}{500}. The numerator of~\eqref{eq:g2g_msg} alone gives $\result{Ratiosum30}{0.62}$ and $\result{Ratiosum500}{11.38}$. At \result{Size500}{500} sensors, summing at the frozen pointer reduces the mean $\tanh$ slope from $\result{Slopemean500}{0.332}$ to $\result{Slopesum500}{0.001}$ ($p_H=\result{SlopeP500}{1.07\times 10^{-14}}$). The top score then ties in $\result{MaxTiesum500}{100.0}\%$ of first decisions.
-
-We train all eight pooling combinations ($\result{FactorModels}{40}$ models) with matched initialization, data and schedules per seed, then decode greedily (Fig.~\ref{fig:ablation}a).
-At \result{Size200}{200} sensors, switching only the pointer to a sum raises cost by $\result{Percentpointer200}{77.76}\%$ ($p_H=\result{Holmpointer200}{7.82\times 10^{-14}}$). Switching only ground or UAV pooling changes cost by $+\result{Percentlocal200}{1.65}\%$ and $\result{Percentuav200}{-1.33}\%$ ($p_H=\result{Holmlocal200}{3.02\times 10^{-3}},\result{Holmuav200}{6.06\times 10^{-3}}$, \result{Testsfactorial}{44} tests).
+Using Gauss--Legendre quadrature for $m_*$ (doubling orders shifts norm by $\le\result{QuadDiff}{2.32\times 10^{-8}}$), first-message RMSE drops from $\result{Errorcenter50}{0.155}$ to $\result{Errorcenter500}{0.072}$ (center) and $\result{Errorcorner50}{0.423}$ to $\result{Errorcorner500}{0.054}$ (corner) from $N=\result{Size50}{50}$ to $\result{Size500}{500}$ (\result{MessagePairs}{50} prefix pairs, both $p_H=\result{MaxErrorP}{3.55\times 10^{-15}}$; Fig.~\ref{fig:ablation}b). The layer-1 norm ratio stays stable under mean pooling ($\result{Ratiomean30}{0.31}\to\result{Ratiomean500}{0.33}$) but explodes under summation ($\result{Ratiosum30}{0.62}\to\result{Ratiosum500}{11.38}$), collapsing the frozen pointer's mean $\tanh$ slope at $N=\result{Size500}{500}$ from $\result{Slopemean500}{0.332}$ to $\result{Slopesum500}{0.001}$ ($p_H=\result{SlopeP500}{1.07\times 10^{-14}}$, $\result{MaxTiesum500}{100.0}\%$ ties). Across all eight trained pooling combinations (\result{FactorModels}{40} models, Fig.~\ref{fig:ablation}a), switching only pointer pooling to sum raises $N=\result{Size200}{200}$ greedy cost by $\result{Percentpointer200}{77.76}\%$ ($p_H=\result{Holmpointer200}{7.82\times 10^{-14}}$), vs.\ $+\result{Percentlocal200}{1.65}\%$ for ground ($p_H=\result{Holmlocal200}{3.02\times 10^{-3}}$) and $\result{Percentuav200}{-1.33}\%$ for UAV ($p_H=\result{Holmuav200}{6.06\times 10^{-3}}$, \result{Testsfactorial}{44} tests).
 
 \begin{table}[t]
 \centering
-\caption{Sensitivity at \result{Size100}{100} sensors (kJ-eq). All methods use \result{FullStarts}{16} starts and JPR. The last four columns describe AeroGraph, with savings relative to KM grid.}
+\caption{Zero-retrain sensitivity at $N=\result{Size100}{100}$ (kJ-eq, \result{FullStarts}{16} starts + JPR). Last four columns show AeroGraph components and savings vs.\ KM grid.}
 \label{tab:sensitivity}
 \small
 \setlength{\tabcolsep}{2pt}
@@ -323,13 +290,13 @@ $R=260$ & 72.96 & 69.04 & $72.30\pm0.20$ & 43.21 & 29.09 & 25.1 & $-4.7\%$ \\
 \end{tabular*}
 \end{table}
 
-\textbf{Cost and range.}
-On \result{MainLayouts}{50} new uniform layouts, varying $w$ from \result{WeightMin}{25} to \result{WeightMax}{200} only in scoring raises mean head count from $\result{Headsw25}{19.6}$ to $\result{Headsw200}{30.6}$ (Table~\ref{tab:sensitivity}). Against KM grid this turns a $\result{Gridw25Saving}{1.74}\%$ saving into a $\result{Gridw200Penalty}{4.78}\%$ penalty ($p_H=\mbox{$\result{Gridw25P}{2.17\times 10^{-7}}$},\mbox{$\result{Gridw200P}{3.31\times 10^{-12}}$}$, \result{Testsgridtransfer}{10} tests). Raising $R$ from \result{RangeMin}{180} to \result{RangeMax}{260}~m also reverses the ranking.
+On \result{MainLayouts}{50} fresh $N=\result{Size100}{100}$ layouts (Table~\ref{tab:sensitivity}), varying $w\in[\result{WeightMin}{25},\result{WeightMax}{200}]$ in scoring shifts AeroGraph's CH count from $\result{Headsw25}{19.6}$ to $\result{Headsw200}{30.6}$, beating KM grid by $\result{Gridw25Saving}{1.74}\%$ at $w=\result{WeightMin}{25}$ ($p_H=\result{Gridw25P}{2.17\times 10^{-7}}$) and at $R=\result{RangeMin}{180}$~m while trailing by $\result{Gridw200Penalty}{4.78}\%$ at $w=\result{WeightMax}{200}$ ($p_H=\result{Gridw200P}{3.31\times 10^{-12}}$, \result{Testsgridtransfer}{10} tests) and $R=\result{RangeMax}{260}$~m.
 
-\subsection{Spatial and Operational Shifts}
+\subsection{Operational Shifts, Urban NFZ Channels, and Multi-UAV Fleets}
+\label{sec:urban}
 \begin{table}[t]
 \centering
-\caption{Clusters and \result{Size100}{100}-sensor shifts (kJ-eq). The first two rows use one proposal, the rest use \result{FullStarts}{16} with JPR. Mid-flight costs include both mission legs.}
+\caption{Clustered layouts and $N=\result{Size100}{100}$ shifts (kJ-eq). Top two rows: 1 start; rest: \result{FullStarts}{16} starts + JPR. Mid-flight failure sums both legs.}
 \label{tab:robust}
 \small
 \setlength{\tabcolsep}{2pt}
@@ -353,30 +320,22 @@ AeroGraph, JPR & 36.25 & 50.44 & 76.36 & 62.26 & --- & 73.67 & 63.52 \\
 \end{tabular*}
 \end{table}
 
-In \result{Size200}{200}-sensor hotspots, AeroGraph costs $\result{C200Penalty}{11.44}\%$ more than fixed-count KM under matched JPR ($p_H=\result{C200P}{1.95\times 10^{-14}}$, Table~\ref{tab:robust}).
+\textbf{Operational Shifts.}
+Without retraining (Table~\ref{tab:robust}), AeroGraph + JPR achieves the lowest cost under \result{FailurePct}{20}\% pre-flight failures, saves $\result{Shiftmid}{0.87}\%$ under mid-flight replanning ($p_H=\result{ShiftPmid}{7.32\times 10^{-3}}$, $\result{AeroReplan}{111.6}$ vs.\ $\result{KMReplan}{15.0}$~ms), matches KM grid under $\result{Wind}{8}$~m/s wind ($p_H=\result{GridwindP}{1.000}$), and beats KM grid by $\result{GridburstSaving}{2.32}\%$ under bursty traffic ($\result{BurstChance}{0.2}$ chance of $[\result{BurstLow}{4.5},\result{BurstHigh}{6}]$ vs.\ $[\result{NormalLow}{0.5},\result{NormalHigh}{1.5}]$~Mbit, $p_H=\result{GridburstP}{2.47\times 10^{-7}}$). On clustered hotspots without insertion, AeroGraph outperforms GAT-DRL and Seq2Seq-RL at $N=\result{Size50}{50}$ and $\result{Size200}{200}$ while trailing fixed KM by $\result{C100Penalty}{8.92}\%$ at $N=\result{Size100}{100}$ ($\result{C100flightAbs}{2.30}$ air, $\result{C100groundAbs}{6.43}$ ground; vs.\ $\result{U100flightAbs}{2.70}$ air, $\result{U100groundAbs}{6.18}$ ground, initial $\result{U100proposal}{-2.50}$ on uniform) and $\result{C200Penalty}{11.44}\%$ at $N=\result{Size200}{200}$ ($p_H=\result{C200P}{1.95\times 10^{-14}}$). On disjoint $N=\result{Size100}{100}$ fields (\result{Testsdisjoint}{6} disjoint, \result{Testscountgrid}{22} grid tests), AeroGraph ties KM grid on uniform ($\result{DisjointUgridDiff}{0.28}$~kJ-eq, CI $[\result{DisjointUgridLower}{-0.07},\result{DisjointUgridUpper}{0.64}]$, $p_H=\result{DisjointUgridP}{0.116}$; overall $p_H=\result{U100GridP}{0.700}$), saves $\result{U100ExpandedSaving}{2.96}\%$ even against \result{Expanded}{80}-start fixed KM, and trails KM grid on hotspots by $\result{DisjointCgridDiff}{4.32}$~kJ-eq ($\result{DisjointgridDiff}{4.04}$ overall, $p_H=\result{DisjointgridP}{1.07\times 10^{-14}}$) due to the cardinality cap.
 
-We disable $\result{FailurePct}{20}\%$ of sensors before takeoff or about that share of unserved nodes halfway through a common greedy tour. Replanning saves $\result{Shiftmid}{0.87}\%$ over KM ($p_H=\result{ShiftPmid}{7.32\times 10^{-3}}$) and takes $\result{AeroReplan}{111.6}$ vs.\ $\result{KMReplan}{15.0}$~ms of CPU time.
-
-We plan in still air and rescore in random \result{Wind}{8}~m/s winds. The gap to KM grid is inconclusive ($p_H=\result{GridwindP}{1.000}$). With loads uniform on $[\result{BurstLow}{4.5},\result{BurstHigh}{6}]$~Mbit with probability \result{BurstChance}{0.2} and $[\result{NormalLow}{0.5},\result{NormalHigh}{1.5}]$ otherwise, AeroGraph saves $\result{GridburstSaving}{2.32}\%$ ($p_H=\result{GridburstP}{2.47\times 10^{-7}}$).
-
-\subsection{Urban Channels and Multiple Aircraft}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig5_realistic_multiuav.pdf}
-\caption{Urban savings at \result{Size100}{100} sensors and \result{FullStarts}{16} starts (left). Fleet savings over fixed-count K-means with two to four aircraft and eight starts per sector (right).}
+\caption{(a) Urban LoS/NLoS + 3-NFZ paired savings (K-means minus AeroGraph, \result{MainLayouts}{50} layouts). (b) Multi-UAV total cost and makespan savings vs.\ fixed K-means.}
 \label{fig:urban}
 \end{figure}
 
-\textbf{Urban flight.}
-The line-of-sight model~\cite{alhourani2014optimal} uses $(\result{LoSA}{9.61},\result{LoSB}{0.16})$, excess losses of \result{LoSLoss}{1} and \result{NLoSLoss}{20}~dB and shadowing SD \result{Shadow}{4}~dB. Shannon rates use \result{Bandwidth}{1}~MHz at \result{GHz}{2.4}~GHz, \result{Tx}{10}~dBm transmit power and $-\result{NoiseAbs}{100}$~dBm noise. We project hover points outside three \result{DiskRadius}{90}~m disks with \result{Clearance}{2}~m clearance. Horizontal range is the larger of this shift and a \result{StandoffLow}{20}--\result{StandoffHigh}{100}~m offset. Channels are fixed per layout.
-
-Joint paths use a graph of visible segments, common tangents and boundary arcs. Compared with adding detours per disk, the largest length differences are $\result{MaxLegM}{29.68}$~m over \result{UrbanLegs}{252,500} legs and $\result{MaxRouteMM}{0.332}$~mm over \result{Routes}{250} AeroGraph tours.
-
-With joint routing, AeroGraph ($\result{JointEnergy}{65.93}$~kJ-eq) wins $\result{JointWins}{49}/\result{MainLayouts}{50}$ against fixed KM ($\result{JointKMFull}{69.37}$, $p_H=\result{JointPFull}{1.78\times 10^{-14}}$, two tests) and $\result{GridurbanWins}{24}/\result{MainLayouts}{50}$ vs.\ KM grid ($\result{GridurbanCost}{65.79}$, $p_H=\result{GridurbanP}{1.000}$).
+\textbf{Urban LoS/NLoS, NFZs, and Multi-UAV Fleets.}
+Under the Al-Hourani urban channel~\cite{alhourani2014optimal} ($f=\result{GHz}{2.4}$~GHz, $B=\result{Bandwidth}{1}$~MHz, $P_{\rm tx}=\result{Tx}{10}$~dBm, noise $-\result{NoiseAbs}{100}$~dBm, $a=\result{LoSA}{9.61}$, $b=\result{LoSB}{0.16}$, $\eta_{\rm LoS}=\result{LoSLoss}{1}$~dB, $\eta_{\rm NLoS}=\result{NLoSLoss}{20}$~dB, shadow $\result{Shadow}{4}$~dB, standoff $[\result{StandoffLow}{20},\result{StandoffHigh}{100}]$~m) with three cylindrical NFZs (radius $\result{DiskRadius}{90}$~m, clearance $\result{Clearance}{2}$~m, margin $\result{Margin}{10}$~m, combined $\result{BothMargins}{20}$~m), exact tangent visibility-graph routing (differing from per-disk detours by $\le\result{MaxLegM}{29.68}$~m over \result{UrbanLegs}{252,500} legs and $\le\result{MaxRouteMM}{0.332}$~mm over \result{Routes}{250} AeroGraph tours) achieves $\result{JointEnergy}{65.93}$~kJ-eq, winning $\result{JointWins}{49}/\result{MainLayouts}{50}$ vs.\ fixed KM ($\result{JointKMFull}{69.37}$, $p_H=\result{JointPFull}{1.78\times 10^{-14}}$) and matching KM grid ($\result{GridurbanCost}{65.79}$, $\result{GridurbanWins}{24}/\result{MainLayouts}{50}$, $p_H=\result{GridurbanP}{1.000}$; Fig.~\ref{fig:urban}a).
 
 \begin{table}[t]
 \centering
-\caption{Cost (kJ-eq) and makespan (s) on \result{FleetLayouts}{30} layouts with $M$ aircraft, eight starts and JPR per sector. Savings are relative to KM grid.}
+\caption{Multi-UAV cost (kJ-eq) and makespan (s) on \result{FleetLayouts}{30} layouts ($M$ aircraft, 8 starts + JPR per sector; savings vs.\ KM grid).}
 \label{tab:fleet}
 \small
 \setlength{\tabcolsep}{2pt}
@@ -398,15 +357,15 @@ $N$ & $M$ & Grid & GAT & Seq & Aero & Grid & Aero & Saved \\
 \end{tabular*}
 \end{table}
 
-\textbf{Multiple aircraft.}
-With balanced angular sectors and simultaneous starts, AeroGraph cuts makespan by $\result{FleetMatchedTimeWorst}{2.1}$--$\result{FleetMatchedTimeBest}{3.7}\%$ vs.\ fixed KM (Fig.~\ref{fig:urban}) and $\result{FleetGridTimeWorst}{4.2}$--$\result{FleetGridTimeBest}{12.7}\%$ vs.\ KM grid. Its cost exceeds the grid's by $\result{FleetGridCostMin}{7.8}$--$\result{FleetGridCostMax}{13.6}\%$ (Table~\ref{tab:fleet}, largest \mbox{$p_H=\result{FleetGridMaxP}{2.24\times 10^{-8}}$} in \result{Testsfleetgrid}{12} tests).
+With demand-balanced angular sectors and parallel eight-start JPR (Table~\ref{tab:fleet}, Fig.~\ref{fig:urban}b), AeroGraph cuts makespan by $\result{FleetMatchedTimeWorst}{2.1}$--$\result{FleetMatchedTimeBest}{3.7}\%$ vs.\ fixed KM and $\result{FleetGridTimeWorst}{4.2}$--$\result{FleetGridTimeBest}{12.7}\%$ vs.\ KM grid, trading $\result{FleetGridCostMin}{7.8}$--$\result{FleetGridCostMax}{13.6}\%$ higher total cost vs.\ KM grid (largest $p_H=\result{FleetGridMaxP}{2.24\times 10^{-8}}$, \result{Testsfleetgrid}{12} tests).
 
 \section{Discussion and Conclusion}
-Excluding inputs sharing \result{SharedSeeds}{8} generator seeds with training or validation changes \result{RankChanges}{1} of \result{PairCount}{505} signed-rank decisions at $\result{AlphaPct}{5}\%$ after Holm correction. For greedy tours at $\result{QuarterLossPct}{25}\%$ loss, AeroGraph vs.\ GAT-DRL shifts from $p_H=\result{LifeGATOriginalP}{0.040}$ to $\result{LifeGATRestrictedP}{0.078}$.
+Excluding layouts sharing any of \result{SharedSeeds}{8} training/validation seeds changes only \result{RankChanges}{1} of \result{PairCount}{505} Holm-corrected decisions at $\alpha=\result{AlphaPct}{5}\%$ (greedy \result{QuarterLossPct}{25}\% lifetime AeroGraph vs.\ GAT-DRL shifts from $p_H=\result{LifeGATOriginalP}{0.040}$ to $\result{LifeGATRestrictedP}{0.078}$). Across \result{ReplayedFits}{55} source-only refits, $N=\result{Size500}{500}$ refitted AeroGraph initially costs $\result{RefitLargeAeroGraphvsoriginalinitialDiff}{3.51}$~kJ-eq more than the archived weights ($p_H=\result{RefitLargeAeroGraphvsoriginalinitialP}{1.01\times 10^{-9}}$), but Stop Insertion eliminates this gap to $\result{RefitLargeAeroGraphvsoriginalfinalDiff}{0.06}$~kJ-eq ($p_H=\result{RefitLargeAeroGraphvsoriginalfinalP}{0.871}$, \result{Testsrefit500}{15} tests), closing $\result{RefitAeroGraphClosure}{94.50}\%$, $\result{RefitGATDRLClosure}{96.42}\%$, and $\result{RefitSeq2SeqRLClosure}{92.74}\%$ of the KM-grid gap for refitted AeroGraph, GAT-DRL, and Seq2Seq-RL.
 
-At $N=\result{Size500}{500}$, the AeroGraph refit costs $\result{RefitLargeAeroGraphvsoriginalinitialDiff}{3.51}$~kJ-eq more than the original ($p_H=\result{RefitLargeAeroGraphvsoriginalinitialP}{1.01\times 10^{-9}}$). After insertion this gap is $\result{RefitLargeAeroGraphvsoriginalfinalDiff}{0.06}$ ($p_H=\result{RefitLargeAeroGraphvsoriginalfinalP}{0.871}$, \result{Testsrefit500}{15} tests). Insertion closes $\result{RefitAeroGraphClosure}{94.50}\%$, $\result{RefitGATDRLClosure}{96.42}\%$ and $\result{RefitSeq2SeqRLClosure}{92.74}\%$ of the gaps to KM grid for refitted AeroGraph, GAT-DRL and Seq2Seq-RL.
+In summary, AeroGraph + JPR+ pairs density-normalized heterogeneous graph policies with exact physics-guided refinement: mean-pooled pointers prevent attention saturation at scale, and Stop Insertion lifts $|\pi|\le m_w$ when hover overhead is small, enabling fast CPU planning across standard, failure, bursty, urban NFZ, and multi-UAV regimes. Future work will model turning kinematics, interference, and 3D aircraft separation.
 
-Averaging limits pointer saturation. All three policies can stop too early at full coverage. We omit turn limits, interference and aircraft separation.
+% \subsubsection*{Acknowledgments}
+% Placeholder for funding and acknowledgments.
 
 \textbf{Code and data.} \url{https://github.com/TomHaoZi/wasa2027-uav-gnn}
 

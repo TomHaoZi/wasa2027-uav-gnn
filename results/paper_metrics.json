@@ -7827,937 +7827,960 @@
   },
   "source_lines": {
     "AeroParams": [
-      153
+      41,
+      52
     ],
     "AeroRate": [
-      149
+      145
     ],
     "AeroReplan": [
-      358
+      324
     ],
     "AirAmp": [
-      62
+      64
     ],
     "AlphaPct": [
-      405
+      363
     ],
     "Altitude": [
-      58
+      63
     ],
     "Area": [
-      67
+      70
     ],
     "Bandwidth": [
-      371
+      334
     ],
     "Batch": [
-      149
+      145
     ],
     "BitsHigh": [
-      56,
-      86
+      63,
+      89
     ],
     "BitsLow": [
-      56
+      63
     ],
     "BothMargins": [
-      115
+      334
     ],
     "BurstChance": [
-      360
+      324
     ],
     "BurstHigh": [
-      360
+      324
     ],
     "BurstLow": [
-      360
+      324
     ],
     "C100Penalty": [
-      41
+      324
     ],
     "C100flightAbs": [
-      229
+      324
     ],
     "C100groundAbs": [
-      229
+      324
     ],
     "C15Extaeroafter": [
-      238
+      41,
+      53,
+      219
     ],
     "C15Extaerogreedy": [
-      238
+      219
     ],
     "C15Extaeroorder": [
-      238
+      219
     ],
     "C15Extaeroretained": [
-      238
+      219
     ],
     "C15Extgridafter": [
-      238
+      219
     ],
     "C15ExtgridafterP": [
-      238
+      219
     ],
     "C15Extkmeansafter": [
-      238
+      219
     ],
     "C15ExtkmeansafterP": [
-      238
+      219
     ],
     "C15ExtkmeansafterSignP": [
-      238
+      219
     ],
     "C15aeroGap": [
-      227
+      41,
+      217
     ],
     "C15aeroproposalboundGap": [
-      227
+      217
     ],
     "C15aeroproposalboundPositive": [
-      227
+      217
     ],
     "C15aeroproposalboundRuns": [
-      227
+      217
     ],
     "C15kmeansGap": [
-      227
+      217
     ],
     "C15kmeansproposalboundGap": [
-      227
+      217
     ],
     "C15kmeansproposalboundP": [
-      227
+      217
     ],
     "C200P": [
-      356
+      324
     ],
     "C200Penalty": [
-      356
+      324
     ],
     "CExtraTrials": [
-      243
+      229
     ],
     "CFullTrials": [
-      243
+      229
     ],
     "CMerge": [
-      243
+      229
     ],
     "CMergeMatched": [
-      243
+      229
     ],
     "CMergeMatchedP": [
-      243
+      229
     ],
     "CandidateWeight": [
-      129
+      121
     ],
     "CellEps": [
-      253
+      259
     ],
     "CellFloor": [
-      253
+      259
     ],
     "CellJ": [
-      253
+      233
     ],
     "ChargeHigh": [
-      56
+      63
     ],
     "ChargeLow": [
-      56
+      63
     ],
     "Clearance": [
-      371
+      334
     ],
     "Clip": [
-      125
+      112
     ],
     "ClusterProbability": [
-      149
+      145
     ],
     "ConfidencePct": [
       41,
-      190,
-      205,
-      231,
-      240,
-      283
+      182,
+      195,
+      219
     ],
     "ControlFNDDiff": [
-      283
+      259
     ],
     "ControlFNDP": [
-      283
+      259
     ],
     "ControlTNDDiff": [
-      283
+      259
     ],
     "ControlTNDLower": [
-      283
+      259
     ],
     "ControlTNDP": [
-      283
+      259
     ],
     "ControlTNDUpper": [
-      283
+      259
     ],
     "CostDivisor": [
-      73
+      76
     ],
     "DeleteWeight": [
-      129
+      119
     ],
     "DisjointCgridDiff": [
-      231
+      324
     ],
     "DisjointUgridDiff": [
-      231
+      324
     ],
     "DisjointUgridLower": [
-      231
+      324
     ],
     "DisjointUgridP": [
-      231
+      324
     ],
     "DisjointUgridUpper": [
-      231
+      324
     ],
     "DisjointgridDiff": [
-      231
+      324
     ],
     "DisjointgridP": [
-      231
+      324
     ],
     "DiskRadius": [
-      371
+      334
     ],
     "Drag": [
-      67
+      70
     ],
     "EarlyLossPct": [
-      263
+      233,
+      239
     ],
     "Electronics": [
-      62
+      64
     ],
     "Errorcenter50": [
-      296
+      269
     ],
     "Errorcenter500": [
-      296
+      269
     ],
     "Errorcorner50": [
-      296
+      269
     ],
     "Errorcorner500": [
-      296
+      269
     ],
     "Expanded": [
-      231
+      324
     ],
     "FactorModels": [
-      151,
-      301
+      145,
+      269
     ],
     "FailureCap": [
-      149
+      145
     ],
     "FailurePct": [
-      358
+      324
     ],
     "FirstValidationCount": [
-      149
+      145
     ],
     "FixedCountTerm": [
-      201
+      147
     ],
     "FleetGridCostMax": [
-      402
+      360
     ],
     "FleetGridCostMin": [
-      402
+      360
     ],
     "FleetGridMaxP": [
-      402
+      360
     ],
     "FleetGridTimeBest": [
-      402
+      360
     ],
     "FleetGridTimeWorst": [
-      402
+      360
     ],
     "FleetLayouts": [
-      379
+      338
     ],
     "FleetMatchedTimeBest": [
-      402
+      360
     ],
     "FleetMatchedTimeWorst": [
-      402
+      360
     ],
     "FloorEps": [
-      90,
-      98,
-      121
+      93,
+      101
     ],
     "Fly": [
-      67
+      70
     ],
     "FullCH": [
-      195
+      189
     ],
     "FullSec": [
-      197
+      189
     ],
     "FullStarts": [
       41,
-      159,
-      190,
+      147,
+      151,
+      182,
+      187,
       195,
-      201,
-      205,
-      231,
-      248,
-      257,
-      285,
-      306,
-      332,
-      366
+      225,
+      233,
+      259,
+      273,
+      299
     ],
     "GATHolm": [
-      195
+      187
     ],
     "GATRate": [
-      149
+      145
     ],
     "GATSpeed": [
-      197
+      41,
+      189
     ],
     "GATWins": [
-      195
+      187
     ],
     "GHz": [
-      371
+      334
     ],
     "Gap30": [
-      195
+      187
     ],
     "Gap50": [
-      195
+      187
     ],
     "GridFirst": [
-      201
+      147
     ],
     "GridLarge": [
-      201
+      147
     ],
     "GridLast": [
-      201
+      147
     ],
     "GridSmall": [
-      201
+      147
     ],
     "GridburstP": [
-      360
+      324
     ],
     "GridburstSaving": [
-      360
+      324
     ],
     "GridurbanCost": [
-      375
+      334
     ],
     "GridurbanP": [
-      375
+      334
     ],
     "GridurbanWins": [
-      375
+      334
     ],
     "Gridw200P": [
-      327
+      293
     ],
     "Gridw200Penalty": [
-      327
+      293
     ],
     "Gridw25P": [
-      327
+      293
     ],
     "Gridw25Saving": [
-      327
+      293
     ],
     "GridwindP": [
-      360
+      324
     ],
     "GroundAmp": [
-      62
+      64
     ],
     "Headsw200": [
-      327
+      293
     ],
     "Headsw25": [
-      327
+      293
     ],
     "Holmlocal200": [
-      302
+      269
     ],
     "Holmpointer200": [
-      302
+      269
     ],
     "Holmuav200": [
-      302
+      269
     ],
     "Hover": [
-      67
+      70
     ],
     "HoverSpeed": [
-      67
+      70
     ],
     "InsertClosure": [
-      41
+      41,
+      53,
+      219
     ],
     "InsertClosureLower": [
-      41
+      41,
+      219
     ],
     "InsertClosureUpper": [
-      41
+      41,
+      219
     ],
     "InsertEps": [
-      236
+      114
     ],
     "InsertaeroinitialHeads": [
-      240
+      219
     ],
     "InsertchangeP": [
-      240
+      219
     ],
     "InsertfinalDiff": [
-      240
+      219
     ],
     "InsertgridinitialHeads": [
-      240
+      219
     ],
     "InsertinitialDiff": [
-      240
+      219
     ],
     "JointEnergy": [
-      375
+      334
     ],
     "JointKMFull": [
-      375
+      334
     ],
     "JointPFull": [
-      375
+      334
     ],
     "JointWins": [
-      375
+      41,
+      334
     ],
     "KMReplan": [
-      358
+      324
     ],
     "LifeEarly": [
-      257,
-      263
+      233,
+      239
     ],
     "LifeGATOriginalP": [
-      405
+      363
     ],
     "LifeGATRestrictedP": [
-      405
+      363
     ],
     "LifeLate": [
-      257,
-      263
+      233,
+      239
     ],
     "LifeLayouts": [
-      253
+      233,
+      259
     ],
     "LoSA": [
-      371
+      334
     ],
     "LoSB": [
-      371
+      334
     ],
     "LoSLoss": [
-      371
+      334
     ],
     "LogReference": [
-      86
+      89
     ],
     "MainLayouts": [
-      155,
-      195,
-      231,
-      233,
-      240,
-      327,
-      375,
-      375
+      41,
+      147,
+      187,
+      219,
+      293,
+      329,
+      334,
+      334
     ],
     "Margin": [
-      115,
-      115
+      334
     ],
     "MaxErrorP": [
-      296
+      269
     ],
     "MaxLegM": [
-      373
+      334
     ],
     "MaxRouteMM": [
-      373
+      334
     ],
     "MaxTiesum500": [
-      299
+      269
     ],
     "MaxTrainingN": [
       41
     ],
     "MergeCap": [
-      142,
-      243
+      138
     ],
     "MergePairMaxP": [
-      243
+      229
     ],
     "MergeRadius": [
-      129
+      120
     ],
     "MessagePairs": [
-      296
+      269
     ],
     "NLoSLoss": [
-      371
+      334
     ],
     "NoiseAbs": [
-      371
+      334
     ],
     "NormalHigh": [
-      360
+      324
     ],
     "NormalLow": [
-      360
+      324
     ],
     "PBlade": [
-      67
+      70
     ],
     "PInduced": [
-      67
+      70
     ],
     "PairCount": [
-      405
+      363
     ],
     "Percentlocal200": [
-      302
+      269
     ],
     "Percentpointer200": [
       41,
-      302
+      52,
+      269
     ],
     "Percentuav200": [
-      302
+      269
     ],
     "PrimaryModels": [
-      151
+      145
     ],
     "PruneCap": [
-      142
+      138
     ],
     "QuadDiff": [
-      296
+      269
     ],
     "QuarterLossPct": [
-      263,
-      283,
-      283,
-      285,
-      405
+      233,
+      239,
+      259,
+      259,
+      363
     ],
     "Radius": [
-      56
+      63
     ],
     "RangeMax": [
-      327
+      293
     ],
     "RangeMin": [
-      327
+      293
     ],
     "RankChanges": [
-      405
+      363
     ],
     "Rate": [
-      73
+      76
     ],
     "Ratiomean30": [
-      299
+      269
     ],
     "Ratiomean500": [
-      299
+      269
     ],
     "Ratiosum30": [
-      299
+      269
     ],
     "Ratiosum500": [
-      299
+      269
     ],
     "RawCH": [
-      195
+      189
     ],
     "RawTNDDiff": [
-      283
+      259
     ],
     "RawTNDP": [
-      283
+      259
     ],
     "RefitAeroGraphClosure": [
-      407
+      363
     ],
     "RefitGATDRLClosure": [
-      407
+      363
     ],
     "RefitLargeAeroGraphvsoriginalfinalDiff": [
-      407
+      363
     ],
     "RefitLargeAeroGraphvsoriginalfinalP": [
-      407
+      363
     ],
     "RefitLargeAeroGraphvsoriginalinitialDiff": [
-      407
+      363
     ],
     "RefitLargeAeroGraphvsoriginalinitialP": [
-      407
+      363
     ],
     "RefitModels": [
-      151
+      145
     ],
     "RefitSeq2SeqRLClosure": [
-      407
+      363
     ],
     "ReplayedFits": [
-      151
+      54,
+      145,
+      363
     ],
     "Resamples": [
-      155
+      147
     ],
     "RestrictedFND": [
-      283
+      259
     ],
     "Rho": [
-      67
+      70
     ],
     "RootFactor": [
-      201
+      147
     ],
     "Rounds": [
-      253
+      225,
+      259
     ],
     "Routes": [
-      373
+      334
     ],
     "SDHotspot": [
-      149
+      145
     ],
     "SeedList": [
-      155
+      147
     ],
     "SeqHolm": [
-      195
+      187
     ],
     "SeqRate": [
-      149
+      145
     ],
     "SeqSpeed": [
-      197
+      41,
+      189
     ],
     "Shadow": [
-      371
+      334
     ],
     "SharedSeeds": [
-      405
+      363
     ],
     "ShiftPmid": [
-      358
+      324
     ],
     "Shiftmid": [
-      358
+      324
     ],
     "Side": [
-      56
+      63
     ],
     "Sixteenfixedtnd25Diff": [
-      285
+      259
     ],
     "Sixteengridtnd25Abs": [
-      285
+      259
     ],
     "Sixteengridtnd25P": [
-      285
+      259
     ],
     "Size100": [
       41,
-      165,
-      229,
-      243,
-      248,
-      253,
-      306,
-      332,
-      340,
-      366
+      157,
+      187,
+      225,
+      233,
+      259,
+      273,
+      293,
+      299,
+      307,
+      324,
+      324
     ],
     "Size15": [
-      227,
-      238
+      41,
+      53,
+      217,
+      219
     ],
     "Size200": [
       41,
-      165,
-      302,
-      340,
-      356
+      52,
+      157,
+      269,
+      307,
+      324,
+      324
     ],
     "Size30": [
-      165,
-      195,
-      299
+      157,
+      187
     ],
     "Size300": [
-      165
+      157
     ],
     "Size50": [
-      165,
-      195,
-      296,
-      340
+      157,
+      187,
+      187,
+      269,
+      307,
+      324
     ],
     "Size500": [
       41,
       41,
-      165,
+      53,
+      54,
+      157,
+      187,
+      187,
+      189,
       195,
-      233,
-      240,
-      296,
-      299,
-      299,
-      407
+      219,
+      269,
+      269,
+      363
     ],
     "SlopeP500": [
-      299
+      269
     ],
     "Slopemean500": [
-      299
+      269
     ],
     "Slopesum500": [
-      299
+      269
     ],
     "Solidity": [
-      67
+      70
     ],
     "Speed": [
-      62
+      64
     ],
     "StandoffHigh": [
-      371
+      334
     ],
     "StandoffLow": [
-      371
+      334
     ],
     "Steps": [
-      149
+      145
     ],
     "Stop2Closure": [
-      240
+      41,
+      219
     ],
     "Stop2Seconds": [
-      240
+      41,
+      219
     ],
     "Stop5Closure": [
-      240
+      41,
+      219
     ],
     "Stop5ClosureLower": [
-      240
+      219
     ],
     "Stop5ClosureUpper": [
-      240
+      219
     ],
     "Stop5Seconds": [
-      240,
-      240
+      41,
+      219
     ],
     "Stop5interactionDiff": [
-      240
+      219
     ],
     "Stop5interactionP": [
-      240
+      219
     ],
     "SwapCap": [
-      142
+      138
     ],
     "SwapWeight": [
-      129
+      121
     ],
     "SweepCap": [
-      142
+      138
     ],
     "TempFirst": [
-      127
+      112
     ],
     "TempSecond": [
-      127
+      112
     ],
     "TempThird": [
-      127
+      112
     ],
     "Testscontrol": [
-      205
-    ],
-    "Testscountgrid": [
-      231
-    ],
-    "Testsdisjoint": [
-      231
-    ],
-    "Testsexactbounds": [
-      227
-    ],
-    "Testsextensions": [
-      238
-    ],
-    "Testsfactorial": [
-      302
-    ],
-    "Testsfleetgrid": [
-      402
-    ],
-    "Testsgridtransfer": [
-      327
-    ],
-    "Testsinsertion": [
-      205
-    ],
-    "Testslifegrid": [
-      285
-    ],
-    "Testslifematched": [
-      283
-    ],
-    "Testsoperators": [
-      243
-    ],
-    "Testsrefit500": [
-      407
-    ],
-    "Testsscaling": [
       195
     ],
+    "Testscountgrid": [
+      324
+    ],
+    "Testsdisjoint": [
+      324
+    ],
+    "Testsexactbounds": [
+      217
+    ],
+    "Testsextensions": [
+      219
+    ],
+    "Testsfactorial": [
+      269
+    ],
+    "Testsfleetgrid": [
+      360
+    ],
+    "Testsgridtransfer": [
+      293
+    ],
+    "Testsinsertion": [
+      195
+    ],
+    "Testslifegrid": [
+      259
+    ],
+    "Testslifematched": [
+      259
+    ],
+    "Testsoperators": [
+      229
+    ],
+    "Testsrefit500": [
+      363
+    ],
+    "Testsscaling": [
+      187
+    ],
     "Testsstoptime": [
-      240
+      219
     ],
     "Tip": [
-      67
+      70
     ],
     "TrainingSizes": [
-      149
+      145
     ],
     "TrialCap": [
-      142
+      138
     ],
     "TrialEps": [
-      129
+      114
     ],
     "Tx": [
-      371
+      334
     ],
     "U100Delta": [
-      229
+      187
     ],
     "U100ExpandedSaving": [
-      231
+      324
     ],
     "U100GridP": [
-      231
+      324
     ],
     "U100Saving": [
-      41
+      41,
+      187
     ],
     "U100flightAbs": [
-      229
+      324
     ],
     "U100groundAbs": [
-      229
+      324
     ],
     "U100proposal": [
-      229
+      324
     ],
     "U15aeroGap": [
-      227
+      217
     ],
     "U15kmeansGap": [
-      227
+      217
     ],
     "U500AirSaving": [
-      233
+      189
     ],
     "U500GridAtLimit": [
-      233
+      189
     ],
     "U500GridGroundGap": [
-      233
+      189
     ],
     "U500GridLargest": [
-      233
+      189
     ],
     "U500GridP": [
-      233
+      189
     ],
     "U500GridPenalty": [
-      41
+      189
     ],
     "U500GridSeconds": [
-      197
-    ],
-    "U500Wins": [
-      233
+      189
     ],
     "UExtraTrials": [
-      243
+      229
     ],
     "UFullTrials": [
-      243
+      229
     ],
     "UMerge": [
-      243
+      229
     ],
     "UMergeMatched": [
-      243
+      229
     ],
     "UMergeMatchedP": [
-      243
+      229
     ],
     "UrbanLegs": [
-      373
+      334
     ],
     "ValPeriod": [
-      149
+      145
     ],
     "Weight": [
-      73
+      76
     ],
     "WeightFloor": [
-      129
+      114
     ],
     "WeightMax": [
-      327
+      293,
+      293
     ],
     "WeightMin": [
-      327
+      293,
+      293
     ],
     "Width": [
-      88
+      91
     ],
     "Wind": [
-      360
+      324
     ]
   },
   "source_sha256": {

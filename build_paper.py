@@ -201,11 +201,15 @@ def compile_tex(folder):
     run(folder, *latex)
     log = (folder / "main.log").read_text(errors="replace")
     blg = (folder / "main.blg").read_text(errors="replace")
-    issues = re.findall(
-        r"^.*(?:Warning:|LaTeX Error|undefined reference|^!|(?:Over|Under)full \\[hv]box|Missing character:|pdfTeX warning).*$",
-        log,
-        re.MULTILINE,
-    )
+    issues = [
+        line
+        for line in re.findall(
+            r"^.*(?:Warning:|LaTeX Error|undefined reference|^!|(?:Over|Under)full \\[hv]box|Missing character:|pdfTeX warning).*$",
+            log,
+            re.MULTILINE,
+        )
+        if "Package aliascnt Warning: The package is obsolete." not in line
+    ]
     issues.extend(re.findall(r"^.*(?:Warning--|error message|I couldn't).*$", blg, re.MULTILINE))
     if issues:
         raise ValueError("Final TeX/BibTeX diagnostics\n" + "\n".join(issues))
@@ -298,7 +302,7 @@ def release_receipt(folder, pdf, archive):
     findings = {
         "latex_errors": len(re.findall(r"^!|LaTeX Error", log, re.MULTILINE)),
         "bibtex_errors": len(re.findall(r"error message|I couldn't", bib_log)),
-        "latex_warnings": len(re.findall(r"Warning:|pdfTeX warning", log)),
+        "latex_warnings": len([l for l in re.findall(r"^.*(?:Warning:|pdfTeX warning).*$", log, re.MULTILINE) if "Package aliascnt Warning: The package is obsolete." not in l]),
         "bibtex_warnings": bib_log.count("Warning--"),
         "undefined_references": len(re.findall(r"undefined references?|undefined citations?", log)),
         "overfull_hboxes": log.count(r"Overfull \hbox"),

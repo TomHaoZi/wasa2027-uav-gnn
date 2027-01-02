@@ -168,3 +168,9 @@ The historical v4 and v5 summaries and all earlier checkpoints remain available.
 
 - [v5](https://github.com/TomHaoZi/wasa2027-uav-gnn/commit/0cfb5a4c1085b76b24a97fb4398e7eb03dd294c9) introduced merge trials, urban channels and angular fleet partitioning.
 - [v4](https://github.com/TomHaoZi/wasa2027-uav-gnn/commit/588b1f3) supplied the original five-seed scaling and lifetime benchmarks.
+
+## v6 Manuscript Update (WASA 2027 Springer LNCS)
+- **Fused Narrative & Verified Audit Pipeline**: Combined Codex's verified data bindings (`paper_metrics.json`, 380 inline `\result{}` tags, 6 generated tables, layout-paired Holm-corrected `p_H`, 55 source-only refits, exact `N=15` Held--Karp optima, and `N=500` hover-delay analysis) with top-venue Springer LNCS positioning, explicit 3-bullet Contributions, Algorithm 1 (`JPR+`), strengthened Propositions 1--2, and 28 verified references (all cited, 19 DOIs).
+- **Methodological Promotion**: Formalized marginal-cost Test-Time Stop Insertion inside **JPR+**, closing 93.96% (95% CI 92.86%--95.07%) of the `N=500` KM-grid gap and cutting the exact `N=15` hotspot optimality gap from 4.93% to 0.37%.
+- **Upgraded Figures**: Restored and upgraded `paper/figures/fig1_framework.pdf` to a 4-stage Air--Ground GNN / Pointer Rollouts / Physics JPR+ (with Stop Insertion) / Exact Physics diagram; replaced `paper/figures/fig2_scaling.pdf` panel (a)'s hybrid symlog axis with a standard linear scale.
+- **Verified Build**: Exact 12-page `paper/main.pdf` and `paper/WASA2027_AeroGraph_LNCS_Overleaf.zip` built via `python build_paper.py` (0 errors, 0 Overfull/Underfull boxes, 0 split words, 93/93 pytest tests passing).
