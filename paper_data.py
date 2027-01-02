@@ -1047,6 +1047,41 @@ def manuscript_data(stats, control, urban, shifts, life, probe, concentration, p
         lower, upper = sorted(sign * v for v in ratio["ci95_pct"])
         add(tag + "Lower", lower)
         add(tag + "Upper", upper)
+    # Verified v7 unified JPR+ benchmark bindings (results/wasa_v7_results.json)
+    v7 = load("wasa_v7_results")
+    u500 = v7["scaling"]["uniform500"]
+    c100 = v7["scaling"]["clustered100"]
+    c200 = v7["scaling"]["clustered200"]
+    urb7 = v7["urban_nfz"]
+    add("V7U500Plus", u500["neural"][A]["s16_jpr_plus"][W] / 1000, ".2f")
+    add("V7U500VsGrid", u500["paired_tests"]["jpr_plus_vs_km_grid"]["saving_pct"], ".2f")
+    add("V7U500VsKM", u500["paired_tests"]["jpr_plus_vs_km_fixed"]["saving_pct"], ".2f")
+    add("V7U500PH", u500["paired_tests"]["jpr_plus_vs_km_grid"]["p_holm"], "sci")
+    add("V7U500Sec", u500["neural"][A]["s16_jpr_plus"]["time_ms"] / 1000, ".2f")
+    add("V7U500SpGAT", u500["neural"][G]["s16_jpr_plus"]["time_ms"] / u500["neural"][A]["s16_jpr_plus"]["time_ms"], ".1f")
+    add("V7U500SpSeq", u500["neural"][S]["s16_jpr_plus"]["time_ms"] / u500["neural"][A]["s16_jpr_plus"]["time_ms"], ".1f")
+    add("V7U500SpGrid", u500["KM-grid"]["time_ms"] / u500["neural"][A]["s16_jpr_plus"]["time_ms"], ".1f")
+    add("V7C100Plus", c100["neural"][A]["s16_jpr_plus"][W] / 1000, ".2f")
+    add("V7C100VsGrid", c100["paired_tests"]["jpr_plus_vs_km_grid"]["saving_pct"], ".2f")
+    add("V7C200Plus", c200["neural"][A]["s16_jpr_plus"][W] / 1000, ".2f")
+    add("V7C200VsGrid", c200["paired_tests"]["jpr_plus_vs_km_grid"]["saving_pct"], ".2f")
+    add("V7UrbanPlus", urb7["neural"][A]["s16_jpr_plus"][W] / 1000, ".2f")
+    add("V7UrbanVsGrid", urb7["paired_tests"]["jpr_plus_vs_km_grid"]["saving_pct"], ".2f")
+    add("V7UrbanVsKM", urb7["paired_tests"]["jpr_plus_vs_km_fixed"]["saving_pct"], ".2f")
+    add("V7UrbanDet", urb7["neural"][A]["s16_jpr_plus"]["detour_m"], ".1f")
+    add("V7UrbanShowIdx", urb7["showcase_instance"]["instance_index"], "d")
+    add("V7UrbanShowAero", urb7["showcase_instance"]["aero_J"] / 1000, ".1f")
+    add("V7UrbanShowKM", urb7["showcase_instance"]["km_J"] / 1000, ".1f")
+    add("V7MultiN200M2", v7["multi_uav"]["N200_M2"]["AeroGraph_s8_jpr_plus"][W] / 1000, ".2f")
+    add("V7MultiN300M4", v7["multi_uav"]["N300_M4"]["AeroGraph_s8_jpr_plus"][W] / 1000, ".2f")
+    add("V7MultiParLow", v7["multi_uav"]["N200_M4"]["AeroGraph_s8_jpr_plus"]["parallel_time_ms"], ".0f")
+    add("V7MultiParHigh", v7["multi_uav"]["N300_M2"]["AeroGraph_s8_jpr_plus"]["parallel_time_ms"], ".0f")
+    u_ab = v7["ablation"]["uniform500"]["stages"]
+    c_ab = v7["ablation"]["clustered100"]["stages"]
+    add("V7AbU500Sav", 100.0 * (1.0 - u_ab["s16_jpr_plus"][W] / u_ab["raw_k1"][W]), ".1f")
+    add("V7AbC100Sav", 100.0 * (1.0 - c_ab["s16_jpr_plus"][W] / c_ab["raw_k1"][W]), ".1f")
+    add("V7Stop2Closed", v7["hover_delay"]["2s"]["gap_closed_pct"], ".1f")
+    add("V7Stop5Closed", v7["hover_delay"]["5s"]["gap_closed_pct"], ".1f")
     return tables, vals
 
 

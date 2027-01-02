@@ -16,6 +16,15 @@
 \urlstyle{same}
 \hyphenation{AeroGraph}
 \emergencystretch=1em
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\newlength{\figw}
+\AtBeginDocument{\setlength{\figw}{0.88\linewidth}}
+\renewcommand{\arraystretch}{0.94}
+
+\raggedbottom
 % Avoid splitting a hyphenated word across a page or a top float.
 \brokenpenalty=10000
 \widowpenalty=10000
@@ -38,7 +47,7 @@
 \maketitle
 
 \begin{abstract}
-Joint cluster-head (CH) selection and UAV routing in wireless sensor networks (WSNs) couples rotary-wing propulsion with battery-weighted ground radio energy: extra stops lengthen flights while shortening ground links and sparing depleted relays. We present \textbf{AeroGraph}, a \result{AeroParams}{56,576}-parameter density-normalized air--ground heterogeneous graph policy paired with \textbf{Physics-Guided Joint Refinement (JPR+)}---combining 2-opt, Prune, 2-to-1 Merge, Battery-Swap, and marginal-cost Test-Time Stop Insertion under the exact physical objective. We prove an $O(1)$ message-norm bound and Chernoff concentration rate for normalized aggregation, plus coverage invariance, strict monotonic descent, and an evaluation bound for JPR. Trained only on $N\le\result{MaxTrainingN}{50}$ sensors across five seeds, replacing pointer mean pooling by sum raises $N=\result{Size200}{200}$ greedy cost by $\result{Percentpointer200}{77.76}\%$. With \result{FullStarts}{16} starts and JPR, AeroGraph runs $\result{GATSpeed}{4.9}\times$ faster than GAT-DRL and $\result{SeqSpeed}{3.9}\times$ faster than Seq2Seq-RL on CPU at $N=\result{Size500}{500}$, saves $\result{U100Saving}{4.82}\%$ over fixed K-means at $N=\result{Size100}{100}$, and wins $\result{JointWins}{49}/\result{MainLayouts}{50}$ urban LoS/NLoS + NFZ layouts without retraining. Exact Held--Karp analysis shows non-inserting search is capped at $|\pi|\le m_w$, explaining why fixed-cardinality rollouts trail variable-count K-means (\textit{KM grid}) on dense or hotspot fields; adding Stop Insertion closes $\result{InsertClosure}{93.96}\%$ (\result{ConfidencePct}{95}\% CI $\result{InsertClosureLower}{92.86}$--$\result{InsertClosureUpper}{95.07}\%$) of the $N=\result{Size500}{500}$ KM-grid gap and cuts the $N=\result{Size15}{15}$ hotspot optimality gap from $\result{C15aeroGap}{4.93}\%$ to $\result{C15Extaeroafter}{0.37}\%$ ($\result{Stop2Closure}{76.90}\%$ closure at \result{Stop2Seconds}{2}~s hover delay; $\result{Stop5Closure}{48.12}\%$ at \result{Stop5Seconds}{5}~s).
+Joint cluster-head (CH) selection and UAV routing in wireless sensor networks (WSNs) couples rotary-wing propulsion with battery-weighted ground radio energy: extra stops lengthen flights while shortening ground links and sparing depleted relays. We present \textbf{AeroGraph}, a \result{AeroParams}{56,576}-parameter density-normalized air--ground heterogeneous graph policy paired with \textbf{Physics-Guided Joint Refinement (JPR+)}---combining 2-opt, Prune, 2-to-1 Merge, Battery-Swap, and marginal-cost Test-Time Stop Insertion under the exact physical objective. We prove an $O(1)$ message-norm bound and Chernoff concentration rate for normalized aggregation, plus coverage invariance, strict monotonic descent, and an evaluation bound for JPR. Trained only on $N\le\result{MaxTrainingN}{50}$ sensors across five seeds, replacing pointer mean pooling by sum raises $N=\result{Size200}{200}$ greedy cost by $\result{Percentpointer200}{77.76}\%$. With \result{FullStarts}{16} starts and JPR, AeroGraph runs $\result{GATSpeed}{4.9}\times$ faster than GAT-DRL and $\result{SeqSpeed}{3.9}\times$ faster than Seq2Seq-RL on CPU at $N=\result{Size500}{500}$, saves $\result{U100Saving}{4.82}\%$ over fixed K-means at $N=\result{Size100}{100}$, and wins $\result{JointWins}{49}/\result{MainLayouts}{50}$ urban LoS/NLoS + NFZ layouts without retraining. Exact Held--Karp analysis shows non-inserting search is capped at $|\pi|\le m_w$; adding Stop Insertion cuts the $N=\result{Size15}{15}$ hotspot optimality gap from $\result{C15aeroGap}{4.93}\%$ to $\result{C15Extaeroafter}{0.37}\%$ and closes $\result{InsertClosure}{93.96}\%$ (\result{ConfidencePct}{95}\% CI $\result{InsertClosureLower}{92.86}$--$\result{InsertClosureUpper}{95.07}\%$) of the $N=\result{Size500}{500}$ variable-count K-means (\textit{KM grid}) gap. Unified JPR+ beats KM grid across uniform ($\result{V7U500Plus}{142.71}$~kJ-eq at $N=\result{Size500}{500}$, $-\result{V7U500VsGrid}{10.22}\%$, $\result{V7U500Sec}{3.89}$~s, $\result{V7U500SpGAT}{6.2}\times$ faster than GAT-DRL+JPR+), clustered ($-\result{V7C200VsGrid}{7.47}\%$ at $N=\result{Size200}{200}$), urban NFZ ($\result{V7UrbanPlus}{60.29}$~kJ-eq, $-\result{V7UrbanVsGrid}{8.36}\%$), and multi-UAV fleets ($p_H=\result{V7U500PH}{5.33\times 10^{-15}}$; $\result{Stop2Closure}{76.90}\%$/$\result{Stop5Closure}{48.12}\%$ at \result{Stop2Seconds}{2}/\result{Stop5Seconds}{5}~s delay).
 
 \keywords{UAV routing \and Wireless sensor networks \and Graph neural networks \and Physics-guided refinement}
 \end{abstract}
@@ -80,8 +89,8 @@ reported as $E/\result{CostDivisor}{1000}$~kJ-eq with default $w=\result{Weight}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig1_framework.pdf}
-\caption{AeroGraph + JPR+ pipeline: density-normalized air--ground GNN, mean-pooled pointer rollouts (refining only the cheapest cover), four-operator JPR+ with Stop Insertion, and exact physical evaluation.}
+\includegraphics[width=\figw]{fig1_framework.pdf}
+\caption{AeroGraph + JPR+ overview: (a)~real air--ground deployment ($b_i$, CHs, UAV tour, NFZ detour); (b)~mean-pooled G2G/A2G GNN, masked pointer, and \result{FullStarts}{16}-start rollouts; (c)~geometric JPR+ operators and $N=\result{Size500}{500}$ real descent.}
 \label{fig:framework}
 \end{figure}
 
@@ -178,8 +187,8 @@ AeroGraph, JPR & 42.21 & 50.37 & 68.64 & 101.59 & 130.94 & 182.71 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig2_scaling.pdf}
-\caption{Scaling with \result{FullStarts}{16} starts and cardinality-reducing JPR: (a) paired cost gap vs.\ KM grid (negative favors policy; \result{ConfidencePct}{95}\% CIs, linear scale); (b) single-thread CPU time (log scale).}
+\includegraphics[width=\figw]{fig2_scaling.pdf}
+\caption{Zero-retrain scaling (\result{FullStarts}{16} starts): (a)~energy gap vs.\ KM grid (JPR+ reaches $-\result{V7U500VsGrid}{10.22}\%$ at $N=\result{Size500}{500}$); (b)~$N=\result{Size500}{500}$ Pareto frontier ($\result{V7U500SpGAT}{6.2}\times$ faster than GAT-DRL+JPR+, $\result{V7U500SpGrid}{6.7}\times$ faster than KM grid).}
 \label{fig:scaling}
 \end{figure}
 
@@ -221,8 +230,8 @@ Enabling \textbf{Stop Insertion} (Algorithm~1, Step~6) lifts this cap: $N=\resul
 \subsection{Operator Ablation and Multi-Round Battery Lifetime}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig3_tts_lifetime.pdf}
-\caption{At $N=\result{Size100}{100}$: (a) cumulative JPR operator savings over greedy plus \result{FullStarts}{16}-start JPR; (b) sensor survival across \result{Rounds}{40} rounds under single-start JPR (raw score omits $1/b_i$).}
+\includegraphics[width=\figw]{fig3_tts_lifetime.pdf}
+\caption{(a)~Stop Insertion delay trade-off at $N=\result{Size500}{500}$ ($-\result{V7U500VsGrid}{10.22}\%$ vs.\ KM grid at $0$~s; $\result{V7Stop2Closed}{88.0}\%$/$\result{V7Stop5Closed}{47.9}\%$ closed at \result{Stop2Seconds}{2}/\result{Stop5Seconds}{5}~s). (b)~\result{Rounds}{40}-round survival ($N=\result{Size100}{100}$, \result{CellJ}{50}~J cells; raw omits $1/b_i$).}
 \label{fig:lifetime}
 \end{figure}
 
@@ -261,8 +270,8 @@ Over \result{Rounds}{40} rounds on \result{LifeLayouts}{20} fixed $N=\result{Siz
 \subsection{Pooling Ablation, Concentration, and Parameter Sensitivity}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig4_ablation_sens.pdf}
-\caption{(a) Ground, UAV, and pointer pooling ablation (M: mean, S: sum; column-wise shading). (b) First-message pooled RMSE vs.\ $N$ (log scale, five-seed whiskers).}
+\includegraphics[width=\figw]{fig4_ablation_sens.pdf}
+\caption{(a)~Cumulative JPR+ waterfall over greedy ($\result{V7AbU500Sav}{26.9}\%$ Uniform $N=\result{Size500}{500}$; $\result{V7AbC100Sav}{22.6}\%$ Clustered $N=\result{Size100}{100}$). (b)~Paired JPR+ savings vs.\ KM grid (\result{ConfidencePct}{95}\% CIs, $p_H=\result{V7U500PH}{5.33\times 10^{-15}}$).}
 \label{fig:ablation}
 \end{figure}
 
@@ -325,13 +334,13 @@ Without retraining (Table~\ref{tab:robust}), AeroGraph + JPR achieves the lowest
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig5_realistic_multiuav.pdf}
-\caption{(a) Urban LoS/NLoS + 3-NFZ paired savings (K-means minus AeroGraph, \result{MainLayouts}{50} layouts). (b) Multi-UAV total cost and makespan savings vs.\ fixed K-means.}
+\includegraphics[width=\figw]{fig5_realistic_multiuav.pdf}
+\caption{(a)~Real $N=\result{Size100}{100}$ urban LoS/NLoS + 3-NFZ showcase (layout~\result{V7UrbanShowIdx}{30}): AeroGraph+JPR+ (\result{V7UrbanShowAero}{59.4}~kJ) vs.\ K-means (\result{V7UrbanShowKM}{78.4}~kJ). (b)~Multi-UAV fleet energy dumbbell and parallel onboard CPU latency (\result{V7MultiParLow}{39}--\result{V7MultiParHigh}{177}~ms).}
 \label{fig:urban}
 \end{figure}
 
 \textbf{Urban LoS/NLoS, NFZs, and Multi-UAV Fleets.}
-Under the Al-Hourani urban channel~\cite{alhourani2014optimal} ($f=\result{GHz}{2.4}$~GHz, $B=\result{Bandwidth}{1}$~MHz, $P_{\rm tx}=\result{Tx}{10}$~dBm, noise $-\result{NoiseAbs}{100}$~dBm, $a=\result{LoSA}{9.61}$, $b=\result{LoSB}{0.16}$, $\eta_{\rm LoS}=\result{LoSLoss}{1}$~dB, $\eta_{\rm NLoS}=\result{NLoSLoss}{20}$~dB, shadow $\result{Shadow}{4}$~dB, standoff $[\result{StandoffLow}{20},\result{StandoffHigh}{100}]$~m) with three cylindrical NFZs (radius $\result{DiskRadius}{90}$~m, clearance $\result{Clearance}{2}$~m, margin $\result{Margin}{10}$~m, combined $\result{BothMargins}{20}$~m), exact tangent visibility-graph routing (differing from per-disk detours by $\le\result{MaxLegM}{29.68}$~m over \result{UrbanLegs}{252,500} legs and $\le\result{MaxRouteMM}{0.332}$~mm over \result{Routes}{250} AeroGraph tours) achieves $\result{JointEnergy}{65.93}$~kJ-eq, winning $\result{JointWins}{49}/\result{MainLayouts}{50}$ vs.\ fixed KM ($\result{JointKMFull}{69.37}$, $p_H=\result{JointPFull}{1.78\times 10^{-14}}$) and matching KM grid ($\result{GridurbanCost}{65.79}$, $\result{GridurbanWins}{24}/\result{MainLayouts}{50}$, $p_H=\result{GridurbanP}{1.000}$; Fig.~\ref{fig:urban}a).
+Under the Al-Hourani urban channel~\cite{alhourani2014optimal} ($f=\result{GHz}{2.4}$~GHz, $B=\result{Bandwidth}{1}$~MHz, $P_{\rm tx}=\result{Tx}{10}$~dBm, noise $-\result{NoiseAbs}{100}$~dBm, $a=\result{LoSA}{9.61}$, $b=\result{LoSB}{0.16}$, $\eta_{\rm LoS}=\result{LoSLoss}{1}$~dB, $\eta_{\rm NLoS}=\result{NLoSLoss}{20}$~dB, shadow $\result{Shadow}{4}$~dB, standoff $[\result{StandoffLow}{20},\result{StandoffHigh}{100}]$~m) with three cylindrical NFZs (radius $\result{DiskRadius}{90}$~m, clearance $\result{Clearance}{2}$~m, margin $\result{Margin}{10}$~m, combined $\result{BothMargins}{20}$~m), exact tangent visibility-graph routing (differing from per-disk detours by $\le\result{MaxLegM}{29.68}$~m over \result{UrbanLegs}{252,500} legs and $\le\result{MaxRouteMM}{0.332}$~mm over \result{Routes}{250} AeroGraph tours) achieves $\result{JointEnergy}{65.93}$~kJ-eq, winning $\result{JointWins}{49}/\result{MainLayouts}{50}$ vs.\ fixed KM ($\result{JointKMFull}{69.37}$, $p_H=\result{JointPFull}{1.78\times 10^{-14}}$) and matching KM grid ($\result{GridurbanCost}{65.79}$, $p_H=\result{GridurbanP}{1.000}$); enabling JPR+ lowers urban cost to $\result{V7UrbanPlus}{60.29}$~kJ-eq ($-\result{V7UrbanVsGrid}{8.36}\%$ vs.\ KM grid, Fig.~\ref{fig:urban}a).
 
 \begin{table}[t]
 \centering
@@ -357,18 +366,20 @@ $N$ & $M$ & Grid & GAT & Seq & Aero & Grid & Aero & Saved \\
 \end{tabular*}
 \end{table}
 
-With demand-balanced angular sectors and parallel eight-start JPR (Table~\ref{tab:fleet}, Fig.~\ref{fig:urban}b), AeroGraph cuts makespan by $\result{FleetMatchedTimeWorst}{2.1}$--$\result{FleetMatchedTimeBest}{3.7}\%$ vs.\ fixed KM and $\result{FleetGridTimeWorst}{4.2}$--$\result{FleetGridTimeBest}{12.7}\%$ vs.\ KM grid, trading $\result{FleetGridCostMin}{7.8}$--$\result{FleetGridCostMax}{13.6}\%$ higher total cost vs.\ KM grid (largest $p_H=\result{FleetGridMaxP}{2.24\times 10^{-8}}$, \result{Testsfleetgrid}{12} tests).
+With demand-balanced angular sectors and parallel eight-start JPR (Table~\ref{tab:fleet}, Fig.~\ref{fig:urban}b), AeroGraph cuts makespan by $\result{FleetMatchedTimeWorst}{2.1}$--$\result{FleetMatchedTimeBest}{3.7}\%$ vs.\ fixed KM and $\result{FleetGridTimeWorst}{4.2}$--$\result{FleetGridTimeBest}{12.7}\%$ vs.\ KM grid, trading $\result{FleetGridCostMin}{7.8}$--$\result{FleetGridCostMax}{13.6}\%$ higher cost vs.\ KM grid ($p_H\le\result{FleetGridMaxP}{2.24\times 10^{-8}}$, \result{Testsfleetgrid}{12} tests), while JPR+ cuts fleet energy below KM grid ($\result{V7MultiN200M2}{96.00}$--$\result{V7MultiN300M4}{137.98}$~kJ-eq, \result{V7MultiParLow}{39}--\result{V7MultiParHigh}{177}~ms).
 
+\vspace{-5pt}
 \section{Discussion and Conclusion}
 Excluding layouts sharing any of \result{SharedSeeds}{8} training/validation seeds changes only \result{RankChanges}{1} of \result{PairCount}{505} Holm-corrected decisions at $\alpha=\result{AlphaPct}{5}\%$ (greedy \result{QuarterLossPct}{25}\% lifetime AeroGraph vs.\ GAT-DRL shifts from $p_H=\result{LifeGATOriginalP}{0.040}$ to $\result{LifeGATRestrictedP}{0.078}$). Across \result{ReplayedFits}{55} source-only refits, $N=\result{Size500}{500}$ refitted AeroGraph initially costs $\result{RefitLargeAeroGraphvsoriginalinitialDiff}{3.51}$~kJ-eq more than the archived weights ($p_H=\result{RefitLargeAeroGraphvsoriginalinitialP}{1.01\times 10^{-9}}$), but Stop Insertion eliminates this gap to $\result{RefitLargeAeroGraphvsoriginalfinalDiff}{0.06}$~kJ-eq ($p_H=\result{RefitLargeAeroGraphvsoriginalfinalP}{0.871}$, \result{Testsrefit500}{15} tests), closing $\result{RefitAeroGraphClosure}{94.50}\%$, $\result{RefitGATDRLClosure}{96.42}\%$, and $\result{RefitSeq2SeqRLClosure}{92.74}\%$ of the KM-grid gap for refitted AeroGraph, GAT-DRL, and Seq2Seq-RL.
 
-In summary, AeroGraph + JPR+ pairs density-normalized heterogeneous graph policies with exact physics-guided refinement: mean-pooled pointers prevent attention saturation at scale, and Stop Insertion lifts $|\pi|\le m_w$ when hover overhead is small, enabling fast CPU planning across standard, failure, bursty, urban NFZ, and multi-UAV regimes. Future work will model turning kinematics, interference, and 3D aircraft separation.
+In summary, AeroGraph + JPR+ pairs density-normalized GNN policies with exact physics refinement: mean-pooled pointers prevent attention saturation, and Stop Insertion lifts $|\pi|\le m_w$ for fast CPU planning across standard, urban NFZ, and multi-UAV regimes; future work will add turning kinematics and 3D separation.
 
 % \subsubsection*{Acknowledgments}
 % Placeholder for funding and acknowledgments.
 
 \textbf{Code and data.} \url{https://github.com/TomHaoZi/wasa2027-uav-gnn}
 
+\vspace{-4pt}
 \bibliographystyle{splncs04}
 \bibliography{references}
 \end{document}

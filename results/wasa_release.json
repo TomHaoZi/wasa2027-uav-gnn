@@ -5,10 +5,10 @@
       "docs/paired_results.md": "17374e7183bc0a88c69d466f34a6f3ef12ddd763e4f71bc370389092c904cbea",
       "docs/relative_effects.md": "a8293763b4a9f736478892933a6b65dc58c80acff956583857cade986cde98a2",
       "docs/split_sensitivity.md": "1931d057718e5b4ee77421f08d570df97a260b218cb2720ff5540f00cd3bb5be",
-      "results/paper_metrics.json": "1ce671b60a66837d118d70eff315947b3f11291edadda1bceb13c758e5258899",
+      "results/paper_metrics.json": "b83f78c092d2b8dec0b1d3008731850b5509ccd31b0f4692c897a9e54909db7e",
       "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
       "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
-      "results/wasa_figure_render.json": "90222916c735b55e9e30e9b6d86df2939f06d97bce3699ca56984ddc7d986b08",
+      "results/wasa_figure_render.json": "64caad2f469587c1ac0fd1cedd000555d8581f85babbc29aa549125ab2a1d351",
       "results/wasa_relative_effects.json": "c0b8a6517159f8ff9bca0d45b63e8a0d0308215a45f290a72f3f0bba1ee3fc5c",
       "results/wasa_split_sensitivity.json": "bdac699e781c5f6b25ff8a77eba1f1b7fc27103d6c883d4a4bc45daa4b6e7b77",
       "results/wasa_statistics.json": "1e8d493c21075fc4f6917f80014c675c9dd768881c0aeddddb19c3c5c6ce0181"
@@ -32,7 +32,7 @@
     "Keywords": "UAV routing, Wireless sensor networks, Graph neural networks, Physics-guided refinement",
     "Title": "AeroGraph: Density-Normalized Heterogeneous Graph Policies with Adaptive Physics-Guided Refinement for UAV-Assisted WSNs"
   },
-  "numeric_tags": 380,
+  "numeric_tags": 417,
   "pages": 12,
   "passes": [
     "pdflatex",
@@ -62,22 +62,22 @@
     "https://doi.org/10.52202/068431-0637",
     "https://github.com/TomHaoZi/wasa2027-uav-gnn"
   ],
-  "pdf_sha256": "361c682bf426859a27a80066d98a14ca9dc9b5d24a78262c7471f4d9d517e0dd",
+  "pdf_sha256": "f903d68d861091324c8180e96d7499207d77fc3ce11b0446226fdccb74bb6f56",
   "tables": 6,
   "toolchain": {
     "bibtex": "BibTeX 0.99e (TeX Live 2026)",
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)"
   },
   "zip_member_sha256": {
-    "figures/fig1_framework.pdf": "d9ce1c4e8de8fa46afdf92672bd500cb90ccbc942ae47a5767aff826269e63cc",
-    "figures/fig2_scaling.pdf": "41a5fd42e370509548621bfaa3bf797c27b3b6ab957e2ccb8a006c76cc1f9f94",
-    "figures/fig3_tts_lifetime.pdf": "a42103f6d1ead781478ab51bf048527fbd31621b74a6791ca5d3fda7cbb3203b",
-    "figures/fig4_ablation_sens.pdf": "5dba8da21c13609ed10ebd99690e6ebd1b42de1139cf20dba7d82816db9b6d5c",
-    "figures/fig5_realistic_multiuav.pdf": "d55dc7b6d01e6001889de28d558f88b968f6060782c4462bf1123bb9316727c3",
+    "figures/fig1_framework.pdf": "96be87e1006febd483a400f36104a11d2ab879d952f0bd89cba34141f258ded0",
+    "figures/fig2_scaling.pdf": "8be749917fc2f5b8f2fa0604a4ddfc4e57407b90a9164b676799c862d480238d",
+    "figures/fig3_tts_lifetime.pdf": "d9af4cda7ed197f1f81e57259442cb75838e030639362d470e9551c228ac36eb",
+    "figures/fig4_ablation_sens.pdf": "aa7dd41234683c0c526c3dd66988d4371dcea96cc23fbe3664e223faf6c7c2e2",
+    "figures/fig5_realistic_multiuav.pdf": "3ea453682e4633a6183f44db1650a2c3fc32b8032a02e432959f68ac6176924a",
     "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
-    "main.tex": "67990706e5c79f096574b20166a3b10abd78e2a6b753ea9b70e7040235be4c11",
+    "main.tex": "841eaa8219ac8b92b24d18c36fbca90548a8349bacb1799efda5dca6aa9fadf2",
     "references.bib": "4398d1e204aa07444ee970bb8e5c94cf7c62cbe0606b84d97c8d1161a17ffcfd",
     "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
   },
-  "zip_sha256": "d131db1e27facd958f9773399d8f8833fa4b8fe1694809a49da3f888df75f222"
+  "zip_sha256": "a7b02404fa2f5f926c69511921e2f35516148cd106179de9b627ac480d999e98"
 }
