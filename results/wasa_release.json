@@ -8,7 +8,7 @@
       "results/paper_metrics.json": "b83f78c092d2b8dec0b1d3008731850b5509ccd31b0f4692c897a9e54909db7e",
       "results/wasa_archive_checks.json": "37cc486db3f9a2c09f03272529c9e2efe359da079f7784d191daf0b80c6c855d",
       "results/wasa_figure_data.json": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
-      "results/wasa_figure_render.json": "64caad2f469587c1ac0fd1cedd000555d8581f85babbc29aa549125ab2a1d351",
+      "results/wasa_figure_render.json": "8e613813062624cc38b0d9fbf05dcd1cd9ac15bdc456155c70b94ac9a608f39a",
       "results/wasa_relative_effects.json": "c0b8a6517159f8ff9bca0d45b63e8a0d0308215a45f290a72f3f0bba1ee3fc5c",
       "results/wasa_split_sensitivity.json": "bdac699e781c5f6b25ff8a77eba1f1b7fc27103d6c883d4a4bc45daa4b6e7b77",
       "results/wasa_statistics.json": "1e8d493c21075fc4f6917f80014c675c9dd768881c0aeddddb19c3c5c6ce0181"
@@ -62,22 +62,22 @@
     "https://doi.org/10.52202/068431-0637",
     "https://github.com/TomHaoZi/wasa2027-uav-gnn"
   ],
-  "pdf_sha256": "f903d68d861091324c8180e96d7499207d77fc3ce11b0446226fdccb74bb6f56",
+  "pdf_sha256": "89dba78cc3329c0040948857ca5f4bca592d000dedff9bc8e9f045ac5671c564",
   "tables": 6,
   "toolchain": {
     "bibtex": "BibTeX 0.99e (TeX Live 2026)",
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)"
   },
   "zip_member_sha256": {
-    "figures/fig1_framework.pdf": "96be87e1006febd483a400f36104a11d2ab879d952f0bd89cba34141f258ded0",
-    "figures/fig2_scaling.pdf": "8be749917fc2f5b8f2fa0604a4ddfc4e57407b90a9164b676799c862d480238d",
-    "figures/fig3_tts_lifetime.pdf": "d9af4cda7ed197f1f81e57259442cb75838e030639362d470e9551c228ac36eb",
-    "figures/fig4_ablation_sens.pdf": "aa7dd41234683c0c526c3dd66988d4371dcea96cc23fbe3664e223faf6c7c2e2",
-    "figures/fig5_realistic_multiuav.pdf": "3ea453682e4633a6183f44db1650a2c3fc32b8032a02e432959f68ac6176924a",
+    "figures/fig1_framework.pdf": "57052bec60da475c337b3ac6240f6620db04a9ee8865785ba09e2d58a315e7e4",
+    "figures/fig2_scaling.pdf": "8968c4be6d9025f076c9409663dd376a98df21b160ee8f9a55a9582aac5bfb91",
+    "figures/fig3_tts_lifetime.pdf": "952f5206ddc806ac7d6de538ffdef78bf5e8339e5f3aa22b5738bb55221a7c02",
+    "figures/fig4_ablation_sens.pdf": "5c9aee1b3a64464516c6989fab282f0e007e73a65735f87aca35b78ea0e1c436",
+    "figures/fig5_realistic_multiuav.pdf": "256e276b6347283d99eb4af8cba89e55b829002b11df07155ff8c5bdf47dd304",
     "llncs.cls": "e9894c92191fcd195eef3120a36d2f75b52030eadcbdc3ce1463179746526e6a",
     "main.tex": "841eaa8219ac8b92b24d18c36fbca90548a8349bacb1799efda5dca6aa9fadf2",
     "references.bib": "4398d1e204aa07444ee970bb8e5c94cf7c62cbe0606b84d97c8d1161a17ffcfd",
     "splncs04.bst": "f36c3a17e5304a692706359aafa9de709395a085e579eb47c027095aeaa35174"
   },
-  "zip_sha256": "a7b02404fa2f5f926c69511921e2f35516148cd106179de9b627ac480d999e98"
+  "zip_sha256": "cdea2f2045af11a1b393bb42982ea2be8932e2da3d8869a6029fd3e6730ce2cd"
 }

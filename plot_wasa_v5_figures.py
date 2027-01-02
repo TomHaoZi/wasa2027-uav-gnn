@@ -238,14 +238,14 @@ def make_fig1(v7: dict) -> bytes:
     ax.text(depot[0] + 0.045, depot[1] - 0.012, "Depot", fontsize=5.3, color=INK, va="top")
 
     ax.set_xlim(-0.05, 1.05)
-    ax.set_ylim(-0.08, 1.12)
+    ax.set_ylim(-0.08, 1.26)
     ax.set_xticks([0, 0.5, 1.0])
     ax.set_yticks([0, 0.5, 1.0])
     ax.set_xlabel("x (km)", labelpad=2)
     ax.set_ylabel("y (km)", labelpad=2)
     ax.set_aspect("equal", adjustable="box")
 
-    cax = ax.inset_axes([0.55, 0.92, 0.41, 0.050])
+    cax = ax.inset_axes([0.55, (1.174 + 0.08) / 1.34, 0.41, 0.052 / 1.34])
     n_seg = 24
     for s_i in range(n_seg):
         cax.add_patch(plt.Rectangle((s_i / n_seg, 0.0), 1.0 / n_seg + 0.002, 1.0,
@@ -259,7 +259,7 @@ def make_fig1(v7: dict) -> bytes:
         sp.set_linewidth(0.4)
         sp.set_color(INK)
     cax.tick_params(labelsize=5.0, length=1.5, pad=1)
-    ax.text(0.52, 0.945, r"$b_i$", transform=ax.transAxes, fontsize=5.6, ha="right", va="center", color=SUB_INK)
+    ax.text(0.52, (1.200 + 0.08) / 1.34, r"$b_i$", transform=ax.transAxes, fontsize=5.6, ha="right", va="center", color=SUB_INK)
 
     ax.plot([], [], color=C_PRI_T, lw=0.85, label="Tour")
     ax.scatter([], [], s=20, facecolors="none", edgecolors=C_PRI, lw=0.9, label="CH")
@@ -268,11 +268,11 @@ def make_fig1(v7: dict) -> bytes:
     fig.text(0.015, 0.935, "a  Air–ground topology", fontsize=7.2, fontweight="bold", color=INK, va="bottom", ha="left")
 
     # ---------------- Panel (b): Minimalist GNN & Pointer Schematic ----------------
-    ax_b = fig.add_subplot(gs[0, 1])
+    ax_b = fig.add_axes([0.409, 0.150, 0.215, 0.710])
     ax_b.set_xlim(0, 1)
     ax_b.set_ylim(-0.05, 1.0)
     ax_b.axis("off")
-    fig.text(0.405, 0.935, "b  Density-norm. policy", fontsize=7.2, fontweight="bold", color=INK, va="bottom", ha="left")
+    fig.text(0.397, 0.935, "b  Density-norm. GNN", fontsize=7.2, fontweight="bold", color=INK, va="bottom", ha="left")
 
     ax_b.text(0.0, 0.96, "1. Mean-pooled G2G/A2G", fontsize=6.1, fontweight="bold", color=C_PRI_T, va="top")
     cx, cy = 0.22, 0.74
@@ -334,7 +334,7 @@ def make_fig1(v7: dict) -> bytes:
     ax_op.set_xlim(0, 1)
     ax_op.set_ylim(0, 1)
     ax_op.axis("off")
-    fig.text(0.695, 0.935, "c  JPR+ & real descent", fontsize=7.2, fontweight="bold", color=INK, va="bottom", ha="left")
+    fig.text(0.703, 0.935, "c  JPR+ & real descent", fontsize=7.2, fontweight="bold", color=INK, va="bottom", ha="left")
 
     ax_op.plot([0.50, 0.50], [0.02, 0.98], color=HAIRLINE, lw=0.4)
     ax_op.plot([0.02, 0.98], [0.50, 0.50], color=HAIRLINE, lw=0.4)
@@ -383,7 +383,7 @@ def make_fig1(v7: dict) -> bytes:
     ax_d.fill_between(xs, vals, 134, step="mid", color=C_PRI, alpha=0.07, zorder=1)
     ax_d.annotate(
         f"-{100*(1 - vals[5]/vals[4]):.1f}%",
-        xy=(5, vals[5]), xytext=(3.1, 151),
+        xy=(5, vals[5]), xytext=(1.8, 151),
         fontsize=5.5, fontweight="bold", color=C_PRI_T,
         arrowprops=dict(arrowstyle="-|>", color=C_PRI_T, lw=0.55, mutation_scale=4.5),
     )

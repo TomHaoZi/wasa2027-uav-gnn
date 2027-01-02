@@ -1,11 +1,11 @@
 {
   "data_sha256": "166cb5ae6f68a95d2b86c7f52372372ab4e314016d38fdae6f71fa44003d98e3",
-  "plotter_sha256": "5a1fac4cec10a5771b976c4376c8f69516ecc92f8ce3bd3f4e98993fcf6a95b6",
+  "plotter_sha256": "d20e413ee8b2d49665926ec064283d139f1647d31707088d055c7a44f43a4f48",
   "pdf_sha256": {
-    "fig1_framework.pdf": "96be87e1006febd483a400f36104a11d2ab879d952f0bd89cba34141f258ded0",
-    "fig2_scaling.pdf": "8be749917fc2f5b8f2fa0604a4ddfc4e57407b90a9164b676799c862d480238d",
-    "fig3_tts_lifetime.pdf": "d9af4cda7ed197f1f81e57259442cb75838e030639362d470e9551c228ac36eb",
-    "fig4_ablation_sens.pdf": "aa7dd41234683c0c526c3dd66988d4371dcea96cc23fbe3664e223faf6c7c2e2",
-    "fig5_realistic_multiuav.pdf": "3ea453682e4633a6183f44db1650a2c3fc32b8032a02e432959f68ac6176924a"
+    "fig1_framework.pdf": "57052bec60da475c337b3ac6240f6620db04a9ee8865785ba09e2d58a315e7e4",
+    "fig2_scaling.pdf": "8968c4be6d9025f076c9409663dd376a98df21b160ee8f9a55a9582aac5bfb91",
+    "fig3_tts_lifetime.pdf": "952f5206ddc806ac7d6de538ffdef78bf5e8339e5f3aa22b5738bb55221a7c02",
+    "fig4_ablation_sens.pdf": "5c9aee1b3a64464516c6989fab282f0e007e73a65735f87aca35b78ea0e1c436",
+    "fig5_realistic_multiuav.pdf": "256e276b6347283d99eb4af8cba89e55b829002b11df07155ff8c5bdf47dd304"
   }
 }
